@@ -3,6 +3,9 @@ export type SolutionTopic = {
   title: string;
   description: string;
   focusKeywords: string[];
+  /** The full service page this short summary points to (used as canonical). */
+  servicePath: string;
+  serviceLabel: string;
 };
 
 export const solutionTopics: SolutionTopic[] = [
@@ -16,6 +19,8 @@ export const solutionTopics: SolutionTopic[] = [
       "website development services",
       "web application development",
     ],
+    servicePath: "/services/custom-web-development/",
+    serviceLabel: "Web Development Services",
   },
   {
     slug: "ai-automation-services",
@@ -27,6 +32,8 @@ export const solutionTopics: SolutionTopic[] = [
       "business process automation",
       "workflow automation company",
     ],
+    servicePath: "/services/ai-automation/",
+    serviceLabel: "AI Automation Services",
   },
 ];
 

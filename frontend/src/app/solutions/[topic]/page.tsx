@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brandVariantKeywords, coreIntentKeywords } from "@/seo/keywords";
 import { getSolutionTopicBySlug, solutionTopics } from "@/seo/solutionPages";
+import { pathToAbsoluteUrl } from "@/seo/priorityPages";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
@@ -33,13 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = topic.title;
   const description = topic.description;
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title,
     description,
     path: `/solutions/${topic.slug}/`,
     keywords: [...topic.focusKeywords, ...coreIntentKeywords.slice(0, 8), ...brandVariantKeywords],
     ogImageAlt: title,
   });
+  // This is a short summary of a full service page; point search engines to that page.
+  return { ...metadata, alternates: { canonical: pathToAbsoluteUrl(topic.servicePath) } };
 }
 
 export default async function SolutionDetailPage({ params }: Props) {
@@ -103,21 +106,14 @@ export default async function SolutionDetailPage({ params }: Props) {
       <section className="section">
         <div className="container">
           <div className="section__header">
-            <h2 className="section__title">Keyword focus</h2>
+            <h2 className="section__title">Full service details</h2>
             <p className="section__subtitle">
-              This page targets the following search themes:
+              Process, pricing, timelines and FAQs are on our main {topic.serviceLabel} page.
             </p>
           </div>
-          <div className="services-grid">
-            {topic.focusKeywords.map((keyword, index) => (
-              <div key={keyword} className="service-card">
-                <div className="service-card__header">
-                  <div className="service-card__number">K{index + 1}</div>
-                </div>
-                <h3 className="service-card__title">{keyword}</h3>
-              </div>
-            ))}
-          </div>
+          <Link href={topic.servicePath} className="btn btn--primary">
+            View {topic.serviceLabel}
+          </Link>
         </div>
       </section>
 
