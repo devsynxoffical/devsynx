@@ -32,7 +32,7 @@ export default function SoftwareHouseIslamabadPage() {
     url: "https://devsynx.com/software-house-islamabad/",
     logo: "https://devsynx.com/icon.png",
     image: "https://devsynx.com/icon.png",
-    description: "DEVSYNX is a premier software house in Islamabad building custom web apps, mobile apps, ERP systems, and AI automation.",
+    description: "DEVSYNX is a software house serving Islamabad, building custom web apps, mobile apps, ERP systems, and AI automation.",
     telephone: "+923029462542",
     email: "info@devsynx.com",
     priceRange: "PKR 35,000 - 1,100,000",
@@ -96,7 +96,7 @@ export default function SoftwareHouseIslamabadPage() {
         name: "Do you offer internships for fresh graduates in Islamabad?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. DEVSYNX regularly recruits engineering interns from top universities in Islamabad and Rawalpindi (FAST, NUST, COMSATS, GIKI). We post openings on our LinkedIn page. For job applications, please email your resume to info@devsynx.com with 'Internship' or 'Career' in the subject line.",
+          text: "Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to info@devsynx.com with 'Internship' or 'Career' in the subject line.",
         },
       },
       {
@@ -105,6 +105,22 @@ export default function SoftwareHouseIslamabadPage() {
         acceptedAnswer: {
           "@type": "Answer",
           text: "Yes. Rawalpindi is part of our daily service area. We regularly meet clients in Saddar, Bahria Town, DHA, and Satellite Town. Day-to-day sprint communication happens via WhatsApp and Google Meet, with on-site milestone reviews.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which is the best software house in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The best choice depends on your project. Shortlist software houses that show live products similar to yours, give a written fixed price, let you own the code and domain, and introduce the developers who will work on your project. We are happy to be compared on those points.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is DEVSYNX a software company in Islamabad or Rawalpindi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Blue Area, and we work with clients across Islamabad and Rawalpindi with in-person meetings when needed.",
         },
       },
     ],
@@ -428,6 +444,56 @@ export default function SoftwareHouseIslamabadPage() {
         </div>
       </section>
 
+      {/* Who we build for */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Islamabad Clients</span>
+            <h2 className="city-section__title">Software We Build for Islamabad Organisations</h2>
+            <p className="city-section__desc">
+              Islamabad&apos;s economy is built on services: consultancies, real estate developers, schools and
+              universities, clinics, NGOs and a fast-growing IT export sector. These are the projects they most often bring to us.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Real estate and housing societies</h3>
+              <p className="city-faq-answer">
+                Property listing websites, installment and payment tracking, plot allotment records and customer portals for
+                developers and agencies in DHA, Bahria Town, Gulberg Greens and the newer sectors.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Schools, academies and training institutes</h3>
+              <p className="city-faq-answer">
+                Admission forms, fee management, attendance, results and online classes in one system, with parent and
+                student apps where needed.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Clinics and healthcare providers</h3>
+              <p className="city-faq-answer">
+                Appointment booking, patient records, reminders by SMS or WhatsApp and online consultation workflows.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Consultancies, NGOs and service companies</h3>
+              <p className="city-faq-answer">
+                Professional websites, project and donor reporting dashboards, HR and attendance systems, and internal tools that
+                replace spreadsheets.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Startups and IT exporters</h3>
+              <p className="city-faq-answer">
+                MVPs for founders and white-label development for local agencies serving clients in the Gulf, UK and US, under
+                NDA with code in the client&apos;s own repository.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Islamabad & Rawalpindi Service Areas */}
       <section className="city-section city-section--alt">
         <div className="container">
@@ -492,7 +558,7 @@ export default function SoftwareHouseIslamabadPage() {
             <div className="city-faq-item">
               <h3 className="city-faq-question">Do you offer internships for fresh graduates in Islamabad?</h3>
               <p className="city-faq-answer">
-                Yes. DEVSYNX regularly recruits engineering interns from top universities in Islamabad and Rawalpindi (FAST, NUST, COMSATS, GIKI). We post openings on our LinkedIn page. For job applications, please email your resume to info@devsynx.com with &quot;Internship&quot; in the subject line.
+                Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to info@devsynx.com with &quot;Internship&quot; in the subject line.
               </p>
             </div>
 
@@ -500,6 +566,20 @@ export default function SoftwareHouseIslamabadPage() {
               <h3 className="city-faq-question">Does DEVSYNX work with businesses in Rawalpindi?</h3>
               <p className="city-faq-answer">
                 Yes. Rawalpindi is part of our daily service area. We regularly meet clients in Saddar, Bahria Town, DHA, and Satellite Town. Day-to-day sprint communication happens via WhatsApp and Google Meet, with on-site milestone reviews.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Which is the best software house in Islamabad?</h3>
+              <p className="city-faq-answer">
+                The best choice depends on your project. Shortlist software houses that show live products similar to yours, give a written fixed price, let you own the code and domain, and introduce the developers who will work on your project. We are happy to be compared on those points.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Is DEVSYNX a software company in Islamabad or Rawalpindi?</h3>
+              <p className="city-faq-answer">
+                Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Blue Area, and we work with clients across Islamabad and Rawalpindi with in-person meetings when needed.
               </p>
             </div>
           </div>
