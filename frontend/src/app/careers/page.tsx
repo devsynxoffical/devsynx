@@ -123,8 +123,8 @@ export default function CareersPage() {
                     <li>Final interview and offer.</li>
                   </ol>
                   <p className="contact-info__text" style={{ marginTop: "16px" }}>
-                    Office: Old Airport Road, Chaklala Cantt., Rawalpindi. Questions? Email{" "}
-                    <a href="mailto:info@devsynx.com" style={{ textDecoration: "underline" }}>info@devsynx.com</a>.
+                    Office: Old Airport Road, Chaklala Cantt., Rawalpindi. Job questions? Email{" "}
+                    <a href="mailto:hr@devsynx.com" style={{ textDecoration: "underline" }}>hr@devsynx.com</a>.
                   </p>
                 </div>
               </div>

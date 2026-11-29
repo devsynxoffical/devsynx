@@ -119,7 +119,7 @@ export function CareerForm() {
       {error || status === "error" ? (
         <div role="alert" className="contact-form__subtitle" style={{ color: "#f87171" }}>
           {error || "Your application could not be sent."} You can also email your CV to{" "}
-          <a href="mailto:info@devsynx.com?subject=Job%20application" style={{ textDecoration: "underline" }}>info@devsynx.com</a>.
+          <a href="mailto:hr@devsynx.com?subject=Job%20application" style={{ textDecoration: "underline" }}>hr@devsynx.com</a>.
         </div>
       ) : null}
       <button type="submit" className="btn btn--primary btn--lg btn--full btn--glow" disabled={status === "sending"}>

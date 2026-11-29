@@ -4,7 +4,7 @@
  * - Validates the form and an optional CV upload (PDF/DOC/DOCX, max 5 MB).
  * - Stores the CV under a random name OUTSIDE the public web folder
  *   (../devsynx-cvs/), so CVs are never downloadable from the website.
- * - Emails the application (with the CV attached) to info@devsynx.com using the
+ * - Emails the application (with the CV attached) to hr@devsynx.com using the
  *   same SMTP settings as the contact form (contact-config.php, written at
  *   deploy time from GitHub secrets), falling back to PHP mail().
  * - Appends a backup row to ../devsynx-applications.csv.
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$TO = 'info@devsynx.com';
+$TO = 'hr@devsynx.com'; // job applications go to HR; enquiries (contact-submit.php) go to info@
 $FROM = 'info@devsynx.com';
 $MAX_BYTES = 5 * 1024 * 1024;
 

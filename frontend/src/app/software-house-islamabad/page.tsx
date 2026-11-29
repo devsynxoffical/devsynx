@@ -96,7 +96,7 @@ export default function SoftwareHouseIslamabadPage() {
         name: "Do you offer internships for fresh graduates in Islamabad?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to info@devsynx.com with 'Internship' or 'Career' in the subject line.",
+          text: "Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to hr@devsynx.com with 'Internship' or 'Career' in the subject line.",
         },
       },
       {
@@ -558,7 +558,7 @@ export default function SoftwareHouseIslamabadPage() {
             <div className="city-faq-item">
               <h3 className="city-faq-question">Do you offer internships for fresh graduates in Islamabad?</h3>
               <p className="city-faq-answer">
-                Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to info@devsynx.com with &quot;Internship&quot; in the subject line.
+                Yes, when positions are open. We hire interns and fresh graduates from universities in Islamabad and Rawalpindi and post openings on our careers page and LinkedIn. For job applications, please email your resume to hr@devsynx.com with &quot;Internship&quot; in the subject line.
               </p>
             </div>
 
