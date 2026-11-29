@@ -684,7 +684,7 @@ export default function HomePage() {
             {[
               { title: 'Pakistan', links: [['Software House Islamabad', '/software-house-islamabad/'], ['Software House Lahore', '/software-house-lahore/'], ['Software House Karachi', '/software-house-karachi/']] },
               { title: 'United Arab Emirates', links: [['Software Company Dubai', '/software-development-company-dubai/'], ['IT Company Abu Dhabi', '/it-company-abu-dhabi/'], ['IT Company Sharjah', '/it-company-sharjah/'], ['All UAE services', '/uae/']] },
-              { title: 'Saudi Arabia & Qatar', links: [['Software Company Riyadh', '/software-development-company-riyadh/'], ['Software Company Qatar', '/software-development-company-doha/'], ['App Development Doha', '/app-development-company-doha/']] },
+              { title: 'Saudi Arabia, Qatar & Bahrain', links: [['Software Company Saudi Arabia', '/software-development-company-saudi-arabia/'], ['Software Company Riyadh', '/software-development-company-riyadh/'], ['Software Company Jeddah', '/software-development-company-jeddah/'], ['Software Company Bahrain', '/software-development-company-bahrain/'], ['Software Company Qatar', '/software-development-company-doha/'], ] },
               { title: 'Oman, Kuwait & More', links: [['IT Company Oman', '/it-company-oman/'], ['IT Company Kuwait', '/it-company-kuwait/'], ['USA', '/usa/'], ['All locations', '/locations/']] },
             ].map((group) => (
               <div key={group.title} className="service-card" style={{ padding: '20px' }}>
