@@ -330,9 +330,9 @@ const baseBlogPosts: BlogPost[] = [
   },
   {
     slug: "cloud-migration-checklist",
-    title: "Cloud Migration Checklist (2026): Enterprise Framework",
+    title: "Cloud Migration Checklist: Assessment, Security, Testing",
     description:
-      "Complete 2026 enterprise cloud migration checklist: 5-phase migration framework, AWS/GCP architecture, database replication, and zero-downtime cutover.",
+      "Cloud migration checklist for AWS, Azure and Google Cloud: assessment, database, security and testing checklists, plus a 5-phase plan and zero-downtime cutover.",
     keywords: [
       "cloud migration checklist",
       "cloud migration assessment checklist",

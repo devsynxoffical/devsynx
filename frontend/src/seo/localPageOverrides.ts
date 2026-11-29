@@ -1798,6 +1798,10 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     metaTitle: "Web Development Company in Canada",
     h1Before: "Web Development Company in",
   },
+  "software-development-company-chicago": {
+    metaTitle: "Custom Software Development Company in Chicago",
+    h1Before: "Custom Software Development Company in",
+  },
   "custom-software-development-company": {
     guideTitle: "Custom Software Development: Cost, Process and When It Makes Sense",
     guide: [

@@ -288,7 +288,7 @@ export const gulfPages: LocalPage[] = [
     slug: "it-company-sharjah",
     path: "/it-company-sharjah/",
     navLabel: "IT Company Sharjah",
-    metaTitle: "IT Company & Web Design Company in Sharjah",
+    metaTitle: "IT Company in Sharjah: Software, Websites & SEO",
     metaDescription: "IT and web design company for Sharjah and Ajman: websites, online stores, business software and SEO for SMEs, traders and manufacturers. Fixed AED pricing.",
     keywords: ["it company sharjah", "web design company sharjah", "it companies in sharjah", "website design sharjah", "web development company sharjah", "digital marketing agency sharjah", "web design company ajman"],
     serviceName: "Web Design & IT Services",
@@ -300,7 +300,7 @@ export const gulfPages: LocalPage[] = [
       { name: "IT Company Sharjah", path: "/it-company-sharjah/" },
     ],
     badge: "Websites & software for Sharjah SMEs",
-    h1Before: "IT Company & Web Design in",
+    h1Before: "IT & Software Company in",
     h1Highlight: "Sharjah",
     quickAnswer:
       "DEVSYNX is an IT and web design company serving Sharjah and Ajman. We design and build business websites, e-commerce stores and web applications, develop business software such as inventory and quotation systems, and provide SEO and Google Business Profile optimisation. Prices are fixed in AED or USD before work starts.",
@@ -326,6 +326,10 @@ export const gulfPages: LocalPage[] = [
       { heading: "Make it easy to contact you", content: "Most local customers want to call or message, not read long pages. Put WhatsApp, phone and location at the top, show your services clearly, and make sure the site loads quickly on mobile data." },
       { heading: "Show proof", content: "Photos of real work, client logos, certifications and reviews build trust faster than generic text. For B2B companies, product specifications and downloadable catalogues matter most." },
       { heading: "Get found on Google Maps", content: "For Sharjah searches, the map results are often the first thing people see. A complete Google Business Profile with the right categories and genuine reviews is one of the cheapest ways to get more enquiries." },
+      {"heading": "Business software that replaces spreadsheets", "content": "Many Sharjah traders and manufacturers still run quotations in Word, stock in Excel and orders over WhatsApp. A simple web system brings these together: a quotation becomes a delivery note and an invoice with VAT, stock updates automatically, and managers see sales and outstanding payments on one screen. Because it runs in the browser, staff in the office, the warehouse and on the road all see the same data."},
+      {"heading": "Connecting the tools you already use", "content": "Rather than replacing everything, we often connect what you have: your accounting software, a Shopify or WooCommerce store, payment gateways, couriers and WhatsApp Business. Orders and customer details are entered once and flow to the other systems, which saves time and stops mistakes from copying data by hand."},
+      {"heading": "Choosing an IT company in Sharjah", "content": "Ask to see live websites and systems the company has built, not only designs. Check that you will own the domain, hosting and code, that prices are fixed in writing for a defined scope, and that someone will answer support requests after launch. A short call where they ask about your business before talking about technology is a good sign."},
+      {"heading": "Working with a remote team", "content": "DEVSYNX is based in Pakistan, one hour ahead of the UAE, so our working day matches yours. Projects run over video calls, WhatsApp and a shared progress board, with a live preview link you can check at any time. Clients in Sharjah, Ajman and the Northern Emirates get the same process as our Dubai and Abu Dhabi clients, at offshore prices."}
     ],
     servicesTitle: "Our Services in Sharjah",
     services: [
@@ -356,6 +360,8 @@ export const gulfPages: LocalPage[] = [
       { question: "Do you build Arabic websites?", answer: "Yes. We build bilingual Arabic and English websites with proper right-to-left layouts." },
       { question: "Can you help us appear on Google Maps?", answer: "Yes. We optimise your Google Business Profile and local listings and set up a simple review process." },
       { question: "Do you also work with Ajman businesses?", answer: "Yes. We serve Sharjah, Ajman and the other Northern Emirates." },
+      {"question": "Are you an IT company located in Sharjah?", "answer": "We are a remote team based in Pakistan, one hour ahead of the UAE, serving Sharjah businesses through video calls and WhatsApp with fixed AED pricing. We do not have a Sharjah office."},
+      {"question": "Can you build a quotation and inventory system for our trading company?", "answer": "Yes. We build web systems for quotations, delivery notes, stock, invoices with VAT and customer records, and can connect them to your accounting software."}
     ],
     ctaTitle: "Get a Fixed Quote for Your Sharjah Business",
   },
