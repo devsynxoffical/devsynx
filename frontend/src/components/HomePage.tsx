@@ -666,6 +666,41 @@ export default function HomePage() {
 
 
       {/* ═══════════════════════════════════════
+          WHERE WE WORK — markets
+          ═══════════════════════════════════════ */}
+      <section className="section section--alt">
+        <div className="container">
+          <div className="section__header">
+            <span className="section__label">Where We Work</span>
+            <h2 className="section__title">
+              Software Development for <span className="text-gradient">Pakistan, the Gulf and Beyond</span>
+            </h2>
+            <p className="section__subtitle">
+              Our team works from Rawalpindi and Islamabad with clients across Pakistan, the UAE, Saudi Arabia,
+              Qatar, Oman and Kuwait, as well as the US, UK and Europe, with pricing in PKR, AED, SAR, QAR or USD.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+            {[
+              { title: 'Pakistan', links: [['Software House Islamabad', '/software-house-islamabad/'], ['Software House Lahore', '/software-house-lahore/'], ['Software House Karachi', '/software-house-karachi/']] },
+              { title: 'United Arab Emirates', links: [['Software Company Dubai', '/software-development-company-dubai/'], ['IT Company Abu Dhabi', '/it-company-abu-dhabi/'], ['IT Company Sharjah', '/it-company-sharjah/'], ['All UAE services', '/uae/']] },
+              { title: 'Saudi Arabia & Qatar', links: [['Software Company Riyadh', '/software-development-company-riyadh/'], ['Software Company Qatar', '/software-development-company-doha/'], ['App Development Doha', '/app-development-company-doha/']] },
+              { title: 'Oman, Kuwait & More', links: [['IT Company Oman', '/it-company-oman/'], ['IT Company Kuwait', '/it-company-kuwait/'], ['USA', '/usa/'], ['All locations', '/locations/']] },
+            ].map((group) => (
+              <div key={group.title} className="service-card" style={{ padding: '20px' }}>
+                <h3 className="service-card__title" style={{ marginBottom: '12px' }}>{group.title}</h3>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px' }}>
+                  {group.links.map(([label, href]) => (
+                    <li key={href}><Link href={href} className="service-card__link">{label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
           FAQ — Polished
           ═══════════════════════════════════════ */}
       <section className="section">
