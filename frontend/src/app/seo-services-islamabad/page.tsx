@@ -96,6 +96,22 @@ export default function SeoServicesIslamabadPage() {
           text: "No ethical agency can guarantee #1 rankings because Google algorithm updates and competitors evolve continuously. However, we guarantee our engineering work: comprehensive technical fixes, written task roadmaps, white-hat backlink outreach, and transparent monthly performance reporting.",
         },
       },
+      {
+        "@type": "Question",
+        name: "Do I get a dedicated SEO expert in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Each account has an SEO lead who plans the work and reports to you, supported by our developers and writers. You can call or meet them in Rawalpindi or Islamabad.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is the difference between an SEO expert and an SEO company?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A single SEO expert can plan and advise but usually cannot change your website code or write all the content. An SEO company with developers and writers can carry out the whole plan, which is why results come faster.",
+        },
+      },
     ],
   };
 
@@ -365,6 +381,59 @@ export default function SeoServicesIslamabadPage() {
               <h3 className="city-card__title">Measure Calls, Not Just Rankings</h3>
               <p className="city-card__text">
                 We track phone calls, WhatsApp clicks, direction requests and form enquiries from Google, so every monthly report shows how many real customers SEO brought, not only keyword positions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who Works on Your Islamabad SEO */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Your SEO Team</span>
+            <h2 className="city-section__title">Who Works on Your Islamabad SEO</h2>
+            <p className="city-section__desc">
+              When you hire an SEO company, you should know who is actually doing the work. At DEVSYNX, your account is handled by a small team rather than passed between freelancers.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">An SEO lead who owns your results</h3>
+              <p className="city-faq-answer">
+                One person plans your keywords, priorities and monthly roadmap, joins your calls and explains what changed in plain language.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Developers for technical fixes</h3>
+              <p className="city-faq-answer">
+                Speed problems, indexing issues, redirects and schema are fixed directly in your website code by our own developers, not just listed in a report.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Writers for service and area pages</h3>
+              <p className="city-faq-answer">
+                Pages are written for the way Islamabad and Rawalpindi customers search, including area pages for sectors such as Blue Area, F-7, G-11, DHA and Bahria Town where you genuinely serve customers.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Monthly reporting you can check</h3>
+              <p className="city-faq-answer">
+                Every month you see Search Console clicks and positions, Google Business Profile calls and direction requests, and enquiries, and you can have your own access to Search Console to check the numbers yourself.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Do I get a dedicated SEO expert in Islamabad?</h3>
+              <p className="city-faq-answer">
+                Yes. Each account has an SEO lead who plans the work and reports to you, supported by our developers and writers. You can call or meet them in Rawalpindi or Islamabad.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">What is the difference between an SEO expert and an SEO company?</h3>
+              <p className="city-faq-answer">
+                A single SEO expert can plan and advise but usually cannot change your website code or write all the content. An SEO company with developers and writers can carry out the whole plan, which is why results come faster.
               </p>
             </div>
           </div>

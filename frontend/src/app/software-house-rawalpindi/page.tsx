@@ -96,6 +96,22 @@ export default function SoftwareHouseRawalpindiPage() {
           text: "Simply WhatsApp us at +92 302 946 2542 or call our office. We will schedule a free discovery session at your office in Rawalpindi or online, and provide a detailed written proposal within 48 hours.",
         },
       },
+      {
+        "@type": "Question",
+        name: "Is there a software house in Saddar Rawalpindi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our office is on Old Airport Road, Chaklala Cantt., a few minutes from Saddar. We regularly work with Saddar and Raja Bazaar businesses and can meet at our office or yours.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can you build a stock and billing system for my shop?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We build stock, billing, customer-ledger and supplier-payment systems for Rawalpindi traders and retailers, usable on a computer and on the phone.",
+        },
+      },
     ],
   };
 
@@ -278,6 +294,59 @@ export default function SoftwareHouseRawalpindiPage() {
               <div className="city-card__icon">🏥</div>
               <h3 className="city-card__title">Clinics &amp; Labs</h3>
               <p className="city-card__text">Appointment booking, patient records and online lab reports for clinics along Murree Road and 6th Road.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* A Rawalpindi Software House You Can Visit */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Saddar & Chaklala</span>
+            <h2 className="city-section__title">A Rawalpindi Software House You Can Visit</h2>
+            <p className="city-section__desc">
+              DEVSYNX is based on Old Airport Road in Chaklala Cantt., a few minutes from Saddar, so Rawalpindi clients can meet the team that writes their code.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Close to Saddar, Committee Chowk and the Cantt</h3>
+              <p className="city-faq-answer">
+                Businesses in Saddar, Raja Bazaar, Committee Chowk, Murree Road and the Cantt areas can visit our office for the first meeting and milestone reviews, or we can come to you.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Software for Rawalpindi wholesale and retail</h3>
+              <p className="city-faq-answer">
+                Many Saddar and Raja Bazaar traders still manage stock, credit customers and supplier payments in registers. We build simple stock, billing and customer-ledger systems that work on a shop computer and on the phone, with daily sales and outstanding payments on one screen.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Websites and apps for clinics, schools and property dealers</h3>
+              <p className="city-faq-answer">
+                Rawalpindi clinics, academies and property dealers in Bahria Town, DHA and Gulraiz get booking, admission and listing websites with WhatsApp enquiries and Google Maps visibility.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">One team for software and marketing</h3>
+              <p className="city-faq-answer">
+                After launch, the same team can run SEO and Google Ads so your new website or app brings customers from Rawalpindi and Islamabad searches.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Is there a software house in Saddar Rawalpindi?</h3>
+              <p className="city-faq-answer">
+                Our office is on Old Airport Road, Chaklala Cantt., a few minutes from Saddar. We regularly work with Saddar and Raja Bazaar businesses and can meet at our office or yours.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Can you build a stock and billing system for my shop?</h3>
+              <p className="city-faq-answer">
+                Yes. We build stock, billing, customer-ledger and supplier-payment systems for Rawalpindi traders and retailers, usable on a computer and on the phone.
+              </p>
             </div>
           </div>
         </div>

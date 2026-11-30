@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Web Designer & Web Development in Islamabad",
+  title: "Website Development Company in Islamabad",
   description: "Web development in Islamabad and Rawalpindi: custom Next.js websites, web apps and Shopify stores built for speed and Google ranking. Fixed prices in PKR.",
   path: "/web-development-islamabad/",
   keywords: [
@@ -98,6 +98,22 @@ export default function WebDevelopmentIslamabadPage() {
           text: "Every website built by DEVSYNX includes built-in technical SEO: schema markup, XML sitemap, mobile optimization, fast Core Web Vitals, and direct Search Console submission to ensure swift indexing and ranking.",
         },
       },
+      {
+        "@type": "Question",
+        name: "Are you a web designer or a web development company?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Both. Our designers create the layout and look in Figma, and our developers build it, so you deal with one team in Rawalpindi and Islamabad from design to launch.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I meet your team in person?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Islamabad. We can meet at our office or yours for the first meeting and key reviews.",
+        },
+      },
     ],
   };
 
@@ -125,7 +141,7 @@ export default function WebDevelopmentIslamabadPage() {
           </div>
 
           <h1 className="city-title">
-            Web Development in <span>Islamabad</span> Built to Rank &amp; Convert
+            Website Development Company in <span>Islamabad</span>
           </h1>
 
           <div className="direct-answer-box">
@@ -307,6 +323,65 @@ export default function WebDevelopmentIslamabadPage() {
               <h3 className="city-card__title">Overseas Pakistani Customers</h3>
               <p className="city-card__text">
                 Many Islamabad businesses serve customers abroad, from property buyers to education consultants. English and Urdu content, WhatsApp contact across time zones and online payment options matter for them.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* From First Call to Live Website: Our Process in Islamabad */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">How We Work</span>
+            <h2 className="city-section__title">From First Call to Live Website: Our Process in Islamabad</h2>
+            <p className="city-section__desc">
+              Most websites we build for Islamabad and Rawalpindi businesses go live in two to four weeks. This is what happens in each step.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">1. Free call and written quote</h3>
+              <p className="city-faq-answer">
+                We talk through your business, customers and the pages you need, look at your current site and competitors, and send a written fixed price in PKR within 48 hours.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">2. Design in Figma</h3>
+              <p className="city-faq-answer">
+                We design the home page and one inner page for mobile and desktop first. You comment directly on the designs, and we adjust them before any code is written.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">3. Development with a live preview</h3>
+              <p className="city-faq-answer">
+                We build the site in Next.js, WordPress or Shopify and share a preview link so you can check progress at any time. Page titles, descriptions, schema and Google Analytics are set up as we go.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">4. Content and launch</h3>
+              <p className="city-faq-answer">
+                We add your text and photos, test speed and forms on real phones, connect your domain and Search Console, and set up redirects if you are replacing an old site so you keep your Google rankings.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">5. After launch</h3>
+              <p className="city-faq-answer">
+                We show you how to edit content yourself. Optional monthly care covers updates, backups and small changes, and we can start SEO or Google Ads when you are ready.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Are you a web designer or a web development company?</h3>
+              <p className="city-faq-answer">
+                Both. Our designers create the layout and look in Figma, and our developers build it, so you deal with one team in Rawalpindi and Islamabad from design to launch.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Can I meet your team in person?</h3>
+              <p className="city-faq-answer">
+                Yes. Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Islamabad. We can meet at our office or yours for the first meeting and key reviews.
               </p>
             </div>
           </div>
