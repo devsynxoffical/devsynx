@@ -682,7 +682,7 @@ export default function HomePage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
             {[
-              { title: 'Pakistan', links: [['Software House Islamabad', '/software-house-islamabad/'], ['Software House Lahore', '/software-house-lahore/'], ['Software House Karachi', '/software-house-karachi/']] },
+              { title: 'Pakistan', links: [['Software House Islamabad', '/software-house-islamabad/'], ['Software House Lahore', '/software-house-lahore/'], ['Software House Karachi', '/software-house-karachi/'], ['SEO Services Lahore', '/seo-services-lahore/'], ['SEO Services Karachi', '/seo-services-karachi/'], ['SEO Services Islamabad', '/seo-services-islamabad/'], ['Digital Marketing Islamabad', '/digital-marketing-agency-islamabad/']] },
               { title: 'United Arab Emirates', links: [['Software Company Dubai', '/software-development-company-dubai/'], ['IT Company Abu Dhabi', '/it-company-abu-dhabi/'], ['IT Company Sharjah', '/it-company-sharjah/'], ['All UAE services', '/uae/']] },
               { title: 'Saudi Arabia, Qatar & Bahrain', links: [['Software Company Saudi Arabia', '/software-development-company-saudi-arabia/'], ['Software Company Riyadh', '/software-development-company-riyadh/'], ['Software Company Jeddah', '/software-development-company-jeddah/'], ['Software Company Bahrain', '/software-development-company-bahrain/'], ['Software Company Qatar', '/software-development-company-doha/'], ] },
               { title: 'Oman, Kuwait & More', links: [['IT Company Oman', '/it-company-oman/'], ['IT Company Kuwait', '/it-company-kuwait/'], ['USA', '/usa/'], ['All locations', '/locations/']] },
