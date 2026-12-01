@@ -28,6 +28,7 @@ export type LocalPageOverride = {
 export const localPageOverrides: Record<string, LocalPageOverride> = {
   /* ---------------- Software house pages ---------------- */
   "software-house-lahore": {
+    guideExtra: [{"heading": "Software for Lahore businesses in Model Town, Johar Town and Gulberg", "content": "Lahore's commercial areas each have their own mix: retail and services in Model Town and Faisal Town, offices, academies and IT companies around Johar Town and Arfa Software Technology Park, and brands, restaurants and agencies in Gulberg and DHA. We build the systems these businesses run on: stock and billing for retailers, admission and fee systems for academies, booking for clinics and salons, and online stores for fashion brands."}, {"heading": "How we work with Lahore clients", "content": "Our office is in Rawalpindi, so Lahore projects run over video calls and WhatsApp with a live preview link and a demo every week. Prices are fixed in PKR per milestone, and you own the source code, domain and data from day one."}],
     caseStudyIds: ["silayi-pret", "luxora-women", "mizn-abayas", "ai-calling-agent", "alpha-ahead-real-estate", "superhuman-mail"],
     keepFaqs: [0, 1, 3],
     pricing: [
@@ -90,8 +91,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     },
     faqs: [
       { question: "Can you handle high traffic during a Lahore brand's sale launch?", answer: "Yes. We plan for launch-day load with caching, a CDN, queue-based order processing and load testing before the sale. Silayi Pret's store handled thousands of orders during festive launches on infrastructure we set up." },
-      { question: "Can we meet in person in Lahore?", answer: "For larger projects we travel to Lahore for the kickoff workshop and key milestone reviews. Day-to-day work runs over WhatsApp, Google Meet and a shared project board." },
-    ],
+      { question: "Can we meet in person in Lahore?", answer: "For larger projects we travel to Lahore for the kickoff workshop and key milestone reviews. Day-to-day work runs over WhatsApp, Google Meet and a shared project board." }, {"question": "Do you work with businesses in Model Town and Johar Town?", "answer": "Yes. We work with businesses across Lahore, including Model Town, Johar Town, Gulberg, DHA and Bahria Town, remotely from our Rawalpindi office."}, {"question": "Is your office in Lahore?", "answer": "No. Our office is in Rawalpindi. Lahore clients work with us through video calls, WhatsApp and weekly demos."}],
   },
   "software-house-karachi": {
     guideTitle: "Choosing a Software House in Karachi: What Matters",
@@ -242,6 +242,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { question: "Do you set up Odoo for manufacturers?", answer: "Yes. We implement Odoo manufacturing, inventory and accounting modules and build custom add-ons where your process differs from the standard." }, {"question": "Are you a software company in Faisalabad?", "answer": "Our office is in Rawalpindi and we work with Faisalabad businesses remotely through video calls, WhatsApp and weekly demos, with visits for key milestones when needed."}, {"question": "Can you build a school management system for a Faisalabad school?", "answer": "Yes. We build admission, fee voucher, attendance, results and parent app systems for schools, colleges and academies."}],
   },
   "software-house-multan": {
+    guideExtra: [{"heading": "Choosing a software house in Multan", "content": "Ask each company to show live systems it has built for businesses like yours, give a written fixed price per milestone, confirm that you will own the source code and data, and explain how support works after launch. A short paid first phase is a low-risk way to test a new team before committing the full budget."}, {"heading": "Systems for Multan clinics, hospitals and pharmacies", "content": "Multan is a healthcare hub for South Punjab. We build appointment booking with SMS or WhatsApp reminders, patient records, lab report delivery and pharmacy stock systems with expiry tracking, so staff spend less time on registers and patients get quicker service."}],
     guideTitle: "Software and Websites for Multan Businesses",
     guide: [
       { heading: "Agriculture, mangoes and cotton", content: "Multan's economy runs on farming and agri-trade, from mango orchards and cotton to grain and fertiliser dealers. Simple systems for purchase records, grower payments, stock and dealer orders replace registers and spreadsheets, and work on a phone in the field or the mandi." },
@@ -310,8 +311,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     },
     faqs: [
       { question: "Can the system send statements by SMS or WhatsApp?", answer: "Yes. We integrate SMS gateways and the WhatsApp Business API to send ledgers, fee reminders, reports and appointment confirmations automatically." },
-      { question: "Will it work with slow internet connections?", answer: "We design lightweight interfaces and, where needed, offline-capable mobile apps that save data locally and sync when the connection returns." },
-    ],
+      { question: "Will it work with slow internet connections?", answer: "We design lightweight interfaces and, where needed, offline-capable mobile apps that save data locally and sync when the connection returns." }, {"question": "Are you a software house located in Multan?", "answer": "Our office is in Rawalpindi and we work with Multan businesses remotely through video calls, WhatsApp and weekly demos, with visits for key milestones when needed."}, {"question": "Can you build a pharmacy or clinic system for Multan?", "answer": "Yes. We build appointment, patient record, lab report and pharmacy stock systems, usable on a computer and on the phone."}],
   },
   "software-house-peshawar": {
     guideTitle: "Software and Websites for Peshawar Businesses",
@@ -2193,6 +2193,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
 
   /* ---------------- Digital marketing pages ---------------- */
   "digital-marketing-agency-lahore": {
+    guideExtra: [{"heading": "TikTok marketing for Lahore brands", "content": "TikTok reaches young Lahore audiences that Facebook increasingly misses, especially for fashion, food, beauty, education and events. What works is short, natural video: behind-the-scenes, try-ons, quick tips and customer reactions, filmed on a phone rather than polished ads. We plan content around your sales calendar, run TikTok ads to people in Lahore who match your customers, and track orders and WhatsApp messages from TikTok so you know whether it pays."}, {"heading": "Marketing for Johar Town, Gulberg and DHA businesses", "content": "Many Lahore businesses serve a few nearby areas: a clinic in Johar Town, a restaurant in Gulberg or a salon in DHA. For them, area-targeted ads, a strong Google Business Profile with reviews and photos, and Instagram content about the neighbourhood bring more customers than city-wide campaigns. We set the targeting radius around your location and report enquiries by area."}],
     guideTitle: "Digital Marketing in Lahore: What Works in 2026",
     guide: [
       { heading: "Lahore runs on seasons", content: "Lawn launches, Eid, wedding season and back-to-school periods drive most of the year's demand for fashion, food, events and education brands. We plan creatives and budgets weeks ahead, so campaigns are ready before costs rise." },
@@ -2255,8 +2256,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "How much ad budget does a Lahore clothing brand need to start?", answer: "We usually suggest starting with PKR 3,000 to 10,000 a day in ad spend, paid to Meta or TikTok directly, on top of our management fee. We begin with a two-week test of creatives and audiences, then move budget to the ads that bring delivered orders, not just clicks." },
       { question: "How do you reduce fake COD orders from ads?", answer: "We send confirmed and delivered orders back to Meta through the Conversions API so the algorithm learns from real buyers, and we add order confirmation by WhatsApp or call before dispatch." },
-      { question: "Can you run campaigns for a sale starting next week?", answer: "Usually yes, if tracking is already in place. We need access to your ad accounts, the product feed and the offer details; creatives can be produced within a few days." },
-    ],
+      { question: "Can you run campaigns for a sale starting next week?", answer: "Usually yes, if tracking is already in place. We need access to your ad accounts, the product feed and the offer details; creatives can be produced within a few days." }, {"question": "Do you run TikTok ads for Lahore businesses?", "answer": "Yes. We plan TikTok content, run TikTok ads targeted to Lahore audiences and track orders and WhatsApp messages from TikTok alongside your other channels."}, {"question": "Can you target customers only in Johar Town or Gulberg?", "answer": "Yes. Google, Meta and TikTok ads can be targeted to a radius around your location or to specific areas, so your budget reaches customers who can actually visit you."}],
   },
   "digital-marketing-agency-karachi": {
     guideExtra: [{"heading": "What a monthly digital marketing plan includes", "content": "A typical Karachi plan combines Google Ads for people already searching for your service, Meta ads on Facebook and Instagram to reach new customers, Google Business Profile updates and reviews, and a monthly report showing spend, enquiries and cost per enquiry. Ad budgets are paid directly to Google and Meta from your own accounts, separate from our management fee."}, {"heading": "Choosing a digital marketing agency in Karachi", "content": "Ask how the agency measures results: clicks and likes are easy to buy, enquiries and sales are what matter. Check that ad accounts are created in your name, that you can see the campaigns yourself, and that there is no long lock-in contract. Ask for examples of campaigns in your industry and what they cost per enquiry."}],
@@ -2330,6 +2330,8 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
 
   /* ---------------- Web development pages ---------------- */
   "web-development-lahore": {
+    guideExtra: [{"heading": "How a website project runs with us", "content": "After a free call we send a fixed quote in PKR, design the key pages in Figma for your feedback, then build the site with a live preview link you can check at any time. Before launch we test speed and forms on real phones, connect Google Search Console and Analytics, and set up redirects if you are replacing an old site. Most Lahore business websites go live in two to four weeks."}, {"heading": "What you own at the end", "content": "The domain, hosting account, website files and admin logins are in your name. You can keep us on a monthly care plan for updates and backups, move to another developer or manage the site yourself, with nothing locked to us."}],
+    h1Before: "Website Development Company in",
     guideTitle: "Website Development in Lahore: A Practical Guide",
     guide: [
       { heading: "Fashion and retail stores that sell in season", content: "Lahore's lawn, bridal and pret brands make much of their revenue in a few weeks around each season and Eid. A store needs collections ready before launch day, product pages with fabric and size details, fast mobile pages and checkout with cash on delivery and order confirmation." },
@@ -2338,7 +2340,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { heading: "Clinics and healthcare", content: "Doctors and clinics in Gulberg, Model Town and Johar Town need appointment booking, doctor profiles and treatment pages that answer patients' questions in Urdu and English." },
       { heading: "Show up when Lahore searches", content: "Many searches include an area, such as Gulberg, Johar Town or DHA. Service pages that mention the areas you serve, a linked Google Business Profile and fast load times help you appear for those local searches." },
     ],
-    metaTitle: "Web Designer & Web Development in Lahore",
+    metaTitle: "Website Development Company in Lahore",
     extraKeywords: ["web designer in lahore", "web designer lahore", "website designer lahore"],
     caseStudyIds: ["silayi-pret", "luxora-women", "mizn-abayas", "zahh-beverages", "doughi", "studio-pink-designs"],
     keepFaqs: [0, 3],
@@ -2395,8 +2397,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Can my website take orders on WhatsApp?", answer: "Yes. We add WhatsApp order and enquiry buttons that send the product, size and customer details as a ready-made message, and we can connect the WhatsApp Business API for automatic confirmations." },
       { question: "Can you redesign our existing website without losing Google rankings?", answer: "Yes. We keep URLs where possible, set up 301 redirects for any that change, carry over titles and content that already rank, and check Search Console after launch." },
-      { question: "Will I be able to update the website myself?", answer: "Yes. We set up an easy content editor (WordPress, Shopify or a headless CMS) and show your team how to update pages, products and blog posts." },
-    ],
+      { question: "Will I be able to update the website myself?", answer: "Yes. We set up an easy content editor (WordPress, Shopify or a headless CMS) and show your team how to update pages, products and blog posts." }, {"question": "How much does website development cost in Lahore?", "answer": "A business website costs about PKR 35,000 to 70,000, a larger site with a CMS PKR 70,000 to 120,000, an online store PKR 60,000 to 200,000 and a custom web application from PKR 150,000. You receive a written fixed price after a free call."}],
   },
   "web-development-karachi": {
     guideExtra: [{"heading": "How to choose a website development company in Karachi", "content": "Ask to see three live websites the company built for businesses like yours and open them on your phone. Check who will own the domain, hosting and code, whether the price is fixed in writing, how long the site takes to build and what happens if you need changes after launch. A company that asks about your customers and enquiries before talking about design is usually a good sign."}, {"heading": "What a website costs in Karachi", "content": "With DEVSYNX, a business website of 5 to 10 pages costs about PKR 35,000 to 70,000, a larger site with a CMS PKR 70,000 to 120,000, an online store PKR 60,000 to 200,000 and a custom web application PKR 150,000 to 500,000. The price depends on pages, features, languages and integrations, and you get a written fixed quote after a free call."}],
