@@ -168,6 +168,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     ],
   },
   "software-house-faisalabad": {
+    guideExtra: [{"heading": "Software for Faisalabad beyond textiles", "content": "Alongside mills and exporters, Faisalabad has a large base of traders, distributors, schools, colleges, hospitals and clinics. We build stock and distribution systems for wholesalers in the city's markets, school management systems with fee vouchers and parent apps, and appointment and patient-record systems for clinics, as well as business websites that bring enquiries from Google."}, {"heading": "Choosing a software house in Faisalabad (FSD)", "content": "Whether you hire a local software house in FSD or a team elsewhere in Pakistan, compare them on live projects you can test, a written fixed price per milestone, who owns the source code and how support works after launch. Ask to meet the developers who will build your system, and start with a small paid phase if you are unsure."}],
     metaTitle: "Software House in Faisalabad from PKR 35,000",
     metaDescription: "Software house serving Faisalabad: websites from PKR 35,000, textile ERP, payroll and mobile apps. Fixed PKR price, full code ownership. Quote in 48 hours.",
     guideTitle: "Software for Faisalabad Businesses: A Practical Guide",
@@ -238,8 +239,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     },
     faqs: [
       { question: "Can you replace our Excel costing sheets with a system?", answer: "Yes. We turn your existing costing logic into a web app with approvals, version history and reports, starting with the sheets your team uses most." },
-      { question: "Do you set up Odoo for manufacturers?", answer: "Yes. We implement Odoo manufacturing, inventory and accounting modules and build custom add-ons where your process differs from the standard." },
-    ],
+      { question: "Do you set up Odoo for manufacturers?", answer: "Yes. We implement Odoo manufacturing, inventory and accounting modules and build custom add-ons where your process differs from the standard." }, {"question": "Are you a software company in Faisalabad?", "answer": "Our office is in Rawalpindi and we work with Faisalabad businesses remotely through video calls, WhatsApp and weekly demos, with visits for key milestones when needed."}, {"question": "Can you build a school management system for a Faisalabad school?", "answer": "Yes. We build admission, fee voucher, attendance, results and parent app systems for schools, colleges and academies."}],
   },
   "software-house-multan": {
     guideTitle: "Software and Websites for Multan Businesses",
@@ -2259,6 +2259,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     ],
   },
   "digital-marketing-agency-karachi": {
+    guideExtra: [{"heading": "What a monthly digital marketing plan includes", "content": "A typical Karachi plan combines Google Ads for people already searching for your service, Meta ads on Facebook and Instagram to reach new customers, Google Business Profile updates and reviews, and a monthly report showing spend, enquiries and cost per enquiry. Ad budgets are paid directly to Google and Meta from your own accounts, separate from our management fee."}, {"heading": "Choosing a digital marketing agency in Karachi", "content": "Ask how the agency measures results: clicks and likes are easy to buy, enquiries and sales are what matter. Check that ad accounts are created in your name, that you can see the campaigns yourself, and that there is no long lock-in contract. Ask for examples of campaigns in your industry and what they cost per enquiry."}],
     guideTitle: "Digital Marketing in Karachi: What Works in 2026",
     guide: [
       { heading: "Karachi is a WhatsApp-first market", content: "Most Karachi buyers message before they buy, whether it is a restaurant in Clifton, a clothing brand in Tariq Road or a clinic in Gulshan. We run click-to-WhatsApp campaigns with quick replies and saved catalogues, and track each conversation back to the ad that started it." },
@@ -2324,8 +2325,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { question: "Can you track which ads bring phone calls?", answer: "Yes. We set up call tracking numbers and WhatsApp click tracking for each campaign, so you can see which ad, keyword and Karachi area produced each call or chat, and stop paying for the ones that do not." },
       { question: "Do you run ads for B2B companies in Karachi?", answer: "Yes. For suppliers, logistics and service firms we combine Google Search ads for high-intent searches with LinkedIn ads aimed at job titles and industries, and send leads straight into your CRM or email." },
       { question: "Do you run B2B campaigns on LinkedIn?", answer: "Yes. For B2B companies we run LinkedIn and Google Search campaigns aimed at decision-makers, with lead forms connected to your CRM." },
-      { question: "Can you target specific areas of Karachi?", answer: "Yes. Meta and Google both allow radius and location targeting, so campaigns can focus on the neighbourhoods you deliver to or serve." },
-    ],
+      { question: "Can you target specific areas of Karachi?", answer: "Yes. Meta and Google both allow radius and location targeting, so campaigns can focus on the neighbourhoods you deliver to or serve." }, {"question": "How much does digital marketing cost in Karachi?", "answer": "Our management plans start at PKR 25,000, 45,000 or 75,000 a month depending on channels and scope. Ad spend is separate and paid directly to Google or Meta from your own accounts."}, {"question": "Will the ad accounts be in my name?", "answer": "Yes. Google Ads, Meta Business and Analytics accounts are created in your business name, and we work on them with access you can remove at any time."}],
   },
 
   /* ---------------- Web development pages ---------------- */
@@ -2399,6 +2399,8 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     ],
   },
   "web-development-karachi": {
+    guideExtra: [{"heading": "How to choose a website development company in Karachi", "content": "Ask to see three live websites the company built for businesses like yours and open them on your phone. Check who will own the domain, hosting and code, whether the price is fixed in writing, how long the site takes to build and what happens if you need changes after launch. A company that asks about your customers and enquiries before talking about design is usually a good sign."}, {"heading": "What a website costs in Karachi", "content": "With DEVSYNX, a business website of 5 to 10 pages costs about PKR 35,000 to 70,000, a larger site with a CMS PKR 70,000 to 120,000, an online store PKR 60,000 to 200,000 and a custom web application PKR 150,000 to 500,000. The price depends on pages, features, languages and integrations, and you get a written fixed quote after a free call."}],
+    h1Before: "Website Development Company in",
     guideTitle: "Website Development in Karachi: What to Get Right",
     guide: [
       { heading: "Built for Karachi's mobile shoppers", content: "Most Karachi customers find businesses on their phones, often on mobile data while commuting. Pages need to load in a couple of seconds, show prices and contact options without scrolling, and open WhatsApp in one tap." },
@@ -2407,7 +2409,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { heading: "B2B websites for traders and manufacturers", content: "Distributors and manufacturers in SITE, Korangi and Port Qasim need product catalogues, dealer enquiry forms and export-ready English pages rather than a basic brochure site." },
       { heading: "Ranking in Karachi searches", content: "Searchers often add an area, such as Clifton, DHA, Gulshan or Saddar. Clear service pages, a Google Business Profile linked to your site and fast load times help you appear for those local searches." },
     ],
-    metaTitle: "Web Designer & Web Development in Karachi",
+    metaTitle: "Website Development Company in Karachi",
     extraKeywords: ["web designer karachi", "web designer in karachi", "website designer karachi"],
     caseStudyIds: ["nw-canvas", "rbo-accounting", "smart-links-cabling", "zahh-beverages", "orvex-booths", "alpha-ahead-real-estate"],
     keepFaqs: [0, 3],
@@ -2467,7 +2469,6 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { question: "Can you build a portal where our customers log in?", answer: "Yes. We build secure customer portals with logins, document downloads, shipment or application status and an admin panel for your staff, connected to your existing systems through an API." },
       { question: "Do you provide hosting for Karachi businesses?", answer: "Yes. We set up fast hosting with daily backups, SSL and uptime monitoring, or deploy to your own cloud account so you keep full control." },
       { question: "Can our website show live stock from our POS?", answer: "Yes. We connect the website to your POS or ERP so product availability and prices update automatically." },
-      { question: "Do you build catalogue websites for manufacturers?", answer: "Yes. We build searchable catalogues with specifications, datasheets and RFQ forms, similar to the export catalogue we built for NW Canvas Industry." },
-    ],
+      { question: "Do you build catalogue websites for manufacturers?", answer: "Yes. We build searchable catalogues with specifications, datasheets and RFQ forms, similar to the export catalogue we built for NW Canvas Industry." }, {"question": "How long does website development take in Karachi?", "answer": "A business website usually takes two to three weeks, an online store three to five weeks and a custom web application four to ten weeks, depending on content and features."}, {"question": "Do you work with Karachi businesses remotely?", "answer": "Yes. Our team is in Rawalpindi and works with Karachi clients over video calls and WhatsApp, with a live preview link and a demo every week."}],
   },
 };
