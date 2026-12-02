@@ -22,7 +22,7 @@ export const toolPages: ToolPage[] = [
     slug: "app-development-cost-calculator",
     path: "/tools/app-development-cost-calculator/",
     navLabel: "App Development Cost Calculator",
-    metaTitle: "App Development Cost in 2026: Free Calculator",
+    metaTitle: "App Development Cost Calculator (Free, 2026)",
     metaDescription:
       "Free app cost calculator: pick platforms, size and features for a fixed-price estimate in USD and PKR plus a timeline. Most apps cost $600–2,500.",
     keywords: ["app development cost calculator", "app development cost", "how much does it cost to build an app", "mobile app cost estimator", "app cost calculator"],
@@ -164,7 +164,7 @@ export const toolPages: ToolPage[] = [
     slug: "website-cost-calculator",
     path: "/tools/website-cost-calculator/",
     navLabel: "Website Cost Calculator",
-    metaTitle: "Website Development Cost 2026: Free Calculator",
+    metaTitle: "Website Cost Calculator: Free Price Estimate 2026",
     metaDescription:
       "Free website cost calculator: pick the site type, design and features for a fixed-price estimate in USD and PKR, from $100 landing pages to $2,000 web apps.",
     keywords: ["website cost calculator", "website development cost", "how much does a website cost", "web design cost calculator", "ecommerce website cost"],
