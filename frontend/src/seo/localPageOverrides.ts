@@ -1611,6 +1611,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [{ question: "Can you take over a project from another agency?", answer: "Yes. We review the existing code and infrastructure, fix urgent issues, write down how everything works and then continue development, recommending a rebuild only if the code cannot reasonably be maintained." }, { question: "Do you build software that complies with UK GDPR?", answer: "We build with data protection by design: minimal data collection, encryption, access controls, audit logs and UK or EU hosting where required, and we sign a data processing agreement." }, { question: "What overlap do you have with UK hours?", answer: "Pakistan is 4 to 5 hours ahead of the UK, so our afternoon overlaps your whole morning for calls, and most of the build work is done before your day starts." }],
   },
   "software-house-pakistan": {
+    guideExtra: [{"heading": "What a software house in Pakistan builds", "content": "Pakistani software houses build websites, mobile apps, business software such as ERP, POS, school and clinic systems, e-commerce stores, and increasingly AI tools and automation. Many also work for clients abroad. DEVSYNX does all of these from Rawalpindi, for businesses across Pakistan and in the Gulf, US and UK."}, {"heading": "Comparing software houses in Pakistan", "content": "Rankings and \"top 10\" lists rarely tell you who is right for your project. Compare a short list on live work similar to yours, the people who will actually build it, a written fixed price, ownership of code and accounts, and what support costs after launch. A small paid first phase is the safest way to test a new partner."}, {"heading": "Prices across Pakistan", "content": "Our prices are the same whichever city you are in: business websites from PKR 35,000, online stores from PKR 60,000, web applications from PKR 150,000, mobile apps from PKR 200,000 and ERP systems from PKR 250,000, each with a written fixed quote after a free call."}],
     guideTitle: "Choosing a Software House in Pakistan: A Practical Guide",
     guide: [
       { heading: "Look at live work, not promises", content: "Ask for websites you can open, apps you can download and two clients you can speak to. A software house that cannot show working products in your type of project is a risk, whatever its price." },
@@ -1622,8 +1623,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     metaTitle: "Software House in Pakistan from PKR 35,000",
     metaDescription: "Software house in Pakistan: websites from PKR 35,000, mobile apps from PKR 200,000, ERP and AI automation. Fixed prices, 70+ case studies, quote in 48 hours.",
     faqs: [
-      { question: "How do you work with clients in other Pakistani cities?", answer: "Most projects run remotely: a kickoff call, a written fixed-price proposal, weekly demo calls and a WhatsApp group with the team. For larger projects we travel for the kickoff and key milestones, and you can always visit our office in Rawalpindi." },
-    ],
+      { question: "How do you work with clients in other Pakistani cities?", answer: "Most projects run remotely: a kickoff call, a written fixed-price proposal, weekly demo calls and a WhatsApp group with the team. For larger projects we travel for the kickoff and key milestones, and you can always visit our office in Rawalpindi." }, {"question": "Which cities in Pakistan do you serve?", "answer": "We are based in Rawalpindi and work with businesses across Pakistan, including Islamabad, Lahore, Karachi, Faisalabad, Multan, Peshawar and Sialkot, in person in the Twin Cities and remotely elsewhere."}, {"question": "Is DEVSYNX a registered company?", "answer": "Yes. DEVSYNX Private Limited is a registered company with its office on Old Airport Road, Chaklala Cantt., Rawalpindi."}],
   },
   "web-design-company-dubai": {
     metaTitle: "Web Design & Development Company in Dubai",
@@ -1664,6 +1664,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     ],
   },
   "app-development-company-pakistan": {
+    guideExtra: [{"heading": "Hiring app developers in Pakistan: what to check", "content": "Ask to install two or three apps the team has published on Google Play or the App Store and try them yourself. Confirm that the app will be published under your own developer accounts, that you receive the full source code, and that the price is fixed for each milestone. Check how the team handles testing on real phones, updates for new Android and iOS versions, and bug fixes after launch."}, {"heading": "Native or cross-platform?", "content": "For most Pakistani businesses, one cross-platform app built in Flutter or React Native is the right choice: it runs on Android and iPhone from one codebase, costs less and is quicker to update. Native apps in Kotlin or Swift make sense for apps that rely heavily on device hardware, complex animations or maximum performance, such as some games or camera-based apps."}, {"heading": "Apps we commonly build in Pakistan", "content": "Food and grocery ordering with rider tracking, booking apps for clinics, salons and service providers, school apps for parents and teachers, sales and field-staff apps that work offline, loyalty apps for retailers, and customer apps for real estate and housing societies. Each comes with an admin panel so your team can manage orders, users and content."}],
     extraKeywords: ["mobile app development company in pakistan", "mobile app development services in pakistan", "app development agency pakistan", "mobile app developers in pakistan"],
     guideTitle: "Building a Mobile App in Pakistan: A Practical Guide",
     guide: [
@@ -1676,8 +1677,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Can my app accept JazzCash, Easypaisa and card payments?", answer: "Yes. We integrate JazzCash, Easypaisa and card payments through local payment gateways, plus cash on delivery where it suits your business, and send payment confirmations by SMS or WhatsApp." },
       { question: "Do you publish the app on Google Play and the App Store?", answer: "Yes. We prepare the store listings, screenshots and privacy details, publish under your own developer accounts and handle reviewer questions until the app is approved." },
-      { question: "What happens after the app launches?", answer: "We offer a monthly support plan for fixes, updates for new Android and iOS versions and small improvements, so the app keeps working as phones and stores change." },
-    ],
+      { question: "What happens after the app launches?", answer: "We offer a monthly support plan for fixes, updates for new Android and iOS versions and small improvements, so the app keeps working as phones and stores change." }, {"question": "How much does a mobile app cost in Pakistan?", "answer": "With DEVSYNX, a mobile app usually costs PKR 200,000 to 700,000 (about $700 to $2,500) depending on features, user types and integrations. You receive a written fixed price after a free call."}, {"question": "Do you build apps in Flutter or React Native?", "answer": "Both. We usually recommend Flutter or React Native so one codebase runs on Android and iPhone, and use native Kotlin or Swift when an app needs it."}],
   },
   "web-development-company-calgary": {
     metaTitle: "Web Development Company in Calgary",
@@ -1685,6 +1685,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
   },
   /* ---------------- Rawalpindi service pages (run 19) ---------------- */
   "seo-services-rawalpindi": {
+    guideExtra: [{"heading": "What SEO costs in Rawalpindi", "content": "Local SEO for one location starts at PKR 25,000 a month, broader business SEO at PKR 45,000 and e-commerce or national SEO at PKR 75,000. Every plan starts with a free audit, and there is no long lock-in contract."}, {"heading": "How long SEO takes in Rawalpindi", "content": "Google Business Profile improvements and technical fixes often show results within weeks. Ranking pages for competitive Rawalpindi and Islamabad searches usually takes three to six months, and we report progress every month so you can see what is moving."}],
     metaTitle: "SEO Services in Rawalpindi | Local SEO Company",
     caseStudyIds: ["fix-it-bilal", "acutepharmacy", "progenius-students-seo", "ustaad-ae", "google-review-removal", "rbo-accounting"],
     keepFaqs: [0, 2],
@@ -1717,10 +1718,10 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Do you have an office in Rawalpindi?", answer: "Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi. You can meet the team in person or work with us fully online on WhatsApp and video calls." },
       { question: "Is SEO for Rawalpindi different from SEO for Islamabad?", answer: "The process is the same, but the keywords and areas differ. Many Rawalpindi customers search with the city name or for their own area, so we target Rawalpindi searches directly while also covering twin-city searches." },
-      { question: "How quickly can my business appear on Google Maps in Rawalpindi?", answer: "A newly optimised Google Business Profile often starts getting more views within a few weeks. Ranking in the top three map results for competitive searches usually takes two to four months of reviews, posts and local signals." },
-    ],
+      { question: "How quickly can my business appear on Google Maps in Rawalpindi?", answer: "A newly optimised Google Business Profile often starts getting more views within a few weeks. Ranking in the top three map results for competitive searches usually takes two to four months of reviews, posts and local signals." }, {"question": "How much do SEO services cost in Rawalpindi?", "answer": "Plans start at PKR 25,000 a month for local SEO, PKR 45,000 for business SEO and PKR 75,000 for e-commerce or national SEO, after a free audit."}, {"question": "How long does SEO take to work in Rawalpindi?", "answer": "Map and technical improvements often show within weeks; steady rankings for competitive searches usually take three to six months."}],
   },
   "digital-marketing-agency-rawalpindi": {
+    guideExtra: [{"heading": "What our Rawalpindi marketing plans include", "content": "A typical plan combines Google Ads for people searching for your service, Facebook and Instagram ads to reach new customers in Rawalpindi and Islamabad, a well-maintained Google Business Profile with reviews, and a monthly report showing spend, enquiries and cost per enquiry. Ad budgets are paid directly to Google and Meta from your own accounts."}, {"heading": "Choosing a digital marketing agency in Rawalpindi", "content": "Ask how results are measured, who owns the ad accounts, whether there is a minimum contract and what the agency has achieved for businesses like yours. A good agency talks about enquiries, bookings and sales rather than likes and reach, and lets you see the campaigns yourself."}],
     metaTitle: "Digital Marketing Agency in Rawalpindi",
     caseStudyIds: ["fix-it-bilal", "scale-with-ads", "zahh-beverages", "mizn-abayas", "funnels-that-print", "whatsapp-business-api"],
     keepFaqs: [0, 2],
@@ -1753,8 +1754,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Can I meet your marketing team in Rawalpindi?", answer: "Yes. Our office is on Old Airport Road, Chaklala Cantt. You can meet us there or work with us online over WhatsApp and video calls." },
       { question: "Do you run ads for Rawalpindi and Islamabad together?", answer: "Yes. We can target both cities as one market or run separate campaigns for each, depending on where you can deliver or where your customers come from." },
-      { question: "Do you work with small shops and clinics?", answer: "Yes. Our starter package from PKR 25,000 a month is built for single-location businesses such as clinics, academies and shops." },
-    ],
+      { question: "Do you work with small shops and clinics?", answer: "Yes. Our starter package from PKR 25,000 a month is built for single-location businesses such as clinics, academies and shops." }, {"question": "How much does digital marketing cost in Rawalpindi?", "answer": "Our management plans start at PKR 25,000, 45,000 or 75,000 a month depending on channels and scope. Ad spend is separate and paid directly to Google or Meta from your own accounts."}],
   },
   "web-development-rawalpindi": {
     metaTitle: "Web Development Company in Rawalpindi",
