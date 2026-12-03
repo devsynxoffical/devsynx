@@ -3,6 +3,7 @@ import { clientProjects } from "@/data/clients";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/seo/metadata";
 import { pathToAbsoluteUrl } from "@/seo/priorityPages";
 import type { LocalPage } from "@/seo/localPages";
+import { CoreServiceLinks, CORE_SERVICE_PATHS } from "@/components/CoreServiceLinks";
 
 const PHONE_DISPLAY = "+92 302 946 2542";
 const PHONE_TEL = "+923029462542";
@@ -263,6 +264,8 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
           </div>
         </div>
       </section>
+
+      {CORE_SERVICE_PATHS.has(page.path) ? <CoreServiceLinks currentPath={page.path} /> : null}
 
       {/* FAQ */}
       <section className="city-section city-section--alt">

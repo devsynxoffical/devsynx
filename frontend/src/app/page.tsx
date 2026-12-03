@@ -6,10 +6,10 @@ import { pathToAbsoluteUrl, priorityPageLinks } from "@/seo/priorityPages";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Custom Software Development Company and AI | DEVSYNX",
+    absolute: "Software Development Company in Pakistan | DEVSYNX",
   },
   description:
-    "DEVSYNX builds custom software, AI automation, web and mobile apps for startups and growing companies in the US, UK and Pakistan. Book a free call.",
+    "DEVSYNX is a software development company in Pakistan building custom software, AI automation, web and mobile apps for clients in the US, UK and Gulf.",
   alternates: {
     canonical: pathToAbsoluteUrl("/"),
   },

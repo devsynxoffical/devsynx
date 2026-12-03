@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import "@/styles/home.css";
 import Link from "next/link";
@@ -36,16 +34,17 @@ export default function HomePage() {
                 </div>
 
                 <h1 className="hero__title stagger-item">
-                  Custom Software <br />
+                  Software <br />
                   Development Company <br />
                   <span style={{ color: '#FDBD02' }}>for Web, Mobile</span> <br />
                   <span style={{ color: '#FDBD02' }}>&amp; AI Solutions</span>
                 </h1>
 
                 <p className="hero__subtitle stagger-item">
-                  We help startups and businesses ship faster with custom
-                  software development, intelligent automation, and AI systems
-                  built to scale from day one.
+                  We help startups and businesses ship faster with{" "}
+                  <Link href="/custom-software-development-company/">custom software development</Link>,
+                  intelligent automation, and AI systems built to scale from day one.
+                  Based in Pakistan, working with clients in the US, UK and the Gulf.
                 </p>
 
                 <div className="hero__actions stagger-item">

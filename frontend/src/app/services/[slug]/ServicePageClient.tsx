@@ -1,9 +1,8 @@
-"use client";
-
 import "@/styles/service-detail.css";
 import "@/styles/clients.css";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { CoreServiceLinks } from "@/components/CoreServiceLinks";
 import { FAQ } from "@/components/FAQ";
 import { PortfolioCardThumbnail } from "@/components/PortfolioCardThumbnail";
 import { clientProjects } from "@/data/clients";
@@ -368,6 +367,8 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
           </div>
         </div>
       </section>
+
+      <CoreServiceLinks currentPath={`/services/${service.slug}/`} />
 
       {/* Related Services */}
       <section className="section section--alt">

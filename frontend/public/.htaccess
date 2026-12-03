@@ -10,6 +10,13 @@ RewriteRule ^solutions/ai-automation-services/?$ /services/ai-automation/ [R=301
 RewriteRule ^solutions/?$ /services/ [R=301,L]
 RewriteRule ^global/singapore/web-development/?$ /services/custom-web-development/ [R=301,L]
 RewriteRule ^global/?$ /usa/ [R=301,L]
+# Retired /global/ and /solutions/ pages (were noindex or already redirected): send to the matching live page
+RewriteRule ^global/(usa|uk|canada|australia|germany|uae)(/.*)?$ /$1/ [R=301,L]
+RewriteRule ^global/dubai(/.*)?$ /software-development-company-dubai/ [R=301,L]
+RewriteRule ^global/qatar(/.*)?$ /software-development-company-doha/ [R=301,L]
+RewriteRule ^global/saudi-arabia(/.*)?$ /software-development-company-saudi-arabia/ [R=301,L]
+RewriteRule ^global/.+ /locations/ [R=301,L]
+RewriteRule ^solutions/.+ /services/ [R=301,L]
 RewriteRule ^portfolio/mobile-apps/?$ /portfolio/mobile-applications/ [R=301,L]
 
 # 1. Disable MultiViews to avoid conflicts with index.html files
