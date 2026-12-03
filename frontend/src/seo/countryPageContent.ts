@@ -69,7 +69,7 @@ const contentBySlug: Record<string, CountryContent> = {
     whyOffshore:
       "Our remote model fits Dubai and Abu Dhabi teams that need speed, bilingual-ready UX, and integration with regional payment and CRM tools.",
     delivery:
-      "We align milestones to GST-friendly reporting, provide Arabic-ready UI foundations when needed, and ship mobile-first experiences for high mobile usage.",
+      "We align milestones with VAT-ready invoicing and reporting, provide Arabic-ready UI foundations when needed, and ship mobile-first experiences for high mobile usage.",
     industries: ["Real Estate", "Logistics", "Hospitality", "Retail", "Government Tech"],
     guideTitle: "Working With DEVSYNX From the UAE",
     guide: [

@@ -102,10 +102,12 @@ export const Footer: React.FC = () => {
               <li><Link href="/software-house-islamabad/" className="footer__link">Islamabad (HQ)</Link></li>
               <li><Link href="/software-house-lahore/" className="footer__link">Lahore</Link></li>
               <li><Link href="/software-house-karachi/" className="footer__link">Karachi</Link></li>
+              <li><Link href="/uae/" className="footer__link">UAE</Link></li>
               <li><Link href="/software-development-company-dubai/" className="footer__link">Dubai</Link></li>
               <li><Link href="/it-company-abu-dhabi/" className="footer__link">Abu Dhabi</Link></li>
               <li><Link href="/software-development-company-riyadh/" className="footer__link">Riyadh</Link></li>
               <li><Link href="/software-development-company-doha/" className="footer__link">Doha</Link></li>
+              <li><Link href="/software-development-company-saudi-arabia/" className="footer__link">Saudi Arabia</Link></li>
               <li><Link href="/software-development-company-new-york/" className="footer__link">New York</Link></li>
               <li><Link href="/software-development-company-london/" className="footer__link">London</Link></li>
               <li><Link href="/locations/" className="footer__link footer__link--all">All Locations →</Link></li>
