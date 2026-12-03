@@ -57,9 +57,11 @@ export default async function ServicePage({ params }: Props) {
   }
 
   const currentIndex = services.findIndex((s) => s.slug === slug);
-  const relatedServices = services
-    .filter((_, i) => i !== currentIndex)
-    .slice(0, 3);
+  // Rotate related services (the next 3 after this one) so every service page gets
+  // internal links, instead of always linking the first 3 services
+  const relatedServices = [1, 2, 3]
+    .map((step) => services[(currentIndex + step) % services.length])
+    .filter((s) => s.slug !== slug);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },

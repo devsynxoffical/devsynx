@@ -247,7 +247,8 @@ function softwareHousePage(c: PkCity): LocalPage {
     related: [
       ...(PK_NEARBY[c.key] ?? []).map((n) => ({ href: `/software-house-${n.key}/`, label: `Software House ${n.name}` })),
       ...pkRelated.filter((r) => r.href !== path && !(PK_NEARBY[c.key] ?? []).some((n) => r.href === `/software-house-${n.key}/`)),
-    ].concat(c.links.seo ? [{ href: c.links.seo, label: `SEO Services ${c.name}` }] : []),
+    ].concat(c.links.web ? [{ href: c.links.web, label: `Web Development ${c.name}` }] : [])
+      .concat(c.links.seo ? [{ href: c.links.seo, label: `SEO Services ${c.name}` }] : []),
     faqs: [
       { question: `Does DEVSYNX have an office in ${c.name}?`, answer: `Our office is in Rawalpindi, next to Islamabad. We serve ${c.name} clients remotely through WhatsApp, Google Meet and a shared project board, and we travel to ${c.name} for kickoff or milestone meetings on larger projects.` },
       { question: `How much does a software house in ${c.name} charge?`, answer: "A business website typically costs PKR 35,000 to 120,000, a custom web app or MVP PKR 150,000 to 500,000, a mobile app PKR 200,000 to 700,000 and an ERP rollout PKR 250,000 to 1,100,000. You get a fixed-price proposal before any work starts." },

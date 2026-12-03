@@ -125,7 +125,7 @@ export default function ClientsPage() {
         label="Proven Track Record & Global Portfolio"
         title={
           <>
-            Engineering Excellence for <span className="text-gradient">Global Clients</span>
+            Client Case Studies: <span className="text-gradient">70+ Projects We Built</span>
           </>
         }
         subtitle="Explore our live software platforms, high-converting e-commerce flagships, mobile applications, and SEO architectures engineered across 15+ countries."

@@ -150,7 +150,7 @@ export default function PortfolioHubPage() {
         label="Verified Engineering Track Record & Global Portfolio"
         title={
           <>
-            Engineering Excellence for <span className="text-gradient">Global Clients</span>
+            Our Portfolio: <span className="text-gradient">Apps, Software, SEO and Design</span>
           </>
         }
         subtitle="Explore our specialized portfolio domains below or browse our full showcase of live websites, mobile apps, SaaS platforms, and SEO architectures across 15+ countries."

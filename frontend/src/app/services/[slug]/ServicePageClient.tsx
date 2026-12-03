@@ -259,7 +259,7 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
               <div className="section__header">
                 <span className="section__label">Pricing</span>
                 <h2 className="section__title">
-                  {service.shortTitle} <span className="text-gradient">Prices</span>
+                  {service.shortTitle} <span className="text-gradient">Pricing</span>
                 </h2>
                 {service.pricingNote ? <p className="section__subtitle">{service.pricingNote}</p> : null}
               </div>

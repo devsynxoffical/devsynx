@@ -35,6 +35,7 @@ which only the owner can create. Rankings cannot be guaranteed.
 6. Never delete, rename or redirect existing URLs without checking Search Console first.
 7. Build, link check and schema check must pass before pushing. Pushing deploys automatically.
 8. At most 4 new pages per run and 10 per week. Improving existing pages counts as progress too.
+9. Do not change titles or meta descriptions that the 90-day SEO plan set (commits starting "SEO week"). On 3 Dec the vendor-checklist post's title was found reverted; it has been restored. To change one, note the reason in the run log first.
 
 ## 12-hour run checklist
 

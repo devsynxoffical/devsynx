@@ -110,7 +110,7 @@ export const servicePageConfigs: GlobalConfig[] = [
     ],
     highlights: {
       tag: "What We Build With AI",
-      title: "AI Development Services",
+      title: "AI Products and Features We Build",
       cards: [
         { icon: "💬", title: "RAG Chatbots & Assistants", text: "Assistants that answer from your documents, policies and product data, with sources shown." },
         { icon: "🤖", title: "AI Agents", text: "Agents that look up records, book appointments, create tickets and update your CRM." },

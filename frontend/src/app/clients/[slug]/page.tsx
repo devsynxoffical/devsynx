@@ -59,13 +59,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const maxTitleLen = 48;
   const rawTitle = `${project.clientName}: ${project.projectTitle} Case Study`;
-  const cleanTitle = rawTitle.length > maxTitleLen
-    ? `${project.clientName} Case Study`
-    : rawTitle;
+  const shortTitle = `${project.clientName}: ${project.projectTitle}`;
+  const cleanTitle = rawTitle.length <= maxTitleLen
+    ? rawTitle
+    : shortTitle.length <= maxTitleLen
+      ? shortTitle
+      : `${project.clientName} Case Study`;
 
   const topMetric = project.metrics?.[0]?.value ? `${project.metrics[0].label}: ${project.metrics[0].value}. ` : "";
   const rawDesc = `How DEVSYNX built ${project.projectTitle} for ${project.clientName}: ${topMetric}${project.description}`;
-  const cleanDesc = rawDesc.slice(0, 155);
+  // Cut at a word boundary so descriptions never end mid-word
+  const cleanDesc = rawDesc.length <= 155
+    ? rawDesc
+    : `${rawDesc.slice(0, 154).replace(/[\s,;:.]+\S*$/, "")}.`;
 
   return buildPageMetadata({
     title: cleanTitle,

@@ -29,7 +29,7 @@ export const gulfPages4: LocalPage[] = [
     navLabel: "Saudi Arabia",
     metaTitle: "Software Development Company in Saudi Arabia",
     metaDescription:
-      "Software development company for Saudi Arabia: Arabic and English web apps, mobile apps, Salla and Zid stores, ZATCA-ready invoicing and AI automation. Fixed SAR or USD prices.",
+      "Software development company for Saudi Arabia: Arabic and English web and mobile apps, Salla and Zid stores, ZATCA-ready invoicing. Fixed SAR or USD prices.",
     keywords: [
       "software development company in saudi arabia",
       "software development companies in saudi arabia",
@@ -127,7 +127,7 @@ export const gulfPages4: LocalPage[] = [
     navLabel: "Software Development Jeddah",
     metaTitle: "Software Development Company in Jeddah",
     metaDescription:
-      "Software and app development for Jeddah businesses: e-commerce, booking and travel platforms, logistics tools and bilingual websites. Remote team, fixed SAR or USD pricing.",
+      "Software and app development for Jeddah: e-commerce, booking and travel platforms, logistics tools and bilingual websites. Fixed SAR or USD pricing.",
     keywords: [
       "software development company jeddah",
       "software company in jeddah",
@@ -220,7 +220,7 @@ export const gulfPages4: LocalPage[] = [
     navLabel: "Bahrain",
     metaTitle: "Software Development Company in Bahrain",
     metaDescription:
-      "Software development for Bahrain: fintech and banking tools, web apps, mobile apps and bilingual websites for Manama businesses. Remote team, fixed BHD or USD pricing.",
+      "Software development for Bahrain: fintech tools, web and mobile apps and bilingual websites for Manama businesses. Remote team, fixed BHD or USD pricing.",
     keywords: [
       "software development company bahrain",
       "software company in bahrain",

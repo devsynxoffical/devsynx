@@ -114,7 +114,12 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
 
-  const related = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 4);
+  // Rotate related posts (the next 4 after this one) so every post gets internal links,
+  // instead of always showing the first 4 posts in the list
+  const postIndex = blogPosts.findIndex((item) => item.slug === post.slug);
+  const related = [1, 2, 3, 4]
+    .map((step) => blogPosts[(postIndex + step) % blogPosts.length])
+    .filter((item) => item.slug !== post.slug);
   const faqItems = post.faqs ?? [];
   const matchingService = getMatchingService(post.slug);
   const wordCount = [post.intro, ...post.sections.map((s) => s.content), ...faqItems.map((f) => f.answer)]
