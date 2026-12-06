@@ -32,7 +32,7 @@ const IMAGE_RULES: [RegExp, string][] = [
 export function heroImageFor(key: string): string {
   const k = key.toLowerCase();
   for (const [re, img] of IMAGE_RULES) if (re.test(k)) return `/images/hero/${img}.webp`;
-  return "/images/hero/team.webp";
+  return "/images/hero/dev-desk.webp";
 }
 
 /* ------------------------------------------------------------------ */
@@ -302,7 +302,7 @@ export function InsightsCards({ count = 3, seed = "" }: { count?: number; seed?:
             <Link href={`/blog/${p.slug}/`} className="kit-insight" key={p.slug}>
               <div className="kit-insight__media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={heroImageFor(p.slug)} alt="" loading="lazy" width={1344} height={752} />
+                <img src={`/images/blog/${p.slug}.webp`} alt={p.title} loading="lazy" width={1344} height={752} />
               </div>
               <div className="kit-insight__body">
                 <span className="kit-insight__kicker">Guide</span>

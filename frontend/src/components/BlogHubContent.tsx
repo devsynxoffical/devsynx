@@ -21,20 +21,20 @@ export function BlogHubContent() {
 
       <section className="section">
         <div className="container">
-          <div className="services-grid services-grid--full">
+          <div className="kit-insights">
             {blogPosts.map((post, index) => (
               <AnimatedSection key={post.slug} animation="fade-up" delay={(index % 4) * 60}>
-                <Link href={`/blog/${post.slug}/`} className="service-card service-card--detailed">
-                  <div className="service-card__gradient-bar" style={{ background: "linear-gradient(90deg, var(--color-primary), var(--color-accent))" }}></div>
-                  <div className="service-card__header">
-                    <div className="service-card__number">{String(index + 1).padStart(2, "0")}</div>
-                    <div className="service-card__arrow">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-                    </div>
+                <Link href={`/blog/${post.slug}/`} className="kit-insight">
+                  <div className="kit-insight__media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/blog/${post.slug}.webp`} alt={post.title} loading={index < 3 ? "eager" : "lazy"} width={1344} height={752} />
                   </div>
-                  <h2 className="service-card__title">{post.title}</h2>
-                  <p className="service-card__desc">{post.description}</p>
-                  <span className="service-card__link">Read article</span>
+                  <div className="kit-insight__body">
+                    <span className="kit-insight__kicker">Guide</span>
+                    <h2 className="kit-insight__title">{post.title}</h2>
+                    <p className="kit-card__text">{post.description}</p>
+                    <span className="kit-insight__more">Read the guide →</span>
+                  </div>
                 </Link>
               </AnimatedSection>
             ))}

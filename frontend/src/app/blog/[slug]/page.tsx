@@ -10,7 +10,7 @@ import {
   buildFaqSchema,
   buildPageMetadata,
 } from "@/seo/metadata";
-import { PageHero } from "@/components/PageHero";
+import { ImageHero } from "@/components/kit/PageKit";
 import { CtaSection } from "@/components/CtaSection";
 import { FaqBlock } from "@/components/FaqBlock";
 
@@ -154,11 +154,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       
-      <PageHero
-        label="Engineering Insights"
-        title={post.h1}
-        subtitle={post.intro}
-      />
+      <ImageHero image={`/images/blog/${post.slug}.webp`} badge="Guide" title={post.h1} subtitle={post.intro} />
 
       {/* Author & Editorial Metadata Header */}
       <section className="section" style={{ paddingTop: "24px", paddingBottom: "24px" }}>
