@@ -10,8 +10,8 @@ import {
   buildPageMetadata,
   buildProfessionalServiceSchema,
 } from "@/seo/metadata";
-import { PageHero } from "@/components/PageHero";
-import { CtaSection } from "@/components/CtaSection";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, TechStackStrip, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 
 const countryLandingSlugs = [
   "usa",
@@ -81,7 +81,7 @@ const countryMetaMap: Record<string, CountryMetaConfig> = {
         <span className="text-gradient">UAE &amp; GCC Brands</span>
       </>
     ),
-    heroSubtitle: "Bilingual English/Arabic digital experiences, enterprise ERPs, and sub-second voice AI agents engineered for Dubai, Abu Dhabi, and Gulf businesses with 100% real-time GST overlap.",
+    heroSubtitle: "Bilingual English/Arabic digital experiences, enterprise ERPs, and sub-second voice AI agents engineered for Dubai, Abu Dhabi, and Gulf businesses, working within Gulf business hours.",
     keywords: [
       "software development company uae",
       "web development company dubai",
@@ -351,18 +351,26 @@ export default async function CountryLandingPage({ params }: Props) {
         </>
       )}
 
-      <PageHero
-        label={country.name}
+      <ImageHero
+        image={heroImageFor(country.slug === "uae" ? "dubai" : country.slug)}
+        badge={country.name}
         title={
           metaConfig?.heroTitle || (
             <>
-              Offshore software development for{" "}
-              <span className="text-gradient">{country.name}</span> businesses
+              Offshore software development for <span>{country.name}</span> businesses
             </>
           )
         }
         subtitle={metaConfig?.heroSubtitle || content.intro}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542" target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+          </>
+        }
       />
+      <StatsBand />
+      <ClientLogoWall />
 
       {highlight && (
         <section className="section" style={{ paddingTop: "24px", paddingBottom: "24px" }}>
@@ -559,12 +567,10 @@ export default async function CountryLandingPage({ params }: Props) {
         </section>
       )}
 
-      <CtaSection
-        title={`Start a project in ${country.name}`}
-        subtitle="Get a dedicated team aligned to your timezone, goals, and delivery timeline."
-        primaryLabel={`Start a project in ${country.name}`}
-        secondaryLabel="Explore all services"
-      />
+      <EngagementModels />
+      <TechStackStrip />
+      <InsightsCards seed={country.slug} />
+      <LeadForm context={`/${country.slug}/`} />
     </>
   );
 }
