@@ -23,6 +23,7 @@ import "@/styles/about.css";
 import "@/styles/city-landing.css";
 import "@/styles/nav.css";
 import "@/styles/responsive.css";
+import "@/styles/kit.css";
 
 export const viewport: Viewport = {
   width: "device-width",

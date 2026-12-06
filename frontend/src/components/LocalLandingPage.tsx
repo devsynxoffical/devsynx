@@ -4,6 +4,19 @@ import { buildBreadcrumbSchema, buildFaqSchema } from "@/seo/metadata";
 import { pathToAbsoluteUrl } from "@/seo/priorityPages";
 import type { LocalPage } from "@/seo/localPages";
 import { CoreServiceLinks, CORE_SERVICE_PATHS } from "@/components/CoreServiceLinks";
+import {
+  ImageHero,
+  StatsBand,
+  SplitImage,
+  CardGrid,
+  ClientLogoWall,
+  EngagementModels,
+  TechStackStrip,
+  InsightsCards,
+  SectionHead,
+  heroImageFor,
+} from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 
 const PHONE_DISPLAY = "+92 302 946 2542";
 const PHONE_TEL = "+923029462542";
@@ -47,106 +60,41 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      {/* Hero */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            {page.badge}
-          </div>
-          <h1 className="city-title">
+      <ImageHero
+        image={heroImageFor(page.slug)}
+        badge={page.badge}
+        title={
+          <>
             {page.h1Before} <span>{page.h1Highlight}</span>
             {page.h1After ? ` ${page.h1After}` : ""}
-          </h1>
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Quick Answer</span>
-            </div>
-            <p className="direct-answer-box__text">{page.quickAnswer}</p>
-          </div>
-          <div className="city-cta-bar">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 WhatsApp Us ({PHONE_DISPLAY})
+          </>
+        }
+        subtitle={page.quickAnswer}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">
+              💬 WhatsApp {PHONE_DISPLAY}
             </a>
-            <a href={`tel:${PHONE_TEL}`} className="btn-phone">
-              📞 Call {PHONE_DISPLAY}
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Get a Fixed-Price Quote →
-            </Link>
-          </div>
-          <div className="city-stats">
-            {page.stats.map((s) => (
-              <div className="city-stat-item" key={s.label}>
-                <span className="city-stat-number">{s.value}</span>
-                <span className="city-stat-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            <a href={`tel:${PHONE_TEL}`} className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
 
-      {/* Intro / market context */}
-      <section className="city-section">
-        <div className="container">
-          <div className="city-section__header">
-            <span className="city-section__tag">{page.introTag}</span>
-            <h2 className="city-section__title">{page.introTitle}</h2>
-          </div>
-          <div style={{ maxWidth: "820px", margin: "0 auto", display: "grid", gap: "16px" }}>
-            {page.intro.map((p, i) => (
-              <p className="city-section__desc" style={{ textAlign: "left", maxWidth: "none" }} key={i}>
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SplitImage image="/images/hero/team.webp" alt="DEVSYNX team reviewing a project" tag={page.introTag} title={page.introTitle}>
+        {page.intro.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </SplitImage>
 
-      {/* Local highlights (page-specific) */}
       {page.highlights ? (
-        <section className="city-section city-section--alt">
-          <div className="container">
-            <div className="city-section__header">
-              <span className="city-section__tag">{page.highlights.tag}</span>
-              <h2 className="city-section__title">{page.highlights.title}</h2>
-            </div>
-            <div className="city-grid">
-              {page.highlights.cards.map((c) => (
-                <div className="city-card" key={c.title}>
-                  <div className="city-card__icon">{c.icon}</div>
-                  <h3 className="city-card__title">{c.title}</h3>
-                  <p className="city-card__text">{c.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <CardGrid alt tag={page.highlights.tag} title={page.highlights.title} cards={page.highlights.cards} />
       ) : null}
 
-      {/* Services */}
-      <section className="city-section city-section--alt">
-        <div className="container">
-          <div className="city-section__header">
-            <span className="city-section__tag">What We Build</span>
-            <h2 className="city-section__title">{page.servicesTitle}</h2>
-          </div>
-          <div className="city-grid">
-            {page.services.map((s) => (
-              <div className="city-card" key={s.title}>
-                <div className="city-card__icon">{s.icon}</div>
-                <h3 className="city-card__title">{s.title}</h3>
-                <p className="city-card__text">{s.text}</p>
-                {s.href ? (
-                  <Link href={s.href} className="city-card__link">
-                    {s.linkLabel ?? "Learn more"} →
-                  </Link>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClientLogoWall />
+
+      <CardGrid alt tag="What We Build" title={page.servicesTitle} cards={page.services} />
 
       {/* Long-form guide (page-specific) */}
       {page.guide?.length ? (
@@ -168,32 +116,31 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
         </section>
       ) : null}
 
-      {/* Case studies */}
       {caseStudies.length > 0 ? (
-        <section className="city-section">
+        <section className="kit-section">
           <div className="container">
-            <div className="city-section__header">
-              <span className="city-section__tag">Verified Results</span>
-              <h2 className="city-section__title">{page.caseStudiesTitle}</h2>
-              <p className="city-section__desc">Live projects you can open and test, each with a full case study.</p>
-            </div>
-            <div className="city-grid">
+            <SectionHead tag="Verified Results" title={page.caseStudiesTitle} desc="Live projects you can open and test, each with a full case study." />
+            <div className="kit-insights">
               {caseStudies.map((c) => (
-                <div className="city-card" key={c.id}>
-                  <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 700, textTransform: "uppercase" }}>
-                    {c.region}
-                  </span>
-                  <h3 className="city-card__title">{c.clientName}</h3>
-                  <p className="city-card__text">{c.tagline}</p>
-                  <Link href={`/clients/${c.id}/`} className="city-card__link">
-                    View Case Study →
-                  </Link>
-                </div>
+                <Link href={`/clients/${c.id}/`} className="kit-insight" key={c.id}>
+                  <div className="kit-insight__media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.image} alt={`${c.clientName} project`} loading="lazy" width={1200} height={675} />
+                  </div>
+                  <div className="kit-insight__body">
+                    <span className="kit-insight__kicker">{c.region}</span>
+                    <h3 className="kit-insight__title">{c.clientName}</h3>
+                    <p className="kit-card__text">{c.tagline}</p>
+                    <span className="kit-insight__more">View case study →</span>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
       ) : null}
+
+      <EngagementModels />
 
       {/* Pricing / engagement */}
       <section className="city-section city-section--alt">
@@ -242,6 +189,8 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
         </div>
       </section>
 
+      <TechStackStrip />
+
       {/* Areas + related */}
       <section className="city-section">
         <div className="container">
@@ -267,6 +216,8 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
 
       {CORE_SERVICE_PATHS.has(page.path) ? <CoreServiceLinks currentPath={page.path} /> : null}
 
+      <InsightsCards />
+
       {/* FAQ */}
       <section className="city-section city-section--alt">
         <div className="container">
@@ -285,23 +236,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="city-section" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">{page.ctaTitle}</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Speak directly with a senior engineer. Get a clear scope, timeline and fixed-price quote within 48 hours.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 WhatsApp Us ({PHONE_DISPLAY})
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Request a Proposal →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context={page.path} />
 
       <div className="city-sticky-bar">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={{ background: "#25d366", color: "#000" }}>

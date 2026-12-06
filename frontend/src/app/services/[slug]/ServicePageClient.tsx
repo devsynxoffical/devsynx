@@ -7,6 +7,8 @@ import { FAQ } from "@/components/FAQ";
 import { PortfolioCardThumbnail } from "@/components/PortfolioCardThumbnail";
 import { clientProjects } from "@/data/clients";
 import type { Service } from "@/data/services";
+import { ImageHero, StatsBand, EngagementModels, TechStackStrip, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 
 function getServiceCaseStudies(serviceSlug: string) {
   const map: Record<string, string[]> = {
@@ -47,39 +49,26 @@ interface ServicePageClientProps {
 export function ServicePageClient({ service, relatedServices }: ServicePageClientProps) {
   return (
     <>
-      {/* Service Hero */}
-      <section className="service-hero" style={{ background: service.gradient }}>
-        <div className="service-hero__bg">
-          <div className="service-hero__pattern"></div>
-          <div className="service-hero__shape service-hero__shape--1"></div>
-          <div className="service-hero__shape service-hero__shape--2"></div>
-        </div>
-        <div className="container">
-          <AnimatedSection animation="fade-up" delay={100}>
-            <Link href="/services/" className="service-hero__back">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-              All Services
-            </Link>
-          </AnimatedSection>
-          <AnimatedSection animation="fade-up" delay={200}>
-            <h1 className="service-hero__title">{service.title}</h1>
-          </AnimatedSection>
-          <AnimatedSection animation="fade-up" delay={300}>
-            <p className="service-hero__subtitle">{service.description}</p>
-          </AnimatedSection>
-          <AnimatedSection animation="fade-up" delay={400}>
-            <div className="service-hero__actions">
-              <Link href="/contact/" className="btn btn--white btn--lg">
-                Get Free Quote
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-              </Link>
-              <Link href="/contact/" className="btn btn--outline-white btn--lg">
-                Schedule a Call
-              </Link>
-            </div>
-          </AnimatedSection>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor(service.slug)}
+        badge={<Link href="/services/" style={{ color: "inherit", textDecoration: "none" }}>← All Services · {service.category}</Link>}
+        title={service.title}
+        subtitle={service.description}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Free Quote →</Link>
+            <a
+              href={`https://wa.me/923029462542?text=${encodeURIComponent(`Hi DEVSYNX, I am interested in ${service.shortTitle}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kit-btn kit-btn--whatsapp"
+            >
+              💬 WhatsApp Us
+            </a>
+          </>
+        }
+      />
+      <StatsBand />
 
       {/* Overview Section */}
       <section className="section">
@@ -103,26 +92,15 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
               </div>
             </AnimatedSection>
             <AnimatedSection animation="fade-left" delay={200} className="service-overview__visual">
-              <div className="service-overview__card-stack">
-                <div className="service-overview__floating-card service-overview__floating-card--1">
-                  <div className="service-overview__floating-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                  </div>
-                  <span>{service.benefits[0]}</span>
-                </div>
-                <div className="service-overview__floating-card service-overview__floating-card--2">
-                  <div className="service-overview__floating-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-                  </div>
-                  <span>{service.benefits[1]}</span>
-                </div>
-                <div className="service-overview__floating-card service-overview__floating-card--3">
-                  <div className="service-overview__floating-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                  </div>
-                  <span>{service.benefits[2]}</span>
-                </div>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero/team.webp"
+                alt={`DEVSYNX team working on a ${service.shortTitle.toLowerCase()} project`}
+                loading="lazy"
+                width={1344}
+                height={752}
+                style={{ width: "100%", height: "auto", borderRadius: "18px", boxShadow: "var(--shadow-lg)" }}
+              />
             </AnimatedSection>
           </div>
         </div>
@@ -250,6 +228,8 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
         </div>
       </section>
 
+      <EngagementModels />
+
       {/* Pricing (service-specific) */}
       {service.pricing && service.pricing.length > 0 ? (
         <section className="section section--alt">
@@ -302,6 +282,10 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
           </div>
         </section>
       ) : null}
+
+      <TechStackStrip />
+
+      <InsightsCards />
 
       {/* FAQ Section */}
       <section className="section">
@@ -405,38 +389,7 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="cta">
-        <div className="cta__bg">
-          <div className="cta__shape cta__shape--1"></div>
-          <div className="cta__shape cta__shape--2"></div>
-        </div>
-        <div className="container">
-          <AnimatedSection animation="zoom-in">
-            <div className="cta__inner">
-              <div className="cta__badge" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-                Get Started Today
-              </div>
-              <h2 className="cta__title">Ready to Get Started with {service.shortTitle}?</h2>
-              <p className="cta__subtitle">
-                Let&apos;s discuss how {service.shortTitle.toLowerCase()} can transform your business.
-              </p>
-              <div className="cta__actions">
-                <Link href="/contact/" className="btn btn--white btn--lg">
-                  Get Free Quote
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-                </Link>
-                <Link href="/contact/" className="btn btn--outline-white btn--lg">
-                  Schedule a Call
-                </Link>
-              </div>
-            </div>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LeadForm context={`/services/${service.slug}/`} />
     </>
   );
 }
