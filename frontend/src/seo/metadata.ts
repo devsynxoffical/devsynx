@@ -15,6 +15,8 @@ export const DEFAULT_OG_IMAGE = {
 export const ORGANIZATION_SAME_AS = [
   "https://www.instagram.com/devsynx.official/",
   "https://www.linkedin.com/company/devsynx-offial/",
+  // Google Business Profile (same place ID as the footer "Review us on Google" link)
+  "https://www.google.com/maps/place/?q=place_id:ChIJq-63OuTr3zgRfZ8P9q-vAEI",
 ] as const;
 
 export const ORGANIZATION_AREA_SERVED = [

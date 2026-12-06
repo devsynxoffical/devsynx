@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="footer__desc">
               Reliable software and AI systems that help businesses grow, automate, and move faster.
-              Crafted in Islamabad, shipped worldwide.
+              Crafted in Rawalpindi, shipped worldwide.
             </p>
             <div className="footer__contact-list">
               <a href="mailto:info@devsynx.com" className="footer__contact-item">
@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
               </a>
               <span className="footer__contact-item">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Islamabad and Rawalpindi, Pakistan
+                Old Airport Road, Chaklala Cantt, Rawalpindi, Pakistan
               </span>
             </div>
           </div>
@@ -99,7 +99,8 @@ export const Footer: React.FC = () => {
           <div className="footer__section">
             <div className="footer__title">Locations</div>
             <ul className="footer__links">
-              <li><Link href="/software-house-islamabad/" className="footer__link">Islamabad (HQ)</Link></li>
+              <li><Link href="/software-house-rawalpindi/" className="footer__link">Rawalpindi (HQ)</Link></li>
+              <li><Link href="/software-house-islamabad/" className="footer__link">Islamabad</Link></li>
               <li><Link href="/software-house-lahore/" className="footer__link">Lahore</Link></li>
               <li><Link href="/software-house-karachi/" className="footer__link">Karachi</Link></li>
               <li><Link href="/middle-east/" className="footer__link">Middle East</Link></li>
@@ -123,6 +124,7 @@ export const Footer: React.FC = () => {
               <li><Link href="/careers/" className="footer__link">Careers</Link></li>
               <li><a href="https://search.google.com/local/writereview?placeid=ChIJq-63OuTr3zgRfZ8P9q-vAEI" target="_blank" rel="noopener noreferrer" className="footer__link">Review us on Google </a></li>
               <li><Link href="/clients/" className="footer__link">Case Studies</Link></li>
+              <li><Link href="/portfolio/" className="footer__link">Portfolio</Link></li>
               <li><Link href="/blog/" className="footer__link">Blog</Link></li>
               <li><Link href="/tools/" className="footer__link">Free Cost Calculators</Link></li>
               <li><Link href="/contact/" className="footer__link">Contact</Link></li>
@@ -130,6 +132,21 @@ export const Footer: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Popular services by city (strong internal links to pages that already earn clicks) */}
+        <nav className="footer__popular" aria-label="Popular services by city">
+          <span className="footer__popular-title">Popular in Pakistan:</span>
+          <Link href="/seo-services-lahore/">SEO Services Lahore</Link>
+          <Link href="/seo-services-islamabad/">SEO Services Islamabad</Link>
+          <Link href="/seo-services-karachi/">SEO Services Karachi</Link>
+          <Link href="/digital-marketing-agency-karachi/">Digital Marketing Karachi</Link>
+          <Link href="/digital-marketing-agency-lahore/">Digital Marketing Lahore</Link>
+          <Link href="/digital-marketing-agency-islamabad/">Digital Marketing Islamabad</Link>
+          <Link href="/web-development-karachi/">Web Development Karachi</Link>
+          <Link href="/web-development-lahore/">Web Development Lahore</Link>
+          <Link href="/web-development-islamabad/">Web Development Islamabad</Link>
+          <Link href="/app-development-company-pakistan/">App Development Pakistan</Link>
+        </nav>
 
         {/* Google Preferred Sources */}
         <div style={{ display: "flex", justifyContent: "center", padding: "8px 0 20px" }}>

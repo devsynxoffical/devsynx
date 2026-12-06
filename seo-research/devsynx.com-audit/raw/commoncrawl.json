@@ -1,0 +1,8 @@
+{
+  "status": "error",
+  "data": null,
+  "error": "Could not find any Common Crawl web graph release. Check connectivity.",
+  "metadata": {
+    "source": "commoncrawl"
+  }
+}

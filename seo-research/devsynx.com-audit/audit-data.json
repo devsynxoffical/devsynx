@@ -1,0 +1,242 @@
+{
+ "meta": {
+  "domain": "devsynx.com",
+  "url": "https://devsynx.com/",
+  "audit_date": "2026-12-06",
+  "pages_crawled": 226,
+  "html_pages": 226,
+  "sitemap_urls": 227,
+  "data_sources": [
+   "claude-seo crawl",
+   "Google Search Console (OpenSEO)",
+   "Playwright lab test"
+  ],
+  "unavailable": [
+   "Backlinks (no credits)",
+   "PSI/CrUX (quota)",
+   "GA4 (not connected)"
+  ]
+ },
+ "summary": {
+  "health_score": 80.0,
+  "business_type": "Agency / software house with local office (hybrid)",
+  "top_findings": [
+   "Low authority (few links/listings)",
+   "Effort spread over far markets",
+   "Conversions not measured"
+  ],
+  "quick_wins": [
+   "Directory profiles with matching NAP",
+   "Google reviews",
+   "Connect GA4"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 92,
+   "weight": 22,
+   "what_works": [
+    "226/226 pages 200, 0 broken links, 0 redirect chains",
+    "Trailing-slash canonicals; http/www/index.html 301"
+   ],
+   "findings": [
+    {
+     "title": "/portfolio/ orphaned",
+     "severity": "Low",
+     "description": "In sitemap, no internal links",
+     "recommendation": "Linked in footer (done)",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Crawl shows inlinks >0"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 62,
+   "weight": 23,
+   "what_works": [
+    "Pakistan/Gulf pages 1,200-1,600 words"
+   ],
+   "findings": [
+    {
+     "title": "Far-market city pages at positions 50-80",
+     "severity": "High",
+     "description": "US/AU city queries rank 52-72 with 0 clicks",
+     "recommendation": "Stop new far-market pages; focus Pakistan+Gulf; review in 60 days",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "GSC clicks per market"
+    },
+    {
+     "title": "Thin /team and /tools",
+     "severity": "Medium",
+     "description": "/tools 105 words, /team 269",
+     "recommendation": "/tools rebuilt to 853 words (done); /team needs owner facts",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Word count"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 82,
+   "weight": 20,
+   "what_works": [
+    "0 duplicate titles/H1/descriptions"
+   ],
+   "findings": [
+    {
+     "title": "Pakistan money pages had 2 internal links",
+     "severity": "High",
+     "description": "digital-marketing-agency-karachi 2 inlinks",
+     "recommendation": "Footer 'Popular in Pakistan' row (done)",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "GSC Links report"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 85,
+   "weight": 10,
+   "what_works": [
+    "Organization, FAQPage, BreadcrumbList on all pages"
+   ],
+   "findings": [
+    {
+     "title": "Few sameAs profiles",
+     "severity": "Medium",
+     "description": "Only Instagram and LinkedIn",
+     "recommendation": "GBP Maps URL added (done); add Clutch/GoodFirms once created",
+     "effort": "Low",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Organization sameAs list"
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 85,
+   "weight": 10,
+   "what_works": [
+    "Lab mobile LCP 0.9-1.2 s, CLS <=0.03"
+   ],
+   "findings": []
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 75,
+   "weight": 10,
+   "what_works": [
+    "llms.txt present",
+    "AI crawlers allowed"
+   ],
+   "findings": [
+    {
+     "title": "Weak off-site entity",
+     "severity": "Medium",
+     "description": "Few third-party mentions",
+     "recommendation": "Directory profiles and reviews",
+     "effort": "Medium",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Brand query impressions"
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 92,
+   "weight": 5,
+   "what_works": [
+    "0 missing alt",
+    "WebP, no repeats"
+   ],
+   "findings": []
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "gsc",
+  "note": "Search Console 3 months",
+  "items": [
+   {
+    "keyword": "seo services in lahore",
+    "impressions": 561,
+    "position": 21.3
+   },
+   {
+    "keyword": "how to choose a software development company",
+    "impressions": 794,
+    "position": 16.1
+   },
+   {
+    "keyword": "seo services in islamabad",
+    "impressions": 328,
+    "position": 23.2
+   },
+   {
+    "keyword": "software development company dubai",
+    "impressions": 103,
+    "position": 14.7
+   }
+  ]
+ },
+ "limitations": [
+  "Backlink metrics unmeasured",
+  "No field CWV data",
+  "No conversion data"
+ ],
+ "recheck": {
+  "target_date": "2027-01-05",
+  "checks": [
+   "GSC clicks by country",
+   "Positions of 5 tracked queries",
+   "Referring domains"
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Footer links, NAP, schema (done)",
+     "Directory profiles",
+     "Connect GA4"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "Page-2 Pakistan pages",
+     "Reviews"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Guest articles",
+     "Citable data post"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "30-day recheck",
+     "60-day far-market review"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

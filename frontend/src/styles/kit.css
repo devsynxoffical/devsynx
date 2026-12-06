@@ -308,3 +308,9 @@
 .city-card__icon { display: inline-flex; align-items: center; justify-content: center; }
 .city-card__icon svg { width: 26px; height: 26px; }
 .kit-btn svg, .btn-whatsapp svg, .btn-phone svg { flex: none; vertical-align: -3px; }
+
+/* Footer: popular services by city */
+.footer__popular{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;padding:18px 0 6px;margin-top:8px;border-top:1px solid rgba(148,163,184,.18);font-size:.875rem}
+.footer__popular a{color:inherit;opacity:.75;text-decoration:none}
+.footer__popular a:hover{opacity:1;text-decoration:underline}
+.footer__popular-title{font-weight:600;opacity:.9}
