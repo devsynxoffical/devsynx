@@ -19,6 +19,20 @@ export function ContactClickTracker() {
       else if (href.startsWith("tel:")) method = "phone";
       else if (href.startsWith("mailto:")) method = "email";
       if (!method) return;
+      if (method === "whatsapp") {
+        // Add the page the visitor is on, so every enquiry shows where it came from.
+        try {
+          const url = new URL(a.href);
+          const text = url.searchParams.get("text") ?? "Hi DEVSYNX, I want to discuss a project.";
+          const page = `devsynx.com${window.location.pathname}`;
+          if (!text.includes(page) && !text.includes(window.location.pathname)) {
+            url.searchParams.set("text", `${text} (Page: ${page})`);
+            a.href = url.toString();
+          }
+        } catch {
+          /* leave the link unchanged */
+        }
+      }
       const w = window as unknown as { gtag?: (...args: unknown[]) => void };
       const label = (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
       const page = window.location.pathname;
