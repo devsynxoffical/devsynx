@@ -6,7 +6,7 @@
 import type { LocalPage } from "./localPages";
 
 const GLOBAL_STATS = [
-  { value: "300+", label: "Projects Shipped" },
+  { value: "500+", label: "Projects Delivered" },
   { value: "15+", label: "Countries Served" },
   { value: "100%", label: "Code & Account Ownership" },
   { value: "1 hr", label: "Time Difference to UAE" },

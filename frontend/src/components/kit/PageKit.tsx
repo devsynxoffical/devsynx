@@ -72,14 +72,13 @@ export function ImageHero({
 /* Number cards (verified figures only)                                */
 /* ------------------------------------------------------------------ */
 
-const caseStudyCount = clientProjects.length;
 const countryCount = 10;
 
 export type Stat = { value: string; label: string };
 
-/** Figures that can be checked on this website: published case studies and client countries. */
+/** Owner-confirmed project count (Dec 2026) plus figures checkable on this website. */
 export const VERIFIED_STATS: Stat[] = [
-  { value: `${Math.floor(caseStudyCount / 10) * 10}+`, label: "Published case studies" },
+  { value: "500+", label: "Projects delivered" },
   { value: `${countryCount}+`, label: "Countries with client projects" },
   { value: "100%", label: "Code & account ownership" },
   { value: "48 hrs", label: "Fixed-price proposal" },

@@ -66,14 +66,14 @@ export type LocalPage = {
 /* ------------------------------------------------------------------ */
 
 const PK_STATS = [
-  { value: "300+", label: "Projects Shipped" },
+  { value: "500+", label: "Projects Delivered" },
   { value: "70+", label: "Public Case Studies" },
   { value: "100%", label: "In-House Engineers" },
   { value: "30 Days", label: "Typical MVP Launch" },
 ];
 
 const GLOBAL_STATS = [
-  { value: "300+", label: "Projects Shipped" },
+  { value: "500+", label: "Projects Delivered" },
   { value: "15+", label: "Countries Served" },
   { value: "100%", label: "Code Ownership" },
   { value: "30 Days", label: "Typical MVP Launch" },

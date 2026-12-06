@@ -94,7 +94,7 @@ export default function HomePage() {
                       <span className="hero__glass-stat-lbl">On-Time</span>
                     </div>
                     <div className="hero__glass-stat">
-                      <span className="hero__glass-stat-val">300+</span>
+                      <span className="hero__glass-stat-val">500+</span>
                       <span className="hero__glass-stat-lbl">Completed</span>
                     </div>
                     <div className="hero__glass-stat">
