@@ -285,8 +285,11 @@ export function EngagementModels() {
 /* Insights (blog cards with images)                                   */
 /* ------------------------------------------------------------------ */
 
-export function InsightsCards({ count = 3 }: { count?: number }) {
-  const posts = blogPosts.slice(-count).reverse();
+export function InsightsCards({ count = 3, seed = "" }: { count?: number; seed?: string }) {
+  let h = 0;
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const start = blogPosts.length ? h % blogPosts.length : 0;
+  const posts = Array.from({ length: Math.min(count, blogPosts.length) }, (_, i) => blogPosts[(start + i * 5) % blogPosts.length]);
   return (
     <section className="kit-section">
       <div className="container">

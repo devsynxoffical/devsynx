@@ -285,7 +285,7 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
 
       <TechStackStrip />
 
-      <InsightsCards />
+      <InsightsCards seed={service.slug} />
 
       {/* FAQ Section */}
       <section className="section">

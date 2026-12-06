@@ -216,7 +216,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
 
       {CORE_SERVICE_PATHS.has(page.path) ? <CoreServiceLinks currentPath={page.path} /> : null}
 
-      <InsightsCards />
+      <InsightsCards seed={page.slug} />
 
       {/* FAQ */}
       <section className="city-section city-section--alt">
