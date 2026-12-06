@@ -60,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   entries.push(toSitemapEntry("/software-house-islamabad/", 0.90, "weekly"));
   entries.push(toSitemapEntry("/software-house-rawalpindi/", 0.90, "weekly"));
   entries.push(toSitemapEntry("/web-development-islamabad/", 0.90, "weekly"));
+  entries.push(toSitemapEntry("/middle-east/", 0.85, "weekly"));
   entries.push(toSitemapEntry("/seo-services-islamabad/", 0.90, "weekly"));
   entries.push(toSitemapEntry("/digital-marketing-agency-islamabad/", 0.90, "weekly"));
 

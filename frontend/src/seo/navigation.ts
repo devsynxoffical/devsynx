@@ -110,6 +110,7 @@ export const navMenus: NavMenu[] = [
       {
         title: "Middle East",
         links: [
+          { label: "All Middle East", href: "/middle-east/" },
           { label: "IT & Software, Dubai", href: "/software-development-company-dubai/" },
           { label: "SEO Agency, Dubai", href: "/seo-agency-dubai/" },
           { label: "Digital Marketing, Dubai", href: "/digital-marketing-agency-dubai/" },
