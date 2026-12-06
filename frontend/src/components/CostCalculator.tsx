@@ -117,7 +117,7 @@ export function CostCalculator({ config, ariaLabel }: { config: CalcConfig; aria
         </p>
         <a
           className="calc__cta"
-          href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20used%20your%20cost%20calculator%20and%20want%20a%20fixed%20quote."
+          href={`https://wa.me/923029462542?text=${encodeURIComponent(/app/i.test(ariaLabel ?? "") ? "Hi DEVSYNX, I checked the cost of my app on your calculator and want a fixed quote." : "Hi DEVSYNX, I checked the price of my website on your calculator and want a fixed quote.")}`}
           target="_blank"
           rel="noopener noreferrer"
         >

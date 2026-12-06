@@ -179,7 +179,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
               plan that fits, often with a smaller first version you can grow later.
             </p>
             <a
-              href={`https://wa.me/923029462542?text=${encodeURIComponent(`Hi DEVSYNX, I saw your prices on ${page.path} and want a quote that fits my budget.`)}`}
+              href={`https://wa.me/923029462542?text=${encodeURIComponent(`Hi DEVSYNX, I saw your ${page.serviceName.toLowerCase()} prices${page.placeLabel ? ` for ${page.placeLabel}` : ""} and want a quote that fits my budget.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp"

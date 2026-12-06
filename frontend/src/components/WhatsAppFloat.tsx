@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 /** Floating WhatsApp button on every page; logs a GA4 lead event on click. */
 export function WhatsAppFloat() {
   const pathname = usePathname() || "/";
-  const text = `Hi DEVSYNX, I found you on devsynx.com${pathname !== "/" ? pathname : ""} and want to discuss a project.`;
+  const text = fallbackText(pathname);
   const href = `https://wa.me/923029462542?text=${encodeURIComponent(text)}`;
   return (
     <a
@@ -14,7 +14,18 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       className="wa-float"
       aria-label="Chat with DEVSYNX on WhatsApp"
-      onClick={() => {
+      onClick={(e) => {
+        // Use the same message as the page's own WhatsApp button, so each page has its own wording.
+        const own = document.querySelector<HTMLAnchorElement>('main a[href^="https://wa.me/"]:not(.wa-float), .kit-hero a[href^="https://wa.me/"]');
+        const ownText = own ? new URL(own.href).searchParams.get("text") : null;
+        const h1 = (document.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 90);
+        let msg = ownText;
+        if (!msg && h1) {
+          if (pathname.startsWith("/blog/") && pathname !== "/blog/") msg = `Hi DEVSYNX, I read your guide "${h1}" and have a question about my project.`;
+          else if (pathname.startsWith("/clients/") && pathname !== "/clients/") msg = `Hi DEVSYNX, I saw your ${h1} case study and want something similar built.`;
+          else if (pathname.startsWith("/portfolio/") && pathname !== "/portfolio/") msg = `Hi DEVSYNX, I looked at your ${h1} work and want to discuss my project.`;
+        }
+        if (msg) e.currentTarget.href = `https://wa.me/923029462542?text=${encodeURIComponent(msg)}`;
         const w = window as unknown as { gtag?: (...args: unknown[]) => void };
         w.gtag?.("event", "generate_lead", { method: "whatsapp_float", page: pathname });
       }}
@@ -25,4 +36,27 @@ export function WhatsAppFloat() {
       <span className="wa-float__label">Chat on WhatsApp</span>
     </a>
   );
+}
+
+/** Natural, page-specific openers for pages without their own WhatsApp button. */
+function fallbackText(pathname: string): string {
+  const p = pathname.replace(/\/+$/, "/");
+  const exact: Record<string, string> = {
+    "/": "Hi DEVSYNX, I'd like to discuss a new project with your team.",
+    "/about/": "Hi DEVSYNX, I'd like to know more about your company and how you work.",
+    "/contact/": "Hi DEVSYNX, I'd like to speak with someone about a project.",
+    "/services/": "Hi DEVSYNX, I'm looking for help with a project and want to know which service fits.",
+    "/portfolio/": "Hi DEVSYNX, I've seen your portfolio and want to discuss something similar.",
+    "/clients/": "Hi DEVSYNX, I've seen your case studies and want to discuss a project.",
+    "/careers/": "Hi DEVSYNX, I have a question about working at DEVSYNX.",
+    "/team/": "Hi DEVSYNX, I'd like to talk to your team about a project.",
+    "/blog/": "Hi DEVSYNX, I've been reading your guides and have a question about my project.",
+    "/locations/": "Hi DEVSYNX, I'd like to know if you work with businesses in my city.",
+    "/tools/": "Hi DEVSYNX, I'd like a fixed quote for my project.",
+  };
+  if (exact[p]) return exact[p];
+  if (p.startsWith("/blog/")) return "Hi DEVSYNX, I read one of your guides and have a question about my project.";
+  if (p.startsWith("/clients/")) return "Hi DEVSYNX, I saw one of your case studies and want something similar built.";
+  if (p.startsWith("/portfolio/")) return "Hi DEVSYNX, I liked your portfolio work and want to discuss my project.";
+  return "Hi DEVSYNX, I'd like to discuss a project with your team.";
 }
