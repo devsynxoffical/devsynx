@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -133,63 +135,21 @@ export default function WebDevelopmentIslamabadPage() {
       />
 
       {/* Hero */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            Next.js · React · Shopify · WordPress · Islamabad &amp; Rawalpindi
-          </div>
-
-          <h1 className="city-title">
-            Website Development Company in <span>Islamabad</span>
-          </h1>
-
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Direct Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> provides web development in Islamabad and Rawalpindi. We build custom Next.js websites, React web apps, WordPress business sites, and Shopify ecommerce stores. Every site includes technical SEO, sub-second load speeds, and clean code that you own 100%. Speak with our Islamabad engineering team or WhatsApp us at +92 302 946 2542.
-            </p>
-          </div>
-
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20need%20a%20website%20for%20my%20business%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <a href="tel:+923029462542" className="btn-phone">
-              📞 Call Office
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Get a Fixed-Price Quote →
-            </Link>
-          </div>
-
-          <div className="city-stats">
-            <div className="city-stat-item">
-              <span className="city-stat-number">&lt;1.0s</span>
-              <span className="city-stat-label">Page Load Speed</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">100%</span>
-              <span className="city-stat-label">Core Web Vitals Pass</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">150+</span>
-              <span className="city-stat-label">Websites Launched</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">30 Days</span>
-              <span className="city-stat-label">Post-Launch Warranty</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor("web-development-islamabad")}
+        badge={<>Next.js · React · Shopify · WordPress · Islamabad &amp; Rawalpindi</>}
+        title={<>Website Development Company in <span>Islamabad</span></>}
+        subtitle={<><strong>DEVSYNX</strong> provides web development in Islamabad and Rawalpindi. We build custom Next.js websites, React web apps, WordPress business sites, and Shopify ecommerce stores. Every site includes technical SEO, sub-second load speeds, and clean code that you own 100%. Speak with our Islamabad engineering team or WhatsApp us at +92 302 946 2542.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20need%20a%20website%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       {/* Solutions Grid */}
       <section className="city-section city-section--alt">
@@ -495,6 +455,10 @@ export default function WebDevelopmentIslamabadPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="web-development-islamabad" />
+
       {/* FAQs */}
       <section className="city-section">
         <div className="container">
@@ -556,28 +520,8 @@ export default function WebDevelopmentIslamabadPage() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="city-section city-section--alt" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Get Your Website Built in Islamabad</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Share your project requirements with our engineering team for a free wireframe consultation and fixed proposal.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20need%20a%20website%20for%20my%20business%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Request Proposal →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/web-development-islamabad/" />
+
 
       {/* Mobile Sticky Bar */}
       <div className="city-sticky-bar">

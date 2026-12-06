@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -131,63 +133,21 @@ export default function DigitalMarketingAgencyIslamabadPage() {
       />
 
       {/* Hero */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            Performance Marketing · Meta &amp; TikTok Ads · Google Ads · Islamabad
-          </div>
-
-          <h1 className="city-title">
-            Digital Marketing Agency in <span>Islamabad</span> Backed by Engineers
-          </h1>
-
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Direct Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> is a performance digital marketing agency in Islamabad that runs Meta, TikTok, and Google Ads, SEO, and social media for businesses in Islamabad and Rawalpindi. Because the same team builds your landing pages and server-side tracking, every campaign is measured to real leads and confirmed sales, not empty vanity clicks.
-            </p>
-          </div>
-
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20want%20to%20run%20ads%20for%20my%20business%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <a href="tel:+923029462542" className="btn-phone">
-              📞 Call Marketing Team
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Request Growth Strategy Call →
-            </Link>
-          </div>
-
-          <div className="city-stats">
-            <div className="city-stat-item">
-              <span className="city-stat-number">4.8x</span>
-              <span className="city-stat-label">Average Campaign ROAS</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">4,200+</span>
-              <span className="city-stat-label">Launch Orders Handled</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">100%</span>
-              <span className="city-stat-label">Client Ad Account Ownership</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">CAPI</span>
-              <span className="city-stat-label">Server-Side Tracking Setup</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor("digital-marketing-agency-islamabad")}
+        badge={<>Performance Marketing · Meta &amp; TikTok Ads · Google Ads · Islamabad</>}
+        title={<>Digital Marketing Agency in <span>Islamabad</span> Backed by Engineers</>}
+        subtitle={<><strong>DEVSYNX</strong> is a performance digital marketing agency in Islamabad that runs Meta, TikTok, and Google Ads, SEO, and social media for businesses in Islamabad and Rawalpindi. Because the same team builds your landing pages and server-side tracking, every campaign is measured to real leads and confirmed sales, not empty vanity clicks.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20want%20to%20run%20ads%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       {/* Verified Campaign Performance */}
       <section className="city-section city-section--alt">
@@ -409,6 +369,10 @@ export default function DigitalMarketingAgencyIslamabadPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="digital-marketing-agency-islamabad" />
+
       {/* FAQs */}
       <section className="city-section">
         <div className="container">
@@ -484,28 +448,8 @@ export default function DigitalMarketingAgencyIslamabadPage() {
         </div>
       </section>
 
-      {/* CTA Bar */}
-      <section className="city-section city-section--alt" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Ready to Scale Your Sales in Islamabad?</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Book a 30-minute growth strategy session with our performance team to review your current ad accounts and funnel.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20want%20to%20run%20ads%20for%20my%20business%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Growth Call Request
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Book Marketing Consultation →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/digital-marketing-agency-islamabad/" />
+
 
       {/* Mobile Sticky Bar */}
       <div className="city-sticky-bar">

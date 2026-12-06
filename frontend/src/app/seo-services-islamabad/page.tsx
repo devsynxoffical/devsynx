@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -131,63 +133,21 @@ export default function SeoServicesIslamabadPage() {
       />
 
       {/* Hero */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            Google Maps 3-Pack · Technical SEO · Islamabad &amp; Rawalpindi
-          </div>
-
-          <h1 className="city-title">
-            SEO Services in <span>Islamabad</span> That Bring Calls, Not Just Traffic
-          </h1>
-
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Direct Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> provides SEO services in Islamabad and Rawalpindi: Google Business Profile and map pack ranking, technical SEO, localized content, and high-DA backlinks. We start with a free audit, agree on target commercial keywords, and report rankings, phone calls, and qualified leads from Search Console and GA4 every month.
-            </p>
-          </div>
-
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20please%20audit%20my%20website%20for%20SEO%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Free SEO Audit Request
-            </a>
-            <a href="tel:+923029462542" className="btn-phone">
-              📞 Call SEO Team (+92 302 946 2542)
-            </a>
-            <Link href="/portfolio/seo-results/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              View Verified SEO Case Studies →
-            </Link>
-          </div>
-
-          <div className="city-stats">
-            <div className="city-stat-item">
-              <span className="city-stat-number">22.6K+</span>
-              <span className="city-stat-label">Organic Clicks in 90 Days</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">+340%</span>
-              <span className="city-stat-label">Impression Growth</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">Top 3</span>
-              <span className="city-stat-label">Map Pack Rankings</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">100%</span>
-              <span className="city-stat-label">White-Hat Outreach</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor("seo-services-islamabad")}
+        badge={<>Google Maps 3-Pack · Technical SEO · Islamabad &amp; Rawalpindi</>}
+        title={<>SEO Services in <span>Islamabad</span> That Bring Calls, Not Just Traffic</>}
+        subtitle={<><strong>DEVSYNX</strong> provides SEO services in Islamabad and Rawalpindi: Google Business Profile and map pack ranking, technical SEO, localized content, and high-DA backlinks. We start with a free audit, agree on target commercial keywords, and report rankings, phone calls, and qualified leads from Search Console and GA4 every month.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20please%20audit%20my%20website%20for%20SEO%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       {/* Verified SEO Results */}
       <section className="city-section city-section--alt">
@@ -495,6 +455,10 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="seo-services-islamabad" />
+
       {/* FAQs */}
       <section className="city-section city-section--alt">
         <div className="container">
@@ -556,28 +520,8 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
-      {/* CTA Bar */}
-      <section className="city-section" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Claim Your Free Technical SEO Audit</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Send us your website URL. We will inspect your Google indexability, schema, and local map position, and deliver a clear action plan within 24 hours.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20please%20audit%20my%20website%20for%20SEO%20in%20Islamabad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Free Audit Request
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Request Full Audit →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/seo-services-islamabad/" />
+
 
       {/* Mobile Sticky Bar */}
       <div className="city-sticky-bar">

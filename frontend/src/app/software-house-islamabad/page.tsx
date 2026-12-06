@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -142,65 +144,21 @@ export default function SoftwareHouseIslamabadPage() {
       />
 
       {/* Hero Section */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            Islamabad Headquarters · Serving Twin Cities &amp; Global Export
-          </div>
-
-          <h1 className="city-title">
-            Software House in <span>Islamabad</span> Building Custom Software &amp; AI
-          </h1>
-
-          {/* Direct Answer Box for AI Overviews & Featured Snippets */}
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Quick Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> is a full-service software house in Islamabad. We engineer custom web applications, cross-platform mobile apps, ERP and HR systems, and AI automation for businesses across Islamabad and Rawalpindi. Founded by senior engineers, we deliver 100% in-house with guaranteed source code ownership. Visit our office on Old Airport Road, Chaklala Cantt., Rawalpindi (minutes from Islamabad) or WhatsApp us directly at +92 302 946 2542.
-            </p>
-          </div>
-
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Islamabad%20and%20need%20software%20built."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <a href="tel:+923029462542" className="btn-phone">
-              📞 Call Islamabad Office
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Book an In-Person Meeting →
-            </Link>
-          </div>
-
-          {/* Proof Stats Ribbon */}
-          <div className="city-stats">
-            <div className="city-stat-item">
-              <span className="city-stat-number">300+</span>
-              <span className="city-stat-label">Projects Shipped</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">45,000+</span>
-              <span className="city-stat-label">Live App Users</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">100%</span>
-              <span className="city-stat-label">In-House Engineers</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">30 Days</span>
-              <span className="city-stat-label">MVP Launch Guarantee</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor("software-house-islamabad")}
+        badge={<>Islamabad Headquarters · Serving Twin Cities &amp; Global Export</>}
+        title={<>Software House in <span>Islamabad</span> Building Custom Software &amp; AI</>}
+        subtitle={<><strong>DEVSYNX</strong> is a full-service software house in Islamabad. We engineer custom web applications, cross-platform mobile apps, ERP and HR systems, and AI automation for businesses across Islamabad and Rawalpindi. Founded by senior engineers, we deliver 100% in-house with guaranteed source code ownership. Visit our office on Old Airport Road, Chaklala Cantt., Rawalpindi (minutes from Islamabad) or WhatsApp us directly at +92 302 946 2542.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Islamabad%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       {/* Services Grid */}
       <section className="city-section city-section--alt">
@@ -525,6 +483,10 @@ export default function SoftwareHouseIslamabadPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="software-house-islamabad" />
+
       {/* FAQs */}
       <section className="city-section">
         <div className="container">
@@ -586,28 +548,8 @@ export default function SoftwareHouseIslamabadPage() {
         </div>
       </section>
 
-      {/* Final Action Section */}
-      <section className="city-section city-section--alt" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Ready to Build Your Software in Islamabad?</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Speak directly with senior software architects. Get a clear scope, timeline, and fixed-price quote within 48 hours.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Islamabad%20and%20need%20software%20built."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Request In-Person Meeting →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/software-house-islamabad/" />
+
 
       {/* Mobile Sticky Contact Bar */}
       <div className="city-sticky-bar">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -131,63 +133,21 @@ export default function SoftwareHouseRawalpindiPage() {
       />
 
       {/* Hero */}
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            Serving Saddar, Bahria Town, DHA &amp; Rawalpindi Districts
-          </div>
-
-          <h1 className="city-title">
-            Software House in <span>Rawalpindi</span>: Your Twin-City Development Team
-          </h1>
-
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Direct Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> is a software house serving Rawalpindi from our Islamabad headquarters, just 20 minutes from Saddar. We build custom websites, iOS &amp; Android apps, ERP, POS, and HR software for Rawalpindi businesses. We meet you at your office or ours, and manage your project day-to-day on WhatsApp with 100% source code ownership.
-            </p>
-          </div>
-
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Rawalpindi%20and%20need%20software%20built."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <a href="tel:+923029462542" className="btn-phone">
-              📞 Call Office (+92 302 946 2542)
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Request On-Site Meeting in Rawalpindi →
-            </Link>
-          </div>
-
-          <div className="city-stats">
-            <div className="city-stat-item">
-              <span className="city-stat-number">20 Min</span>
-              <span className="city-stat-label">From Saddar Rawalpindi</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">300+</span>
-              <span className="city-stat-label">Shipped Projects</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">100%</span>
-              <span className="city-stat-label">Code Ownership</span>
-            </div>
-            <div className="city-stat-item">
-              <span className="city-stat-number">30 Days</span>
-              <span className="city-stat-label">Post-Launch Warranty</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageHero
+        image={heroImageFor("software-house-rawalpindi")}
+        badge={<>Serving Saddar, Bahria Town, DHA &amp; Rawalpindi Districts</>}
+        title={<>Software House in <span>Rawalpindi</span>: Your Twin-City Development Team</>}
+        subtitle={<><strong>DEVSYNX</strong> is a software house serving Rawalpindi from our Islamabad headquarters, just 20 minutes from Saddar. We build custom websites, iOS &amp; Android apps, ERP, POS, and HR software for Rawalpindi businesses. We meet you at your office or ours, and manage your project day-to-day on WhatsApp with 100% source code ownership.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Rawalpindi%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       {/* Why Rawalpindi businesses choose us */}
       <section className="city-section city-section--alt">
@@ -444,6 +404,10 @@ export default function SoftwareHouseRawalpindiPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="software-house-rawalpindi" />
+
       {/* FAQs */}
       <section className="city-section">
         <div className="container">
@@ -505,28 +469,8 @@ export default function SoftwareHouseRawalpindiPage() {
         </div>
       </section>
 
-      {/* CTA Bar */}
-      <section className="city-section city-section--alt" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Ready to Start Your Project in Rawalpindi?</h2>
-          <p className="city-section__desc" style={{ maxWidth: "600px", margin: "0 auto 30px" }}>
-            Book an on-site consultation at your Rawalpindi premises or visit our office on Old Airport Road, Chaklala Cantt.
-          </p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Rawalpindi%20and%20need%20software%20built."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us (+92 302 946 2542)
-            </a>
-            <Link href="/contact/" className="btn btn--primary" style={{ padding: "14px 28px", borderRadius: "12px" }}>
-              Schedule On-Site Meeting →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/software-house-rawalpindi/" />
+
 
       {/* Mobile Sticky Bar */}
       <div className="city-sticky-bar">

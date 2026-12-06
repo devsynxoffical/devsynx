@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -182,40 +184,23 @@ export default function MiddleEastPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="city-hero">
-        <div className="container">
-          <div className="city-badge">
-            <span className="city-badge__dot"></span>
-            UAE · Saudi Arabia · Qatar · Kuwait · Oman · Bahrain
-          </div>
-          <h1 className="city-title">
-            Software Development Company for the <span>Middle East</span>
-          </h1>
-          <div className="direct-answer-box">
-            <div className="direct-answer-box__label">
-              <span>⚡ Quick Answer</span>
-            </div>
-            <p className="direct-answer-box__text">
-              <strong>DEVSYNX</strong> builds custom software, mobile apps, websites and online stores for businesses across
+      <ImageHero
+        image={heroImageFor("middle-east")}
+        badge={<>UAE · Saudi Arabia · Qatar · Kuwait · Oman · Bahrain</>}
+        title={<>Software Development Company for the <span>Middle East</span></>}
+        subtitle={<><strong>DEVSYNX</strong> builds custom software, mobile apps, websites and online stores for businesses across
               the Gulf, in Arabic and English, with local payment methods and fixed prices in your currency. We are a remote
-              team in Pakistan, one to two hours ahead of the Gulf, so calls and reviews happen in your working day.
-            </p>
-          </div>
-          <div className="city-cta-bar">
-            <a
-              href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20the%20Gulf%20and%20need%20software%20built."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              💬 WhatsApp Us
-            </a>
-            <Link href="/contact/" className="btn btn--secondary" style={{ padding: "14px 24px", borderRadius: "12px" }}>
-              Get a Fixed-Price Quote →
-            </Link>
-          </div>
-        </div>
-      </section>
+              team in Pakistan, one to two hours ahead of the Gulf, so calls and reviews happen in your working day.</>}
+        actions={
+          <>
+            <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20the%20Gulf%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+          </>
+        }
+      />
+      <StatsBand />
+      <ClientLogoWall />
 
       <section className="city-section city-section--alt">
         <div className="container">
@@ -263,6 +248,10 @@ export default function MiddleEastPage() {
         </div>
       </section>
 
+      <EngagementModels />
+
+      <InsightsCards seed="middle-east" />
+
       <section className="city-section city-section--alt">
         <div className="container">
           <div className="city-section__header">
@@ -280,17 +269,8 @@ export default function MiddleEastPage() {
         </div>
       </section>
 
-      <section className="city-section" style={{ textAlign: "center" }}>
-        <div className="container">
-          <h2 className="city-section__title">Get a Fixed Quote for Your Gulf Project</h2>
-          <p className="city-section__desc">Tell us what you need and receive a written scope and price in your currency within 48 hours.</p>
-          <div className="city-cta-bar" style={{ justifyContent: "center" }}>
-            <Link href="/contact/" className="btn btn--primary">
-              Start a Project →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LeadForm context="/middle-east/" />
+
     </div>
   );
 }
