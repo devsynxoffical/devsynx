@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -365,7 +366,7 @@ export default async function CountryLandingPage({ params }: Props) {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542" target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
+            <a href="https://wa.me/923029462542" target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
           </>
         }
       />

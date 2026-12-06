@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import Link from "next/link";
 import { clientProjects } from "@/data/clients";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/seo/metadata";
@@ -74,9 +75,9 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">
-              💬 WhatsApp {PHONE_DISPLAY}
+              <WhatsAppIcon /> WhatsApp {PHONE_DISPLAY}
             </a>
-            <a href={`tel:${PHONE_TEL}`} className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href={`tel:${PHONE_TEL}`} className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -183,7 +184,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
               rel="noopener noreferrer"
               className="btn-whatsapp"
             >
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -240,10 +241,10 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
 
       <div className="city-sticky-bar">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={{ background: "#25d366", color: "#000" }}>
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href={`tel:${PHONE_TEL}`} style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

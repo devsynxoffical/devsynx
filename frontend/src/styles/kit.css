@@ -301,3 +301,10 @@
   .kit-stats { margin-top: -24px; }
   .kit-stat__value { font-size: 1.6rem; }
 }
+
+/* Line icons replacing emoji */
+.kit-card__icon, .city-card__icon { color: var(--color-primary); }
+.kit-card__icon svg { width: 24px; height: 24px; }
+.city-card__icon { display: inline-flex; align-items: center; justify-content: center; }
+.city-card__icon svg { width: 26px; height: 26px; }
+.kit-btn svg, .btn-whatsapp svg, .btn-phone svg { flex: none; vertical-align: -3px; }

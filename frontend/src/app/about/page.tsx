@@ -392,7 +392,7 @@ export default function AboutPage() {
         <div className="container">
           <AnimatedSection animation="zoom-in">
             <div className="cta__inner">
-              <div className="cta__badge">🤝 Let&apos;s Collaborate</div>
+              <div className="cta__badge">Let&apos;s Collaborate</div>
               <h2 className="cta__title">Ready to Work With Devsynx?</h2>
               <p className="cta__subtitle">
                 Partner with our engineering and leadership team to launch your software, build AI automation, or scale your operations.

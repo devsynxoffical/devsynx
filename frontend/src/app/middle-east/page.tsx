@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -194,8 +195,8 @@ export default function MiddleEastPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20the%20Gulf%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20the%20Gulf%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />

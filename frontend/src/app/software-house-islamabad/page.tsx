@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -152,8 +153,8 @@ export default function SoftwareHouseIslamabadPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Islamabad%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Islamabad%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -173,7 +174,7 @@ export default function SoftwareHouseIslamabadPage() {
 
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">💻</div>
+              <div className="city-card__icon"><Glyph value="💻" /></div>
               <h3 className="city-card__title">Custom Web Applications</h3>
               <p className="city-card__text">
                 High-performance web apps built in Next.js, React, and Node.js. Sub-second load speeds, modern UI/UX, and robust relational database schemas.
@@ -184,7 +185,7 @@ export default function SoftwareHouseIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📱</div>
+              <div className="city-card__icon"><Glyph value="📱" /></div>
               <h3 className="city-card__title">Mobile App Development</h3>
               <p className="city-card__text">
                 Native-grade iOS and Android apps using Flutter and React Native. Clean state management, offline sync, push notifications, and App Store approval.
@@ -195,7 +196,7 @@ export default function SoftwareHouseIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🤖</div>
+              <div className="city-card__icon"><Glyph value="🤖" /></div>
               <h3 className="city-card__title">AI Automation &amp; Agents</h3>
               <p className="city-card__text">
                 Autonomous workflow agents, WhatsApp Business API bots, and LLM integrations that automate customer inquiries and business operations.
@@ -206,7 +207,7 @@ export default function SoftwareHouseIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🏢</div>
+              <div className="city-card__icon"><Glyph value="🏢" /></div>
               <h3 className="city-card__title">ERP &amp; Inventory Systems</h3>
               <p className="city-card__text">
                 Custom ERP and Odoo implementations for Pakistani SMEs, manufacturers, and retailers. Unified stock, invoicing, accounts, and FBR-compliant POS.
@@ -217,7 +218,7 @@ export default function SoftwareHouseIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📈</div>
+              <div className="city-card__icon"><Glyph value="📈" /></div>
               <h3 className="city-card__title">Local &amp; Map Pack SEO</h3>
               <p className="city-card__text">
                 Dominating Google Maps 3-pack rankings across Islamabad and Rawalpindi. Technical SEO, schema markup, and high-DA backlink strategies.
@@ -228,7 +229,7 @@ export default function SoftwareHouseIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🎯</div>
+              <div className="city-card__icon"><Glyph value="🎯" /></div>
               <h3 className="city-card__title">Digital Marketing &amp; Ads</h3>
               <p className="city-card__text">
                 Meta, TikTok, and Google Ads managed with server-side CAPI tracking. Built and run directly by developers to measure every rupee to real sales.
@@ -396,7 +397,7 @@ export default function SoftwareHouseIslamabadPage() {
               that fits, often with a smaller first version you can grow later.
             </p>
             <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20prices%20on%20%2Fsoftware-house-islamabad%2F%20and%20want%20a%20quote%20that%20fits%20my%20budget." target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -559,10 +560,10 @@ export default function SoftwareHouseIslamabadPage() {
           rel="noopener noreferrer"
           style={{ background: "#25d366", color: "#000" }}
         >
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href="tel:+923029462542" style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

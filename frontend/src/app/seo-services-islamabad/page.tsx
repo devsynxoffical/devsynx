@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -141,8 +142,8 @@ export default function SeoServicesIslamabadPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20please%20audit%20my%20website%20for%20SEO%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20please%20audit%20my%20website%20for%20SEO%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -204,7 +205,7 @@ export default function SeoServicesIslamabadPage() {
 
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">📍</div>
+              <div className="city-card__icon"><Glyph value="📍" /></div>
               <h3 className="city-card__title">Google Maps &amp; GBP 3-Pack</h3>
               <p className="city-card__text">
                 Complete Google Business Profile optimization, category matching, localized twin-city citation audits, and geotagged updates to dominate map search.
@@ -212,7 +213,7 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">⚙️</div>
+              <div className="city-card__icon"><Glyph value="⚙️" /></div>
               <h3 className="city-card__title">Developer-Level Technical SEO</h3>
               <p className="city-card__text">
                 Fixing Core Web Vitals, server caching, schema markup (JSON-LD), crawl budgets, canonicalization, and mobile indexability directly in the codebase.
@@ -220,7 +221,7 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">✍️</div>
+              <div className="city-card__icon"><Glyph value="✍️" /></div>
               <h3 className="city-card__title">Commercial Keyword Strategy</h3>
               <p className="city-card__text">
                 Targeting high-intent buyer searches in English, Roman Urdu, and Islamabad sector terms to attract actual purchasing customers, not empty clicks.
@@ -228,7 +229,7 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🔗</div>
+              <div className="city-card__icon"><Glyph value="🔗" /></div>
               <h3 className="city-card__title">High-DA Backlink Outreach</h3>
               <p className="city-card__text">
                 White-hat editorial link acquisition from authentic Pakistani and global technology and industry platforms. Zero PBNs or spam link farms.
@@ -236,7 +237,7 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🤖</div>
+              <div className="city-card__icon"><Glyph value="🤖" /></div>
               <h3 className="city-card__title">AI Search Optimization (GEO/AEO)</h3>
               <p className="city-card__text">
                 Optimizing your brand for inclusion in Google AI Overviews, ChatGPT Search, and Perplexity through entity schema, direct answer blocks, and citations.
@@ -244,7 +245,7 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📊</div>
+              <div className="city-card__icon"><Glyph value="📊" /></div>
               <h3 className="city-card__title">Transparent Monthly Reporting</h3>
               <p className="city-card__text">
                 Direct Search Console and Google Analytics 4 reporting. Track organic ranking positions, phone call clicks, WhatsApp leads, and keyword progress.
@@ -449,7 +450,7 @@ export default function SeoServicesIslamabadPage() {
               that fits, often with a smaller first version you can grow later.
             </p>
             <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20prices%20on%20%2Fseo-services-islamabad%2F%20and%20want%20a%20quote%20that%20fits%20my%20budget." target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -531,10 +532,10 @@ export default function SeoServicesIslamabadPage() {
           rel="noopener noreferrer"
           style={{ background: "#25d366", color: "#000" }}
         >
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href="tel:+923029462542" style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

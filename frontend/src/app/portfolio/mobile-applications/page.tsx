@@ -107,7 +107,7 @@ export default function MobileApplicationsPortfolioPage() {
             }}
           >
             <div style={{ background: "var(--color-card-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--color-border)", textAlign: "center" }}>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>4.8 ★</div>
+              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>4.8 </div>
               <div style={{ fontSize: "0.938rem", fontWeight: 700, color: "var(--color-dark)" }}>Average Store Rating</div>
               <div style={{ fontSize: "0.813rem", color: "var(--color-text-secondary)", marginTop: "4px" }}>Across App Store &amp; Google Play</div>
             </div>

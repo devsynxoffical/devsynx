@@ -134,7 +134,7 @@ export function ClientProjectDetailClient({
                         transition: "all 0.2s ease",
                       }}
                     >
-                      🖥️ Desktop View
+                      Desktop View
                     </button>
                     <button
                       type="button"
@@ -151,7 +151,7 @@ export function ClientProjectDetailClient({
                         transition: "all 0.2s ease",
                       }}
                     >
-                      📱 Mobile View
+                      Mobile View
                     </button>
                   </div>
                 )}
@@ -486,7 +486,7 @@ export function ClientProjectDetailClient({
                           style={{ objectFit: "cover" }}
                         />
                         <div style={{ position: "absolute", top: "12px", right: "12px", background: "rgba(5, 11, 14, 0.75)", backdropFilter: "blur(8px)", padding: "4px 12px", borderRadius: "12px", fontSize: "0.75rem", fontWeight: 700, color: "#fff", border: "1px solid rgba(255,255,255,0.15)" }}>
-                          📍 {rel.region}
+                          {rel.region}
                         </div>
                       </div>
                       <div className="portfolio-card__content">

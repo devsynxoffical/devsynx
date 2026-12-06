@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -141,8 +142,8 @@ export default function SoftwareHouseRawalpindiPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Rawalpindi%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20am%20in%20Rawalpindi%20and%20need%20software%20built." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -162,7 +163,7 @@ export default function SoftwareHouseRawalpindiPage() {
 
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">🤝</div>
+              <div className="city-card__icon"><Glyph value="🤝" /></div>
               <h3 className="city-card__title">In-Person at Your Premises</h3>
               <p className="city-card__text">
                 No need to navigate remote freelancing risks. Our project architects meet with you in Saddar, Bahria Town, or Satellite Town to understand your exact business workflow.
@@ -170,7 +171,7 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📦</div>
+              <div className="city-card__icon"><Glyph value="📦" /></div>
               <h3 className="city-card__title">Retail POS &amp; Inventory Systems</h3>
               <p className="city-card__text">
                 Engineered for Rawalpindi wholesalers, retailers, and distributors. Multi-branch inventory tracking, barcode scanning, sales tax receipts, and FBR integration.
@@ -181,7 +182,7 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🛍️</div>
+              <div className="city-card__icon"><Glyph value="🛍️" /></div>
               <h3 className="city-card__title">Shopify &amp; E-Commerce Stores</h3>
               <p className="city-card__text">
                 Custom Shopify stores with local courier integration (TCS, Trax, CallCourier, Leopard), automated WhatsApp order confirmation, and low return-to-origin (RTO) rates.
@@ -192,7 +193,7 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🏢</div>
+              <div className="city-card__icon"><Glyph value="🏢" /></div>
               <h3 className="city-card__title">Real Estate Portals</h3>
               <p className="city-card__text">
                 Custom property portals for Bahria Town, DHA, and Rawalpindi real estate agencies. Interactive floor plans, WhatsApp lead routing, and dynamic agent listings.
@@ -203,7 +204,7 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📲</div>
+              <div className="city-card__icon"><Glyph value="📲" /></div>
               <h3 className="city-card__title">Mobile Apps (Flutter &amp; React Native)</h3>
               <p className="city-card__text">
                 Cross-platform iOS and Android mobile apps for delivery, booking, education, and healthcare. Fast UI, push notifications, and App Store submission.
@@ -214,7 +215,7 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📊</div>
+              <div className="city-card__icon"><Glyph value="📊" /></div>
               <h3 className="city-card__title">Attendance &amp; Payroll Software</h3>
               <p className="city-card__text">
                 Built on DEVSYNX HRMS: biometric and face-verified attendance, leave approvals, and 1-click salary slip generation for Rawalpindi companies.
@@ -236,22 +237,22 @@ export default function SoftwareHouseRawalpindiPage() {
           </div>
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">🏪</div>
+              <div className="city-card__icon"><Glyph value="🏪" /></div>
               <h3 className="city-card__title">Raja Bazaar &amp; Saddar Traders</h3>
               <p className="city-card__text">Wholesale billing, credit ledgers for shopkeepers, daily stock and WhatsApp statements for traders who still run on registers and Excel.</p>
             </div>
             <div className="city-card">
-              <div className="city-card__icon">🏘️</div>
+              <div className="city-card__icon"><Glyph value="🏘️" /></div>
               <h3 className="city-card__title">Bahria Town &amp; DHA Property</h3>
               <p className="city-card__text">Listing websites, lead tracking, installment plans and rent collection for estate agents and developers.</p>
             </div>
             <div className="city-card">
-              <div className="city-card__icon">🎓</div>
+              <div className="city-card__icon"><Glyph value="🎓" /></div>
               <h3 className="city-card__title">Schools &amp; Academies</h3>
               <p className="city-card__text">Admissions, fee vouchers, attendance and parent apps for schools and tuition academies across Satellite Town and Westridge.</p>
             </div>
             <div className="city-card">
-              <div className="city-card__icon">🏥</div>
+              <div className="city-card__icon"><Glyph value="🏥" /></div>
               <h3 className="city-card__title">Clinics &amp; Labs</h3>
               <p className="city-card__text">Appointment booking, patient records and online lab reports for clinics along Murree Road and 6th Road.</p>
             </div>
@@ -398,7 +399,7 @@ export default function SoftwareHouseRawalpindiPage() {
               that fits, often with a smaller first version you can grow later.
             </p>
             <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20prices%20on%20%2Fsoftware-house-rawalpindi%2F%20and%20want%20a%20quote%20that%20fits%20my%20budget." target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -480,10 +481,10 @@ export default function SoftwareHouseRawalpindiPage() {
           rel="noopener noreferrer"
           style={{ background: "#25d366", color: "#000" }}
         >
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href="tel:+923029462542" style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

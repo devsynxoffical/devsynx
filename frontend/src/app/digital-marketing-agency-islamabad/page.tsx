@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -141,8 +142,8 @@ export default function DigitalMarketingAgencyIslamabadPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20want%20to%20run%20ads%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20want%20to%20run%20ads%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -204,7 +205,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
 
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">📱</div>
+              <div className="city-card__icon"><Glyph value="📱" /></div>
               <h3 className="city-card__title">Meta &amp; Instagram Ads</h3>
               <p className="city-card__text">
                 Targeted prospecting and dynamic retargeting campaigns built for Pakistani buyers. Optimized for direct purchases, lead forms, and WhatsApp inquiries.
@@ -212,7 +213,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🎵</div>
+              <div className="city-card__icon"><Glyph value="🎵" /></div>
               <h3 className="city-card__title">TikTok Ads &amp; UGC Formats</h3>
               <p className="city-card__text">
                 High-engagement short-form video ads tailored for Pakistani TikTok audiences. Rapid testing to identify winning creative hooks at low CPMs.
@@ -220,7 +221,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🔍</div>
+              <div className="city-card__icon"><Glyph value="🔍" /></div>
               <h3 className="city-card__title">Google Search &amp; Maps Ads</h3>
               <p className="city-card__text">
                 Capturing high-intent buyers actively searching for your services in Islamabad and Rawalpindi. Zero wasted spend on irrelevant search terms.
@@ -228,7 +229,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">📈</div>
+              <div className="city-card__icon"><Glyph value="📈" /></div>
               <h3 className="city-card__title">Search Engine Optimization (SEO)</h3>
               <p className="city-card__text">
                 Dominating organic Google search rankings in the twin cities. Code speed optimization, local citation building, and Google Maps 3-pack dominance.
@@ -239,7 +240,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">⚙️</div>
+              <div className="city-card__icon"><Glyph value="⚙️" /></div>
               <h3 className="city-card__title">Server-Side Tracking &amp; CAPI</h3>
               <p className="city-card__text">
                 Bypassing iOS ad-blockers with Meta Conversions API (CAPI), Google Analytics 4 server events, and WhatsApp click conversion tagging.
@@ -247,7 +248,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">💬</div>
+              <div className="city-card__icon"><Glyph value="💬" /></div>
               <h3 className="city-card__title">WhatsApp Automated Selling</h3>
               <p className="city-card__text">
                 Connecting ads directly into automated WhatsApp Business flows for instant lead qualification, order confirmation, and zero drop-off.
@@ -363,7 +364,7 @@ export default function DigitalMarketingAgencyIslamabadPage() {
               that fits, often with a smaller first version you can grow later.
             </p>
             <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20prices%20on%20%2Fdigital-marketing-agency-islamabad%2F%20and%20want%20a%20quote%20that%20fits%20my%20budget." target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -459,10 +460,10 @@ export default function DigitalMarketingAgencyIslamabadPage() {
           rel="noopener noreferrer"
           style={{ background: "#25d366", color: "#000" }}
         >
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href="tel:+923029462542" style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

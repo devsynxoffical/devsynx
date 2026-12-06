@@ -224,7 +224,7 @@ export default function ClientsPage() {
                       fontSize: "1.1rem",
                     }}
                   >
-                    ✕
+                    
                   </button>
                 )}
               </div>
@@ -263,7 +263,7 @@ export default function ClientsPage() {
           {/* Grid */}
           {filteredProjects.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 20px", background: "var(--color-card-bg)", borderRadius: "20px", border: "1px solid var(--color-border)" }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "12px" }}>🔍</div>
+              <div style={{ fontSize: "2.5rem", marginBottom: "12px" }}></div>
               <h3 style={{ fontSize: "1.25rem", color: "var(--color-dark)", marginBottom: "8px" }}>No projects matched your search</h3>
               <p style={{ color: "var(--color-text-secondary)", marginBottom: "20px" }}>
                 Try searching for a different keyword like &quot;Shopify&quot;, &quot;SEO&quot;, &quot;Next.js&quot;, or &quot;Dubai&quot;.

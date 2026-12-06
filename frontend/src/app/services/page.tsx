@@ -220,7 +220,7 @@ export default function ServicesPage() {
                             borderRadius: '6px',
                           }}
                         >
-                          ✓ {feat}
+                          {feat}
                         </span>
                       ))}
                     </div>

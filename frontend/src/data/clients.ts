@@ -5798,7 +5798,7 @@ export const clientProjects: ClientProject[] = [
       },
       {
         "label": "Play Store Rating",
-        "value": "4.8 \u2605",
+        "value": "4.8 stars",
         "description": "High user rating across verified enterprise executives and founders"
       },
       {
@@ -5898,7 +5898,7 @@ export const clientProjects: ClientProject[] = [
     "metrics": [
       {
         "label": "App Store Rating",
-        "value": "5.0 \u2605",
+        "value": "5.0 stars",
         "description": "Flawless user review score on Apple App Store for client portal usability"
       },
       {
@@ -6329,7 +6329,7 @@ export const clientProjects: ClientProject[] = [
       },
       {
         "label": "Customer Satisfaction",
-        "value": "4.9 \u2605",
+        "value": "4.9 stars",
         "description": "Top-tier rating based on all-day arch support and walking comfort"
       }
     ],

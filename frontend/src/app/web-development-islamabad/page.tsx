@@ -1,3 +1,4 @@
+import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
@@ -143,8 +144,8 @@ export default function WebDevelopmentIslamabadPage() {
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
-            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20need%20a%20website%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp">💬 WhatsApp Us</a>
-            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost">📞 Call Us</a>
+            <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20need%20a%20website%20for%20my%20business%20in%20Islamabad." target="_blank" rel="noopener noreferrer" className="kit-btn kit-btn--whatsapp"><WhatsAppIcon /> WhatsApp Us</a>
+            <a href="tel:+923029462542" className="kit-btn kit-btn--ghost"><Glyph value="📞" size={18} /> Call Us</a>
           </>
         }
       />
@@ -164,7 +165,7 @@ export default function WebDevelopmentIslamabadPage() {
 
           <div className="city-grid">
             <div className="city-card">
-              <div className="city-card__icon">⚡</div>
+              <div className="city-card__icon"><Glyph value="⚡" /></div>
               <h3 className="city-card__title">Next.js &amp; React Web Apps</h3>
               <p className="city-card__text">
                 Modern full-stack web applications with server-side rendering (SSR), dynamic dashboards, database integration, and high security.
@@ -175,7 +176,7 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🛍️</div>
+              <div className="city-card__icon"><Glyph value="🛍️" /></div>
               <h3 className="city-card__title">Shopify E-Commerce Stores</h3>
               <p className="city-card__text">
                 Custom liquid and headless Shopify storefronts. Local payment gateways, courier tracking integrations (Trax/TCS), and fast mobile checkout.
@@ -186,7 +187,7 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🌐</div>
+              <div className="city-card__icon"><Glyph value="🌐" /></div>
               <h3 className="city-card__title">Corporate &amp; B2B Websites</h3>
               <p className="city-card__text">
                 Brand-defining websites for exporters, consultancies, and institutions. Engineered to showcase portfolio assets, certifications, and capture leads.
@@ -197,7 +198,7 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🚀</div>
+              <div className="city-card__icon"><Glyph value="🚀" /></div>
               <h3 className="city-card__title">Landing Pages &amp; Funnels</h3>
               <p className="city-card__text">
                 High-converting sales funnels with built-in Meta Conversions API (CAPI) and WhatsApp click tracking to maximize return on ad spend.
@@ -208,7 +209,7 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🔍</div>
+              <div className="city-card__icon"><Glyph value="🔍" /></div>
               <h3 className="city-card__title">SEO-First Architecture</h3>
               <p className="city-card__text">
                 Schema.org structured data, semantic HTML5, localized OpenGraph tags, and automatic XML sitemaps to rank on Google from day one.
@@ -219,7 +220,7 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-card">
-              <div className="city-card__icon">🛡️</div>
+              <div className="city-card__icon"><Glyph value="🛡️" /></div>
               <h3 className="city-card__title">Website Redesign &amp; Speed Fixes</h3>
               <p className="city-card__text">
                 Rebuilding slow, outdated websites into blazing-fast modern platforms with zero downtime and preserved SEO link rankings.
@@ -449,7 +450,7 @@ export default function WebDevelopmentIslamabadPage() {
               that fits, often with a smaller first version you can grow later.
             </p>
             <a href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20prices%20on%20%2Fweb-development-islamabad%2F%20and%20want%20a%20quote%20that%20fits%20my%20budget." target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              💬 Get a price for my budget
+              <WhatsAppIcon /> Get a price for my budget
             </a>
           </div>
         </div>
@@ -531,10 +532,10 @@ export default function WebDevelopmentIslamabadPage() {
           rel="noopener noreferrer"
           style={{ background: "#25d366", color: "#000" }}
         >
-          💬 WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
         <a href="tel:+923029462542" style={{ background: "#06909d", color: "#fff" }}>
-          📞 Call Now
+          <Glyph value="📞" size={18} /> Call Now
         </a>
       </div>
     </div>

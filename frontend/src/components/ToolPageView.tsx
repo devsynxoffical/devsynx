@@ -39,7 +39,7 @@ export function ToolPageView({ page }: { page: ToolPage }) {
           <h1 className="city-title">{page.h1}</h1>
           <div className="direct-answer-box">
             <div className="direct-answer-box__label">
-              <span>⚡ Quick Answer</span>
+              <span>Quick Answer</span>
             </div>
             <p className="direct-answer-box__text">{page.quickAnswer}</p>
           </div>

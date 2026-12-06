@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/kit/Glyph";
 import "@/styles/service-detail.css";
 import "@/styles/clients.css";
 import Link from "next/link";
@@ -63,7 +64,7 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
               rel="noopener noreferrer"
               className="kit-btn kit-btn--whatsapp"
             >
-              💬 WhatsApp Us
+              <WhatsAppIcon /> WhatsApp Us
             </a>
           </>
         }
@@ -276,7 +277,7 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
                 rel="noopener noreferrer"
                 className="btn-whatsapp"
               >
-                💬 Get a price for my budget
+                <WhatsAppIcon /> Get a price for my budget
               </a>
             </div>
           </div>

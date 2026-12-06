@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
 import "@/styles/contact.css";
 import { AnimatedSection } from "@/components/AnimatedSection";
@@ -36,10 +37,10 @@ const pageSchema = buildWebPageSchema({
 const faqSchema = buildFaqSchema(faqs);
 
 const perks = [
-  { icon: "🚀", title: "Real client projects", text: "Work on software, apps, AI and SEO projects for clients in Pakistan, the Gulf, the US and Europe." },
-  { icon: "🧠", title: "Modern stack", text: "Next.js, React, Node.js, Flutter, Python, cloud services and AI tools in everyday work." },
-  { icon: "📈", title: "Learn and grow", text: "Code reviews, senior guidance and room to take on more responsibility as you prove yourself." },
-  { icon: "🤝", title: "Small, close team", text: "Your work is visible and your ideas reach the people who make decisions." },
+  { icon: "", title: "Real client projects", text: "Work on software, apps, AI and SEO projects for clients in Pakistan, the Gulf, the US and Europe." },
+  { icon: "", title: "Modern stack", text: "Next.js, React, Node.js, Flutter, Python, cloud services and AI tools in everyday work." },
+  { icon: "", title: "Learn and grow", text: "Code reviews, senior guidance and room to take on more responsibility as you prove yourself." },
+  { icon: "", title: "Small, close team", text: "Your work is visible and your ideas reach the people who make decisions." },
 ];
 
 export default function CareersPage() {
@@ -69,7 +70,7 @@ export default function CareersPage() {
           <div className="city-grid">
             {perks.map((p) => (
               <div className="city-card" key={p.title}>
-                <div className="city-card__icon" aria-hidden="true">{p.icon}</div>
+                <div className="city-card__icon" aria-hidden="true">{typeof p.icon === "string" ? <Glyph value={p.icon} /> : p.icon}</div>
                 <h3 className="city-card__title">{p.title}</h3>
                 <p className="city-card__text">{p.text}</p>
               </div>

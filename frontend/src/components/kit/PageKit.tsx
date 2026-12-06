@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { techLogos } from "@/components/TechLogos";
 import { blogPosts } from "@/seo/blogPosts";
 import { clientProjects } from "@/data/clients";
+import { Glyph } from "@/components/kit/Glyph";
 
 /* ------------------------------------------------------------------ */
 /* Images                                                              */
@@ -228,7 +229,7 @@ export function CardGrid({ tag, title, desc, cards, alt = false }: { tag: string
         <div className="kit-cards">
           {cards.map((c) => (
             <div className="kit-card" key={c.title}>
-              {c.icon ? <div className="kit-card__icon">{c.icon}</div> : null}
+              {c.icon ? <div className="kit-card__icon">{typeof c.icon === "string" ? <Glyph value={c.icon} /> : c.icon}</div> : null}
               <h3 className="kit-card__title">{c.title}</h3>
               <p className="kit-card__text">{c.text}</p>
               {c.href ? (
