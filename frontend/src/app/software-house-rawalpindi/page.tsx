@@ -45,6 +45,14 @@ export default function SoftwareHouseRawalpindiPage() {
     mainEntity: [
       {
         "@type": "Question",
+        name: "How long does it take to get a quote?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "After a meeting or call you receive a written scope with screens, timeline and a fixed price in PKR within 48 hours.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "Can I visit your office in Rawalpindi?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -295,6 +303,18 @@ export default function SoftwareHouseRawalpindiPage() {
                 After launch, the same team can run SEO and Google Ads so your new website or app brings customers from Rawalpindi and Islamabad searches.
               </p>
             </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How a project runs, from first meeting to launch</h3>
+              <p className="city-faq-answer">
+                First we meet at our office or on a call to understand your business and what the software must do. Within 48 hours you receive a written scope with screens, timeline and a fixed price in PKR. We then design the main screens for your approval, build in weekly steps with a demo each week, train your staff and go live. After launch you can keep a monthly support plan or take over the code yourself.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Comparing software houses in Rawalpindi</h3>
+              <p className="city-faq-answer">
+                When you compare software houses in Rawalpindi, visit the office, look at systems they have built for local shops, schools, clinics or property dealers, and ask for the price and timeline in writing. Confirm that the domain, source code and data will be in your name, and that someone will answer when you need changes after launch.
+              </p>
+            </div>
 
             <div className="city-faq-item">
               <h3 className="city-faq-question">Is there a software house in Saddar Rawalpindi?</h3>
@@ -418,6 +438,12 @@ export default function SoftwareHouseRawalpindiPage() {
           </div>
 
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How long does it take to get a quote?</h3>
+              <p className="city-faq-answer">
+                After a meeting or call you receive a written scope with screens, timeline and a fixed price in PKR within 48 hours.
+              </p>
+            </div>
             <div className="city-faq-item">
               <h3 className="city-faq-question">Can I visit your office in Rawalpindi?</h3>
               <p className="city-faq-answer">
