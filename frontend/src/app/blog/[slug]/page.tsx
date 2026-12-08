@@ -82,7 +82,7 @@ function getMatchingService(slug: string): {
       return {
         label: "Software House in Islamabad (Devsynx HQ)",
         href: "/software-house-islamabad/",
-        description: "Headquartered in Islamabad with senior full-stack teams, US timezone overlap, English fluency, and 65% lower total project cost.",
+        description: "Headquartered in Islamabad with senior full-stack teams, US timezone overlap, English fluency, and fixed-price quotes.",
       };
     default:
       return {
