@@ -54,6 +54,12 @@ function getMatchingService(slug: string): {
         href: "/services/voice-ai-bots/",
         description: "Autonomous low-latency voice AI agents for lead qualification, booking, and 24/7 customer support.",
       };
+    case "ai-chatbot-vs-ai-voice-agent":
+      return {
+        label: "AI Automation Agency",
+        href: "/ai-automation-agency/",
+        description: "AI voice agents, WhatsApp and website chatbots, and workflow automation built, tested and deployed for you.",
+      };
     case "business-process-automation-guide":
       return {
         label: "Process Automation & BPA Services",

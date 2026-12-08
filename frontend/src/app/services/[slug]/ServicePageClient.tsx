@@ -81,6 +81,13 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
                 What is <span className="text-gradient">{service.shortTitle}</span>?
               </h2>
               <p className="service-overview__text">{service.longDescription}</p>
+              {service.slug === "ai-automation" ? (
+                <p className="service-overview__text">
+                  Need a team to build and run it end to end? See our{" "}
+                  <Link href="/ai-automation-agency/" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>AI automation agency</Link>{" "}
+                  page for voice agents, WhatsApp chatbots and live deployments.
+                </p>
+              ) : null}
               <div className="service-overview__highlights">
                 {service.benefits.map((benefit, i) => (
                   <div key={i} className="service-overview__highlight">
