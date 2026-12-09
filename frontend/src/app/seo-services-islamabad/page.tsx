@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ImageHero, StatsBand, ClientLogoWall, EngagementModels, InsightsCards, heroImageFor } from "@/components/kit/PageKit";
 import { LeadForm } from "@/components/kit/LeadForm";
+import { SeoProof } from "@/components/seo-portfolio/SeoProof";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -166,47 +167,7 @@ export default function SeoServicesIslamabadPage() {
       <StatsBand />
       <ClientLogoWall />
 
-      {/* Verified SEO Results */}
-      <section className="city-section city-section--alt">
-        <div className="container">
-          <div className="city-section__header">
-            <span className="city-section__tag">Proof Over Promises</span>
-            <h2 className="city-section__title">Verified Organic Results Shipped by DEVSYNX</h2>
-            <p className="city-section__desc">
-              We manage enterprise SEO with live Search Console verification. Real traffic and ranking growth for our clients:
-            </p>
-          </div>
-
-          <div className="city-grid">
-            <div className="city-card">
-              <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 700, textTransform: "uppercase" }}>EdTech Ranking Push</span>
-              <h3 className="city-card__title">ProGenius Students</h3>
-              <p className="city-card__text">
-                Scaled organic search from scratch to <strong>22,600+ clicks</strong> and <strong>139,000+ impressions</strong> with an average ranking position of 7.8 within 90 days.
-              </p>
-              <Link href="/clients/progenius-students-seo/" className="city-card__link">View Case Study →</Link>
-            </div>
-
-            <div className="city-card">
-              <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 700, textTransform: "uppercase" }}>Corporate FinTech SEO</span>
-              <h3 className="city-card__title">RBO Accounting</h3>
-              <p className="city-card__text">
-                Grew high-intent organic corporate accounting impressions by <strong>+340%</strong> in 90 days, capturing first-page rankings for commercial accounting queries.
-              </p>
-              <Link href="/clients/rbo-accounting/" className="city-card__link">View Case Study →</Link>
-            </div>
-
-            <div className="city-card">
-              <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 700, textTransform: "uppercase" }}>Local Healthcare SEO</span>
-              <h3 className="city-card__title">Acute Pharmacy</h3>
-              <p className="city-card__text">
-                Achieved <strong>#1 position</strong> in the local Google Map Pack for target pharmacy and prescription searches, generating daily walk-ins and phone calls.
-              </p>
-              <Link href="/clients/acutepharmacy/" className="city-card__link">View Case Study →</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SeoProof set="pakistan" alt />
 
       {/* What Our Islamabad SEO Services Include */}
       <section className="city-section">

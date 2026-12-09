@@ -1,3 +1,4 @@
+import { SeoProof } from "@/components/seo-portfolio/SeoProof";
 import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import Link from "next/link";
 import { clientProjects } from "@/data/clients";
@@ -115,6 +116,14 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
             </div>
           </div>
         </section>
+      ) : null}
+
+      {page.slug === "ai-seo-agency" ? (
+        <SeoProof set="ai" />
+      ) : page.slug === "seo-agency-dubai" ? (
+        <SeoProof set="gulf" />
+      ) : page.slug.startsWith("seo-services-") ? (
+        <SeoProof set="pakistan" />
       ) : null}
 
       {caseStudies.length > 0 ? (
