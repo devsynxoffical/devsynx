@@ -85,11 +85,11 @@ const categories = [
     ),
   },
   {
-    title: "SEO Results & Growth",
+    title: "SEO Portfolio",
     href: "/portfolio/seo-results/",
-    count: "15+ Campaigns",
-    description: "Technical SEO audits, programmatic keyword hubs, and Google ranking dominance driving millions in organic revenue.",
-    tags: ["+340% Impressions", "Schema.org", "Core Web Vitals", "Programmatic SEO", "E-Commerce"],
+    count: "13 Clients",
+    description: "Real Google Search Console results for clients in Pakistan, the UAE and the USA: 153,000+ clicks and 1.67 million impressions, with screenshots.",
+    tags: ["Search Console Proof", "AI Search (AEO/GEO)", "Local SEO", "Pakistan", "UAE"],
     iconColor: "#F59E0B",
     iconBg: "rgba(245, 158, 11, 0.12)",
     icon: (

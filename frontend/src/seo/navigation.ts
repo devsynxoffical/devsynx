@@ -186,7 +186,7 @@ export const navMenus: NavMenu[] = [
           { label: "All Case Studies", href: "/clients/", desc: "70+ client projects" },
           { label: "Mobile Applications", href: "/portfolio/mobile-applications/" },
           { label: "Custom Software & SaaS", href: "/portfolio/software/" },
-          { label: "SEO Results", href: "/portfolio/seo-results/" },
+          { label: "SEO Portfolio", href: "/portfolio/seo-results/" },
           { label: "Digital Marketing", href: "/portfolio/digital-marketing/" },
           { label: "UI/UX Design", href: "/portfolio/ui-ux/" },
         ],

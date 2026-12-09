@@ -1,394 +1,529 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { clientProjects } from "@/data/clients";
-import { PortfolioCardThumbnail } from "@/components/PortfolioCardThumbnail";
-import { PageHero } from "@/components/PageHero";
+import { seoResults, SEO_RESULTS_AS_OF, type SeoResult } from "@/data/seoPortfolio";
+import { Shot } from "@/components/seo-portfolio/Shot";
+import { ResultsGrid } from "@/components/seo-portfolio/ResultsGrid";
+import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/seo/metadata";
-import "@/styles/clients.css";
+import "@/styles/seo-portfolio.css";
+
+const PATH = "/portfolio/seo-results/";
 
 export const metadata: Metadata = {
-  title: "SEO Results and Case Studies",
+  title: "SEO Portfolio: Real Search Console Results",
   description:
-    "SEO results DEVSYNX delivered for clients in the US, UAE and Pakistan: rankings, clicks and leads, with the work behind each one.",
+    "DEVSYNX SEO portfolio: Google Search Console results for clients in Pakistan, the UAE and the USA, with clicks, impressions, CTR and average position.",
   keywords: [
-    "technical seo agency",
-    "programmatic seo services",
-    "ecommerce seo agency",
-    "google search ranking case study",
-    "faceted navigation crawl optimization",
-    "b2b wholesale seo services",
-    "core web vitals optimization company",
-    "organic traffic growth agency",
+    "seo portfolio",
+    "seo results",
+    "seo case studies",
+    "seo agency portfolio pakistan",
+    "seo company results uae",
+    "google search console results",
   ],
-  alternates: {
-    canonical: "https://devsynx.com/portfolio/seo-results/",
-  },
+  alternates: { canonical: `https://devsynx.com${PATH}` },
   openGraph: {
-    title: "SEO Results & Organic Ranking Showcase | Devsynx",
-    description: "Real organic search ranking results, 300%+ impression growth, and revenue-focused technical SEO engineering.",
-    url: "https://devsynx.com/portfolio/seo-results/",
+    title: "SEO Portfolio: Real Search Console Results | DEVSYNX",
+    description:
+      "Search Console screenshots and numbers from DEVSYNX SEO clients in Pakistan, the UAE and the USA.",
+    url: `https://devsynx.com${PATH}`,
     siteName: "Devsynx",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO Results & Case Studies Portfolio | Devsynx",
-    description: "Real organic search ranking results, 300%+ impression growth, and revenue-focused technical SEO engineering.",
+    title: "SEO Portfolio: Real Search Console Results | DEVSYNX",
+    description:
+      "Search Console screenshots and numbers from DEVSYNX SEO clients in Pakistan, the UAE and the USA.",
   },
 };
 
+const nf = new Intl.NumberFormat("en-US");
+const withGsc = seoResults.filter((r) => r.gsc);
+const totalClicks = withGsc.reduce((s, r) => s + (r.gsc?.clicks ?? 0), 0);
+const totalImpr = withGsc.reduce((s, r) => s + (r.gsc?.impressions ?? 0), 0);
+const markets = Array.from(new Set(seoResults.map((r) => r.country)));
+const withAi = seoResults.filter((r) => r.ai_features).sort((a, b) => (b.ai_features!.clicks - a.ai_features!.clicks));
+const aiClicks = withAi.reduce((s, r) => s + (r.ai_features?.clicks ?? 0), 0);
+
+const featured = seoResults.filter((r) => r.featured);
+const others = seoResults.filter((r) => !r.featured);
+
+function compact(n: number) {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2).replace(/0$/, "")}M`;
+  if (n >= 10_000) return `${Math.round(n / 1000)}k`;
+  return nf.format(n);
+}
+
+/** What we did for each featured client (services as delivered). */
+const WORK: Record<string, { summary: string; did: string[] }> = {
+  "progeniusstudents-com": {
+    summary:
+      "An education portal for students in Pakistan. Clicks peaked during the 2025 admissions and results season and have held at a steady daily level since, with a click-through rate most sites never reach.",
+    did: [
+      "Fixed crawl and indexing problems and cleaned up canonicals",
+      "Rewrote titles and descriptions for the searches students actually make",
+      "Added structured data and answer-style sections for AI Overviews",
+    ],
+  },
+  "ustaad-ae": {
+    summary:
+      "A UAE tutoring marketplace. We built subject and location pages around how parents search, and clicks have grown month on month since the campaign started.",
+    did: [
+      "Subject and city pages for UAE tutoring searches",
+      "Internal links between subjects, curricula and areas",
+      "Content written to be quoted in Google's AI features",
+    ],
+  },
+  "worldwidedatahub-com": {
+    summary:
+      "A B2B data provider selling worldwide. Product and category pages now bring buyers from six or more countries, including the UAE, Pakistan and Singapore.",
+    did: [
+      "Keyword map for data products by country and industry",
+      "Category and product pages written for buyers, not crawlers",
+      "Answer-engine formatting for comparison and how-to questions",
+    ],
+  },
+  "rboaccounting-ae": {
+    summary:
+      "An accounting firm in Ajman Free Zone. After a full website rebuild, the new service pages reached 45,000 impressions in four months, backed by a 5-star Google Business Profile.",
+    did: [
+      "Rebuilt website with localised service pages across the Emirates",
+      "Google Business Profile set up and filled in",
+      "Structured data for the firm and its services",
+    ],
+  },
+};
+
+const FAQS = [
+  {
+    q: "Are these real Search Console results?",
+    a: "Yes. Every number on this page comes from the client's own Google Search Console account, and the screenshots are taken directly from it. We show only clients who agreed to be listed, and we leave out campaigns that are too new to show a clear trend.",
+  },
+  {
+    q: "What do clicks, impressions, CTR and position mean?",
+    a: "Impressions are the number of times a site appeared in Google results. Clicks are the visits that came from those results. CTR is clicks divided by impressions. Average position is where the site appeared on average, so 1 to 10 is roughly the first page.",
+  },
+  {
+    q: "Why do some sites have a low CTR?",
+    a: "New sites and broad keywords usually appear on pages two to five first, where many people see the result but few click. As pages move up, CTR rises. A site such as Progenius Students, which ranks for very specific searches, can reach a CTR above 14%.",
+  },
+  {
+    q: "How long does it take to see results like these?",
+    a: "Impressions usually grow within the first one to three months. Clicks and enquiries follow as pages reach the first page, which typically takes three to six months for local searches and longer for competitive national or international terms.",
+  },
+  {
+    q: "Can you guarantee the same results for my website?",
+    a: "No honest SEO company can guarantee rankings, because results depend on your market, competitors and website. What we guarantee is the work: a written plan, technical fixes done in your code, content and links, and monthly Search Console reports you can check yourself.",
+  },
+  {
+    q: "Do you offer SEO in Pakistan and the Gulf?",
+    a: "Yes. Our team is based in Rawalpindi and works with clients across Pakistan, the UAE, Saudi Arabia, Qatar and other Gulf countries, as well as the USA. SEO packages in Pakistan start at PKR 25,000 a month.",
+  },
+];
+
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home", path: "/" },
-  { name: "Portfolio", path: "/clients/" },
-  { name: "SEO Results & Organic Growth", path: "/portfolio/seo-results/" },
+  { name: "Portfolio", path: "/portfolio/" },
+  { name: "SEO Portfolio", path: PATH },
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "SEO Results & Case Studies Portfolio | Devsynx",
+  title: "SEO Portfolio: Real Search Console Results | DEVSYNX",
   description:
-    "Explore Devsynx's proven SEO results, technical audits, and organic revenue scaling case studies across e-commerce, healthcare, B2B wholesale, and international local markets.",
-  path: "/portfolio/seo-results/",
+    "Google Search Console results from DEVSYNX SEO clients in Pakistan, the UAE and the USA.",
+  path: PATH,
 });
 
-// Prioritize SEO projects with high-quality real case study screenshots first
-const seoProjectIds = [
-  "productboxeswholesale",
-  "topcustomboxes",
-  "gamingwise",
-  "acutepharmacy",
-  "ustaad-ae",
-  "rbo-accounting",
-  "progenius-students-seo",
-  "roofing-systems",
-  "ag-plumbing-murah",
-  "rankmora",
-];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 
-const seoProjects = seoProjectIds
-  .map((id) => clientProjects.find((p) => p.id === id))
-  .filter((p): p is (typeof clientProjects)[0] => Boolean(p));
-
-// Marquee flagship project
-const flagship = clientProjects.find((p) => p.id === "productboxeswholesale") || seoProjects[0];
-
-export default function SeoResultsPortfolioPage() {
+function Kpis({ r }: { r: SeoResult }) {
+  if (!r.gsc) return null;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
-      />
+    <div className="sp-kpis">
+      <div className="sp-kpi sp-kpi--clicks">
+        <b>{compact(r.gsc.clicks)}</b>
+        <small>Clicks</small>
+      </div>
+      <div className="sp-kpi sp-kpi--impr">
+        <b>{compact(r.gsc.impressions)}</b>
+        <small>Impressions</small>
+      </div>
+      <div className="sp-kpi">
+        <b>{r.gsc.ctr}</b>
+        <small>Avg. CTR</small>
+      </div>
+      <div className="sp-kpi">
+        <b>{r.gsc.avg_position}</b>
+        <small>Avg. position</small>
+      </div>
+    </div>
+  );
+}
 
-      {/* Hero Section */}
-      <PageHero
-        label="Data-Driven SEO Results & Ranking Architecture"
-        title={
+function Feature({ r, flip }: { r: SeoResult; flip: boolean }) {
+  const work = WORK[r.slug];
+  const topCountries = (r.countries ?? []).slice().sort((a, b) => b.clicks - a.clicks).slice(0, 5);
+  const maxC = Math.max(1, ...topCountries.map((c) => c.clicks));
+  const months = r.monthly_clicks ?? [];
+  const maxM = Math.max(1, ...months.map((m) => m.clicks));
+  const monthName = (m: string) =>
+    new Date(`${m}-01T00:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+
+  return (
+    <article className={`sp-feature${flip ? " sp-feature--flip" : ""}`}>
+      <div className="sp-feature__body">
+        <div className="sp-meta">
+          <span className="sp-pill sp-pill--market">{r.country}</span>
+          <span className="sp-pill">{r.niche}</span>
+          {r.services.map((s) => (
+            <span key={s} className="sp-pill sp-pill--svc">
+              {s}
+            </span>
+          ))}
+        </div>
+        <h3>{r.headline}</h3>
+        <p className="sp-feature__client">
+          <strong>{r.client}</strong>
+          {r.domain ? ` · ${r.domain}` : ""}
+          {r.gsc ? ` · data since ${r.gsc.data_since}` : ""}
+        </p>
+        <Kpis r={r} />
+        {work && (
           <>
-            Generating Millions in <span className="text-gradient">Organic Search Revenue</span>
+            <p className="sp-feature__text">{work.summary}</p>
+            <div className="sp-sub">What we did</div>
+            <ul className="sp-did">
+              {work.did.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
           </>
-        }
-        subtitle="We engineer deep technical SEO, programmatic landing hubs, Core Web Vitals optimization, and high-intent commercial keyword rankings that outrank established industry competitors."
-      />
+        )}
 
-      {/* KPI Stats Bar */}
-      <section style={{ background: "var(--color-bg)", padding: "30px 0 45px", borderBottom: "1px solid var(--color-border)" }}>
+        {months.length > 0 && (
+          <>
+            <div className="sp-sub">Clicks per month</div>
+            <div className="sp-months" role="img" aria-label={`Monthly clicks: ${months.map((m) => `${monthName(m.month)} ${m.clicks}`).join(", ")}`}>
+              {months.map((m) => (
+                <div key={m.month} className="sp-month">
+                  <div className="sp-month__col" style={{ height: `${Math.max(6, (m.clicks / maxM) * 100)}%` }}>
+                    <span>{m.clicks}</span>
+                  </div>
+                  {monthName(m.month)}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {topCountries.length > 0 && (
+          <>
+            <div className="sp-sub">Clicks by country</div>
+            <div className="sp-bars">
+              {topCountries.map((c) => (
+                <div key={c.country} className="sp-bar">
+                  <span>{c.country}</span>
+                  <div className="sp-bar__track">
+                    <div className="sp-bar__fill" style={{ width: `${Math.max(3, (c.clicks / maxC) * 100)}%` }} />
+                  </div>
+                  <span className="sp-bar__val">{nf.format(c.clicks)}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {r.top_queries && r.top_queries.length > 0 && (
+          <>
+            <div className="sp-sub">Searches it ranks for</div>
+            <table className="sp-queries">
+              <tbody>
+                {r.top_queries.map((q) => (
+                  <tr key={q.query}>
+                    <td>{q.query}</td>
+                    <td>#{q.position}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
+        <div className="sp-feature__links">
+          {r.caseStudy && (
+            <Link href={r.caseStudy} className="btn btn--primary btn--sm">
+              Read the case study
+            </Link>
+          )}
+          <Link href="/contact/" className="btn btn--secondary btn--sm">
+            Get a free SEO audit
+          </Link>
+        </div>
+      </div>
+
+      <div className="sp-feature__media">
+        {r.screenshots?.gsc && (
+          <div>
+            <Shot
+              src={r.screenshots.gsc}
+              alt={`Google Search Console performance report for ${r.domain}`}
+              label={`${r.domain} · web search`}
+            />
+            <p className="sp-caption">Search results performance, {r.gsc?.data_since} to {SEO_RESULTS_AS_OF}. Click to enlarge.</p>
+          </div>
+        )}
+        {r.ai_features && (
+          <div className="sp-ai">
+            <div className="sp-ai__icon">AI</div>
+            <div>
+              <strong>{nf.format(r.ai_features.clicks)} clicks</strong> and {nf.format(r.ai_features.impressions)} impressions
+              from Google&apos;s AI features since {r.ai_features.data_since} ({r.ai_features.ctr} CTR).
+            </div>
+          </div>
+        )}
+        {r.screenshots?.ai && (
+          <div>
+            <Shot
+              src={r.screenshots.ai}
+              alt={`Search Console report for ${r.domain} in Google's AI features`}
+              label={`${r.domain} · AI features`}
+            />
+            <p className="sp-caption">Performance in Google&apos;s generative AI features. Click to enlarge.</p>
+          </div>
+        )}
+        {r.gbp && (
+          <div className="sp-ai">
+            <div className="sp-ai__icon" style={{ background: "#fbbc04", color: "#0f172a" }}>
+              ★
+            </div>
+            <div>
+              Google Business Profile rated <strong>{r.gbp.rating.toFixed(1)}</strong> from {r.gbp.reviews} client reviews.
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export default function SeoPortfolioPage() {
+  const hero = featured[0];
+  return (
+    <div className="sp">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      <section className="sp-hero">
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            <div style={{ background: "var(--color-card-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--color-border)", textAlign: "center" }}>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>+420%</div>
-              <div style={{ fontSize: "0.938rem", fontWeight: 700, color: "var(--color-dark)" }}>Average Organic Lift</div>
-              <div style={{ fontSize: "0.813rem", color: "var(--color-text-secondary)", marginTop: "4px" }}>Measured across 6-12 month campaigns</div>
+          <div className="sp-hero__grid">
+            <div>
+              <span className="sp-eyebrow">
+                <span className="sp-eyebrow__dot" aria-hidden="true" />
+                SEO Portfolio · updated {SEO_RESULTS_AS_OF}
+              </span>
+              <h1>
+                SEO results you can <span className="sp-grad">check in Search Console</span>
+              </h1>
+              <p className="sp-hero__lead">
+                No made-up percentages. Every figure below comes from our clients&apos; own Google Search Console accounts:
+                websites in Pakistan, the UAE and the USA, with the screenshots to prove it.
+              </p>
+              <div className="sp-hero__cta">
+                <Link href="/contact/" className="btn btn--primary btn--lg">
+                  Get a free SEO audit
+                </Link>
+                <a
+                  href="https://wa.me/923029462542?text=Hi%20DEVSYNX%2C%20I%20saw%20your%20SEO%20portfolio%20and%20want%20an%20audit."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--secondary btn--lg"
+                >
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <p className="sp-hero__note">
+                Looking for a local team? See <Link href="/seo-services-islamabad/">SEO services in Islamabad</Link>,{" "}
+                <Link href="/seo-services-lahore/">Lahore</Link> or <Link href="/seo-agency-dubai/">Dubai</Link>.
+              </p>
             </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--color-border)", textAlign: "center" }}>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>3,000+</div>
-              <div style={{ fontSize: "0.938rem", fontWeight: 700, color: "var(--color-dark)" }}>Top 3 Keyword Rankings</div>
-              <div style={{ fontSize: "0.813rem", color: "var(--color-text-secondary)", marginTop: "4px" }}>High commercial intent transactional terms</div>
+
+            {hero?.screenshots?.gsc && (
+              <div className="sp-hero__visual">
+                <Shot src={hero.screenshots.gsc} alt={`Search Console report for ${hero.domain}`} label={hero.domain ?? hero.client} eager />
+                <div className="sp-chip sp-chip--b">
+                  <b>{hero.gsc?.ctr}</b>
+                  <small>average CTR</small>
+                </div>
+                <div className="sp-chip sp-chip--a">
+                  <b>{compact(hero.gsc?.clicks ?? 0)} clicks</b>
+                  <small>{hero.client}</small>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="sp-stats">
+            <div className="sp-stat sp-stat--blue">
+              <div className="sp-stat__num">{compact(totalClicks)}+</div>
+              <div className="sp-stat__label">Clicks from Google</div>
+              <div className="sp-stat__sub">Across {withGsc.length} client websites</div>
             </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--color-border)", textAlign: "center" }}>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>100/100</div>
-              <div style={{ fontSize: "0.938rem", fontWeight: 700, color: "var(--color-dark)" }}>Core Web Vitals</div>
-              <div style={{ fontSize: "0.813rem", color: "var(--color-text-secondary)", marginTop: "4px" }}>LCP &lt; 1.2s, CLS = 0, INP &lt; 50ms</div>
+            <div className="sp-stat sp-stat--purple">
+              <div className="sp-stat__num">{compact(totalImpr)}+</div>
+              <div className="sp-stat__label">Search impressions</div>
+              <div className="sp-stat__sub">Times our clients appeared in Google</div>
             </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--color-border)", textAlign: "center" }}>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-primary)", marginBottom: "6px" }}>$18M+</div>
-              <div style={{ fontSize: "0.938rem", fontWeight: 700, color: "var(--color-dark)" }}>Attributed Pipeline Value</div>
-              <div style={{ fontSize: "0.813rem", color: "var(--color-text-secondary)", marginTop: "4px" }}>Verified via Google Analytics 4 &amp; CRM tracking</div>
+            <div className="sp-stat">
+              <div className="sp-stat__num">{nf.format(aiClicks)}+</div>
+              <div className="sp-stat__label">Clicks from AI features</div>
+              <div className="sp-stat__sub">Google AI features report, since May 2026</div>
+            </div>
+            <div className="sp-stat">
+              <div className="sp-stat__num">{markets.length}</div>
+              <div className="sp-stat__label">Client markets</div>
+              <div className="sp-stat__sub">{markets.join(", ")}</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Flagship Spotlight Case Study */}
-      {flagship && (
-        <section style={{ padding: "80px 0 60px", background: "var(--color-bg-alt)" }}>
+      <section className="sp-section">
+        <div className="container">
+          <div className="sp-head">
+            <span className="sp-eyebrow">How to read these results</span>
+            <h2>Four numbers from Search Console</h2>
+            <p>
+              Each result shows the same four figures Google gives every website owner. Data runs to {SEO_RESULTS_AS_OF},
+              web search only.
+            </p>
+          </div>
+          <div className="sp-glossary">
+            <div className="sp-gloss" style={{ ["--sp-swatch" as string]: "#4285f4" }}>
+              <h3>Clicks</h3>
+              <p>Visits to the website from Google search results. This is the traffic that turns into enquiries.</p>
+            </div>
+            <div className="sp-gloss" style={{ ["--sp-swatch" as string]: "#673ab7" }}>
+              <h3>Impressions</h3>
+              <p>How many times the website appeared in results. Rising impressions come before rising clicks.</p>
+            </div>
+            <div className="sp-gloss">
+              <h3>CTR</h3>
+              <p>Clicks divided by impressions. Better titles and higher positions push it up.</p>
+            </div>
+            <div className="sp-gloss" style={{ ["--sp-swatch" as string]: "#10b981" }}>
+              <h3>Average position</h3>
+              <p>Where the site appeared on average. Positions 1 to 10 are roughly the first page of Google.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sp-section sp-section--alt">
+        <div className="container">
+          <div className="sp-head">
+            <span className="sp-eyebrow">Featured case studies</span>
+            <h2>Our biggest SEO results</h2>
+            <p>Four campaigns across education, B2B data and professional services, from Pakistan to the UAE and the USA.</p>
+          </div>
+          {featured.map((r, i) => (
+            <Feature key={r.slug} r={r} flip={i % 2 === 1} />
+          ))}
+        </div>
+      </section>
+
+      {withAi.length > 0 && (
+        <section className="sp-section">
           <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "40px" }}>
-              <span
-                style={{
-                  display: "inline-block",
-                  padding: "6px 16px",
-                  borderRadius: "999px",
-                  background: "rgba(6, 144, 157, 0.12)",
-                  color: "var(--color-primary)",
-                  fontSize: "0.813rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.1em",
-                  marginBottom: "12px",
-                }}
-              >
-                Featured SEO Case Study
-              </span>
-              <h2 style={{ fontSize: "2.4rem", fontWeight: 800, color: "var(--color-dark)" }}>
-                Product Boxes Wholesale: Commercial SEO Dominance
-              </h2>
-              <p style={{ maxWidth: "720px", margin: "12px auto 0", color: "var(--color-text-secondary)", fontSize: "1.063rem" }}>
-                How Devsynx engineered programmatic category hubs, solved faceted navigation crawl bloat, and drove a 340% increase in Google search impressions for custom wholesale packaging.
+            <div className="sp-head">
+              <span className="sp-eyebrow">AI search</span>
+              <h2>Clicks from Google&apos;s AI features</h2>
+              <p>
+                Search Console now reports traffic from Google&apos;s generative AI features separately. These client sites are already
+                being shown and clicked there.
               </p>
             </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                gap: "40px",
-                alignItems: "center",
-                background: "var(--color-card-bg)",
-                borderRadius: "24px",
-                padding: "40px",
-                border: "1px solid var(--color-border)",
-                boxShadow: "0 20px 50px rgba(0,0,0,0.06)",
-              }}
-            >
-              <div>
-                <span style={{ fontSize: "0.813rem", fontWeight: 800, color: "var(--color-primary)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  E-Commerce &amp; B2B Wholesale SEO
-                </span>
-                <h3 style={{ fontSize: "1.8rem", fontWeight: 800, color: "var(--color-dark)", marginTop: "8px", marginBottom: "16px" }}>
-                  +340% Impressions &amp; 120+ Top-3 Rankings
-                </h3>
-                <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, marginBottom: "20px" }}>
-                  {flagship.description}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "28px" }}>
-                  {["Technical Crawl Optimization", "Schema.org Product Graph", "Faceted Navigation Control", "Programmatic Category Silos", "Core Web Vitals 99+"].map((tech) => (
-                    <span
-                      key={tech}
-                      style={{
-                        padding: "6px 12px",
-                        background: "var(--color-bg-alt)",
-                        border: "1px solid var(--color-border)",
-                        borderRadius: "8px",
-                        fontSize: "0.813rem",
-                        fontWeight: 600,
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
+            <div className="sp-ai-grid">
+              {withAi.map((r) => (
+                <div key={r.slug} className="sp-ai-card">
+                  <h3>{r.client}</h3>
+                  <b>{nf.format(r.ai_features!.clicks)}</b>
+                  <span>clicks · {nf.format(r.ai_features!.impressions)} impressions</span>
                 </div>
-                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-                  <Link href={`/clients/${flagship.id}/`} className="btn btn--primary">
-                    View Full Case Study
-                  </Link>
-                  {flagship.websiteUrl && (
-                    <a href={flagship.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
-                      Visit Platform ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div style={{ position: "relative", minHeight: "360px", borderRadius: "18px", overflow: "hidden" }}>
-                <PortfolioCardThumbnail project={flagship} aspectRatio="380px" />
-              </div>
+              ))}
             </div>
+            <p className="sp-caption" style={{ textAlign: "center", marginTop: 16 }}>
+              Since 18 May 2026, when the report starts. Learn more about our <Link href="/ai-seo-agency/">AI SEO services</Link>.
+            </p>
           </div>
         </section>
       )}
 
-      {/* SEO Projects Showcase Grid */}
-      <section style={{ padding: "80px 0" }}>
+      <section className="sp-section sp-section--alt">
         <div className="container">
-          <div style={{ marginBottom: "50px", textAlign: "center" }}>
-            <span
-              style={{
-                display: "inline-block",
-                padding: "6px 16px",
-                borderRadius: "999px",
-                background: "rgba(6, 144, 157, 0.12)",
-                color: "var(--color-primary)",
-                fontSize: "0.813rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.1em",
-                marginBottom: "12px",
-              }}
-            >
-              SEO Campaigns &amp; Ranking Architecture
-            </span>
-            <h2 style={{ fontSize: "2.4rem", fontWeight: 800, color: "var(--color-dark)" }}>
-              Live Ranking &amp; Organic Growth Case Studies
-            </h2>
-            <p style={{ maxWidth: "680px", margin: "12px auto 0", color: "var(--color-text-secondary)", fontSize: "1.063rem" }}>
-              Explore how we have engineered organic dominance for businesses across the US, UK, UAE, and international markets.
-            </p>
+          <div className="sp-head">
+            <span className="sp-eyebrow">More results</span>
+            <h2>Every campaign, with its screenshot</h2>
+            <p>Newer campaigns and smaller sites, filterable by market. Click any screenshot to see it full size.</p>
           </div>
+          <ResultsGrid results={others} />
+        </div>
+      </section>
 
-          <div className="portfolio-grid">
-            {seoProjects.map((project) => (
-              <div key={project.id} className="portfolio-card">
-                <PortfolioCardThumbnail project={project} />
+      <section className="sp-section">
+        <div className="container">
+          <div className="sp-head">
+            <span className="sp-eyebrow">How we work</span>
+            <h2>The process behind these numbers</h2>
+          </div>
+          <div className="sp-steps">
+            <div className="sp-step">
+              <h3>Audit and keyword map</h3>
+              <p>We check indexing, speed and competitors, then map the searches your customers use to the pages that should rank.</p>
+            </div>
+            <div className="sp-step">
+              <h3>Fix the website code</h3>
+              <p>Our own developers fix technical problems, titles, structured data and internal links directly in your site.</p>
+            </div>
+            <div className="sp-step">
+              <h3>Pages and links</h3>
+              <p>Service, location and answer pages written for real buyers, plus links and listings from relevant websites.</p>
+            </div>
+            <div className="sp-step">
+              <h3>Report and improve</h3>
+              <p>Monthly Search Console reports you can verify, and a plan that moves page-two searches onto page one.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div className="portfolio-card__content">
-                  <span className="portfolio-card__category">{project.category}</span>
-                  <h3 className="portfolio-card__title">{project.clientName}</h3>
-                  <div style={{ fontSize: "0.813rem", color: "var(--color-primary)", fontWeight: 700, marginBottom: "10px" }}>
-                    {project.domain}
-                  </div>
-                  <p className="portfolio-card__desc">{project.description}</p>
-
-                  <div className="portfolio-card__services">
-                    <span className="portfolio-card__services-label">SEO Tactics &amp; Deliverables</span>
-                    <div className="portfolio-card__tags">
-                      {project.tags.slice(0, 4).map((tag) => (
-                        <span key={tag} className="portfolio-card__tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="portfolio-card__actions">
-                    <Link href={`/clients/${project.id}/`} className="btn btn--sm btn--primary" style={{ flex: 1, textAlign: "center" }}>
-                      Deep Case Study
-                    </Link>
-                    {project.websiteUrl && (
-                      <a
-                        href={project.websiteUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn--sm btn--secondary"
-                      >
-                        Visit ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+      <section className="sp-section sp-section--alt">
+        <div className="container">
+          <div className="sp-head">
+            <span className="sp-eyebrow">FAQ</span>
+            <h2>Questions about these results</h2>
+          </div>
+          <div className="sp-faq">
+            {FAQS.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SEO Engineering Principles Section */}
-      <section style={{ padding: "80px 0", background: "var(--color-bg-alt)", borderTop: "1px solid var(--color-border)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "50px" }}>
-            <h2 style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--color-dark)" }}>
-              Our 4-Pillar Technical SEO Methodology
-            </h2>
-            <p style={{ maxWidth: "640px", margin: "12px auto 0", color: "var(--color-text-secondary)" }}>
-              We treat SEO as a software engineering discipline rather than a superficial guessing game.
-            </p>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "28px" }}>
-            <div style={{ background: "var(--color-card-bg)", padding: "32px", borderRadius: "20px", border: "1px solid var(--color-border)" }}>
-              <div style={{ marginBottom: "16px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "12px", background: "rgba(6, 144, 157, 0.12)", color: "var(--color-primary)" }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </span>
-              </div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-dark)", marginBottom: "10px" }}>Crawl Budget &amp; Architecture</h3>
-              <p style={{ color: "var(--color-text-secondary)", fontSize: "0.938rem", lineHeight: 1.6 }}>
-                Pruning thin content, fixing redirect chains, canonicalizing faceted parameters, and organizing clean hierarchical URL silos for Googlebot.
-              </p>
-            </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "32px", borderRadius: "20px", border: "1px solid var(--color-border)" }}>
-              <div style={{ marginBottom: "16px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "12px", background: "rgba(245, 158, 11, 0.12)", color: "#F59E0B" }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                </span>
-              </div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-dark)", marginBottom: "10px" }}>Schema.org Knowledge Graph</h3>
-              <p style={{ color: "var(--color-text-secondary)", fontSize: "0.938rem", lineHeight: 1.6 }}>
-                Custom JSON-LD schema injection for Products, Organizations, FAQPage, BreadcrumbList, MedicalWebPage, and LocalBusiness for rich Google SERP features.
-              </p>
-            </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "32px", borderRadius: "20px", border: "1px solid var(--color-border)" }}>
-              <div style={{ marginBottom: "16px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "12px", background: "rgba(16, 185, 129, 0.12)", color: "#10B981" }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </span>
-              </div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-dark)", marginBottom: "10px" }}>Sub-Second Core Web Vitals</h3>
-              <p style={{ color: "var(--color-text-secondary)", fontSize: "0.938rem", lineHeight: 1.6 }}>
-                Modern Next.js SSG/ISR rendering, edge caching via Cloudflare Enterprise, AVIF/WebP image compression, and zero CLS layout shifts.
-              </p>
-            </div>
-            <div style={{ background: "var(--color-card-bg)", padding: "32px", borderRadius: "20px", border: "1px solid var(--color-border)" }}>
-              <div style={{ marginBottom: "16px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "12px", background: "rgba(236, 72, 153, 0.12)", color: "#EC4899" }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                </span>
-              </div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-dark)", marginBottom: "10px" }}>Commercial Intent Keyword Silos</h3>
-              <p style={{ color: "var(--color-text-secondary)", fontSize: "0.938rem", lineHeight: 1.6 }}>
-                Targeting transactional buyer queries with dedicated high-converting landing hubs, granular FAQ matrices, and internal contextual linking.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section style={{ padding: "90px 0", textAlign: "center", background: "var(--color-bg)" }}>
-        <div className="container">
-          <div
-            style={{
-              maxWidth: "800px",
-              margin: "0 auto",
-              background: "linear-gradient(135deg, rgba(6, 144, 157, 0.1), rgba(11, 21, 28, 0.6))",
-              border: "1px solid var(--color-border)",
-              borderRadius: "28px",
-              padding: "60px 40px",
-            }}
-          >
-            <h2 style={{ fontSize: "2.4rem", fontWeight: 800, color: "var(--color-dark)", marginBottom: "16px" }}>
-              Ready to Claim the Top Google Rankings in Your Industry?
-            </h2>
-            <p style={{ fontSize: "1.1rem", color: "var(--color-text-secondary)", marginBottom: "32px", maxWidth: "600px", margin: "0 auto 32px" }}>
-              Get a comprehensive 35-point Technical SEO and Keyword Competitor Audit from our principal organic growth engineers.
-            </p>
-            <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/contact/" className="btn btn--primary">
-                Claim Free SEO Audit
-              </Link>
-              <a
-                href="https://wa.me/923029462542"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--secondary"
-              >
-                Chat on WhatsApp ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      <LeadForm context={PATH} />
+    </div>
   );
 }
