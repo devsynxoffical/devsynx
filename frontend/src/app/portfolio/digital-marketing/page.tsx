@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     canonical: "https://devsynx.com/portfolio/digital-marketing/",
   },
   openGraph: {
-    title: "Digital Marketing & Funnel Scaling Portfolio | Devsynx",
+    title: "Digital Marketing & Funnel Scaling Portfolio | DEVSYNX",
     description: "Paid advertising architectures, direct-response VSL funnels, and high-ROAS marketing campaigns engineered by Devsynx.",
     url: "https://devsynx.com/portfolio/digital-marketing/",
     siteName: "Devsynx",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing & Funnels Portfolio | Devsynx",
+    title: "Digital Marketing & Funnels Portfolio | DEVSYNX",
     description: "Paid advertising architectures, direct-response VSL funnels, and high-ROAS marketing campaigns engineered by Devsynx.",
   },
 };
@@ -45,7 +45,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Digital Marketing & Funnels Portfolio | Devsynx",
+  title: "Digital Marketing & Funnels Portfolio | DEVSYNX",
   description:
     "Explore Devsynx's digital marketing and funnel engineering portfolio. High-converting VSL funnels, Meta/Google ad campaigns, and multi-million dollar client revenue case studies.",
   path: "/portfolio/digital-marketing/",

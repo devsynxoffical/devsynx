@@ -1300,7 +1300,7 @@ const globalPages: LocalPage[] = [
     slug: "mvp-development-company",
     path: "/mvp-development-company/",
     navLabel: "MVP Development",
-    metaTitle: "MVP Development Company | Launch in 30 Days",
+    metaTitle: "MVP Development Company: Launch in 30 Days",
     metaDescription: "MVP development for startups: we scope, design and build a production-ready web or mobile MVP in about 30 days, at a fixed price with full code ownership.",
     keywords: ["mvp development company", "mvp development", "mvp development services", "startup mvp development", "mvp app development", "saas mvp development"],
     serviceName: "MVP Development",
@@ -1548,7 +1548,11 @@ export const localPages: LocalPage[] = rawLocalPages.map((page) => {
     servicesTitle: o.servicesTitle ?? page.servicesTitle,
     services: o.services ?? page.services,
     pricing: o.pricing ?? page.pricing,
-    faqs: [...kept, ...(o.faqs ?? [])],
+    // Override FAQs replace base FAQs with the same question (no duplicates in the page or schema).
+    faqs: [
+      ...kept.filter((f) => !(o.faqs ?? []).some((n) => n.question === f.question)),
+      ...(o.faqs ?? []),
+    ],
   };
 });
 

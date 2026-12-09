@@ -22,7 +22,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "End-to-End Software & AI Services | Devsynx",
+  title: "End-to-End Software & AI Services | DEVSYNX",
   description: "Explore 20 specialized engineering & AI services offered by Devsynx.",
   path: "/services/",
 });

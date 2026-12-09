@@ -55,11 +55,23 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
     areaServed: page.areaServed.map((name) => ({ "@type": page.areaType, name })),
     serviceType: page.serviceName,
   };
+  const offeredServiceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pathToAbsoluteUrl(page.path)}#offer`,
+    name: `${page.serviceName} ${page.placeLabel}`.trim(),
+    serviceType: page.serviceName,
+    url: pathToAbsoluteUrl(page.path),
+    description: page.metaDescription,
+    provider: { "@id": "https://devsynx.com/#organization" },
+    areaServed: page.areaServed.map((name) => ({ "@type": page.areaType, name })),
+  };
 
   return (
     <div className="city-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offeredServiceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <ImageHero

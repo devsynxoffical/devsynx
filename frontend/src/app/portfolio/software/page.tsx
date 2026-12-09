@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     canonical: "https://devsynx.com/portfolio/software/",
   },
   openGraph: {
-    title: "Enterprise Software & SaaS Portfolio | Devsynx",
+    title: "Enterprise Software & SaaS Portfolio | DEVSYNX",
     description: "Mission-critical cloud software, automated CRM engines, multi-tenant SaaS, and industrial IoT platforms engineered by Devsynx.",
     url: "https://devsynx.com/portfolio/software/",
     siteName: "Devsynx",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Software & SaaS Development Portfolio | Devsynx",
+    title: "Custom Software & SaaS Development Portfolio | DEVSYNX",
     description: "Mission-critical cloud software, automated CRM engines, multi-tenant SaaS, and industrial IoT platforms engineered by Devsynx.",
   },
 };
@@ -46,7 +46,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Custom Software & SaaS Development Portfolio | Devsynx",
+  title: "Custom Software & SaaS Development Portfolio | DEVSYNX",
   description:
     "Software and SaaS portfolio: multi-tenant cloud platforms, CRM engines, HR systems, SCADA IoT telemetry and security portals built by DEVSYNX.",
   path: "/portfolio/software/",

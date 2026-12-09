@@ -10,10 +10,10 @@ import {
 import { buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About DEVSYNX: Software & AI Company in Islamabad",
+  title: "About DEVSYNX: Software & AI Company in Rawalpindi–Islamabad",
   absoluteTitle: true,
   description:
-    "DEVSYNX is a software and AI engineering company in Islamabad, Pakistan, serving clients in the US, UK, UAE and Pakistan.",
+    "DEVSYNX is a software and AI engineering company in Rawalpindi–Islamabad, Pakistan, founded by CEO Syed Hassan Ali Shah, serving the US, UK, UAE and Pakistan.",
   path: "/about/",
   keywords: [
     "about devsynx",
@@ -26,7 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
     ...blogIntentKeywords.slice(0, 6),
     ...topCountryKeywords.slice(0, 10),
   ],
-  ogImageAlt: "About Devsynx | Software & AI Agency",
+  ogImageAlt: "About DEVSYNX: software and AI company",
 });
 
 export default function AboutLayout({

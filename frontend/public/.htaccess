@@ -34,6 +34,11 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # 4. Canonical domain: devsynx.com (redirect www to non-www)
 RewriteCond %{HTTP_HOST} ^www\.devsynx\.com$ [NC]
 RewriteRule ^(.*)$ https://devsynx.com/$1 [L,R=301]
+# mail.devsynx.com serves the same files on cPanel: send web visits to the
+# main domain so Google does not index a duplicate copy (email is unaffected).
+RewriteCond %{HTTP_HOST} ^mail\.devsynx\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://devsynx.com/$1 [L,R=301]
 
 # Protect against direct browser visits to Next.js RSC index.txt files
 RewriteRule ^robots\.txt$ - [L]

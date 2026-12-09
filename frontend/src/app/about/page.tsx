@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -47,11 +45,16 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "About", path: "/about/" },
 ]);
 
-const pageSchema = buildWebPageSchema({
-  title: "About Devsynx | Executive Leadership & Mission",
-  description: "Devsynx is a software development and AI engineering agency led by CEO & Founder Syed Hassan Ali Shah.",
-  path: "/about/",
-});
+const pageSchema = {
+  ...buildWebPageSchema({
+    title: "About DEVSYNX: Software & AI Company in Rawalpindi–Islamabad",
+    description: "DEVSYNX is a software development and AI engineering company led by CEO & Founder Syed Hassan Ali Shah.",
+    path: "/about/",
+  }),
+  "@type": "AboutPage",
+  about: { "@id": "https://devsynx.com/#organization" },
+  mainEntity: { "@id": "https://devsynx.com/#organization" },
+};
 
 export default function AboutPage() {
   const faqSchema = buildFaqSchema(aboutFaqs);
@@ -269,6 +272,16 @@ export default function AboutPage() {
               </p>
               <p className="about-story__text">
                 Every engagement at Devsynx is anchored by two core principles: clarity before code, and results over activity.
+              </p>
+              <p className="about-story__text">
+                Our main services are{" "}
+                <Link href="/custom-software-development-company/">custom software development</Link>,{" "}
+                <Link href="/services/custom-web-development/">web development</Link>,{" "}
+                <Link href="/services/mobile-app-development/">mobile app development</Link>,{" "}
+                <Link href="/ai-development-company/">AI development</Link> and{" "}
+                <Link href="/services/ai-automation/">AI automation</Link>. Read real project write-ups in our{" "}
+                <Link href="/clients/">client case studies</Link>, or see the cities and countries we work with on the{" "}
+                <Link href="/locations/">locations page</Link>. Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Islamabad.
               </p>
             </AnimatedSection>
             <AnimatedSection animation="fade-left" delay={200} className="about-story__stats-wrapper">

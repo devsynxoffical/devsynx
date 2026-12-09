@@ -33,7 +33,7 @@ export const ORGANIZATION_AREA_SERVED = [
 ];
 
 type BuildPageMetadataOptions = {
-  /** Page title without the site suffix — root template appends " | Devsynx" */
+  /** Page title without the site suffix — root template appends " | DEVSYNX" */
   title: string;
   description: string;
   path: string;
@@ -44,7 +44,7 @@ type BuildPageMetadataOptions = {
   publishedTime?: string;
   modifiedTime?: string;
   includeCanonical?: boolean;
-  /** Use the title as-is, without the root " | Devsynx" template suffix */
+  /** Use the title as-is, without the root " | DEVSYNX" template suffix */
   absoluteTitle?: boolean;
 };
 
@@ -244,12 +244,14 @@ export function buildCaseStudySchema(project: {
   image: string;
   websiteUrl: string;
   category: string;
+  datePublished?: string;
 }) {
   const pageUrl = pathToAbsoluteUrl(project.path);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${project.clientName} Case Study — ${project.title}`,
+    ...(project.datePublished ? { datePublished: project.datePublished, dateModified: project.datePublished } : {}),
     description: project.description,
     mainEntityOfPage: pageUrl,
     url: pageUrl,

@@ -17,7 +17,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Client Portfolio & Live Software Showcase | Devsynx",
+  title: "Client Portfolio & Live Software Showcase | DEVSYNX",
   description: "Explore all live websites, e-commerce stores, mobile apps, SaaS platforms, and SEO architectures engineered by Devsynx worldwide.",
   path: "/clients/",
 });

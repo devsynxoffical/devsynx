@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     },
   },
   title: {
-    default: "Custom Software Development & AI Solutions | Devsynx",
-    template: "%s | Devsynx",
+    default: "Custom Software Development & AI Solutions | DEVSYNX",
+    template: "%s | DEVSYNX",
   },
   description: siteDescription,
   keywords: [
@@ -107,13 +107,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: pathToAbsoluteUrl("/"),
     siteName: SITE_NAME,
-    title: "Custom Software Development & AI Solutions | Devsynx",
+    title: "Custom Software Development & AI Solutions | DEVSYNX",
     description: siteDescription,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Software Development & AI Solutions | Devsynx",
+    title: "Custom Software Development & AI Solutions | DEVSYNX",
     description: siteDescription,
     images: [DEFAULT_OG_IMAGE.url],
     creator: TWITTER_HANDLE,

@@ -16,7 +16,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Executive Leadership & Engineering Team | Devsynx",
+  title: "Executive Leadership & Engineering Team | DEVSYNX",
   description: "Meet the executive members, engineers, and specialists at Devsynx led by CEO Syed Hassan Ali Shah.",
   path: "/team/",
 });

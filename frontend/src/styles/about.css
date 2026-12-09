@@ -284,3 +284,9 @@
   }
 }
 
+
+.about-story__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
