@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: "https://devsynx.com/portfolio/ui-ux/",
   },
   openGraph: {
-    title: "UI/UX Design & 3D Web Showcase | Devsynx",
+    title: "UI/UX Design & 3D Web Showcase | DEVSYNX",
     description: "Awwwards-level UI/UX design systems, interactive 3D WebGL experiences, and conversion-engineered interfaces.",
     url: "https://devsynx.com/portfolio/ui-ux/",
     siteName: "Devsynx",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UI/UX Design & 3D Web Portfolio | Devsynx",
+    title: "UI/UX Design & 3D Web Portfolio | DEVSYNX",
     description: "Awwwards-level UI/UX design systems, interactive 3D WebGL experiences, and conversion-engineered interfaces.",
   },
 };
@@ -44,7 +44,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "UI/UX Design & 3D Web Portfolio | Devsynx",
+  title: "UI/UX Design & 3D Web Portfolio | DEVSYNX",
   description:
     "Explore Devsynx's award-caliber UI/UX design and 3D web portfolio. Bespoke design systems, Figma tokens, interactive Three.js 3D visualizers, and luxury e-commerce interfaces.",
   path: "/portfolio/ui-ux/",

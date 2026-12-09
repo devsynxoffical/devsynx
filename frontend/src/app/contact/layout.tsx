@@ -26,7 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
     ...blogIntentKeywords.slice(0, 6),
     ...topCountryKeywords.slice(0, 10),
   ],
-  ogImageAlt: "Contact Devsynx",
+  ogImageAlt: "Contact DEVSYNX",
 });
 
 export default function ContactLayout({

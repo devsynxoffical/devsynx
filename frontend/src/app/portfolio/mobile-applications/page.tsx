@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: "https://devsynx.com/portfolio/mobile-applications/",
   },
   openGraph: {
-    title: "Mobile App Engineering Showcase | Devsynx",
+    title: "Mobile App Engineering Showcase | DEVSYNX",
     description: "Production-grade native iOS, Android, and Flutter applications engineered for hyper-scale and silky 60fps UX.",
     url: "https://devsynx.com/portfolio/mobile-applications/",
     siteName: "Devsynx",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mobile App Development Portfolio | Devsynx",
+    title: "Mobile App Development Portfolio | DEVSYNX",
     description: "Production-grade native iOS, Android, and Flutter applications engineered for hyper-scale and silky 60fps UX.",
   },
 };
@@ -48,7 +48,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Mobile Application Engineering & App Showcase | Devsynx",
+  title: "Mobile Application Engineering & App Showcase | DEVSYNX",
   description:
     "Explore Devsynx's mobile application portfolio featuring live iOS, Android, and cross-platform apps including social video networks, email clients, telehealth, and sports platforms.",
   path: "/portfolio/mobile-applications/",

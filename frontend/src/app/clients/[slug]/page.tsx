@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { caseStudyPublished } from "@/data/caseStudyDates";
 import { notFound } from "next/navigation";
 import { clientProjects, getAllClientSlugs, getClientBySlug } from "@/data/clients";
 import { ClientProjectDetailClient } from "./ClientProjectDetailClient";
@@ -109,6 +110,7 @@ export default async function ClientDetailPage({ params }: Props) {
     image: project.image,
     websiteUrl: project.websiteUrl,
     category: project.category,
+    datePublished: caseStudyPublished[project.id],
   });
 
   return (

@@ -20,11 +20,15 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Contact", path: "/contact/" },
 ]);
 
-const pageSchema = buildWebPageSchema({
-  title: "Contact Devsynx | Start Your Software & AI Project",
-  description: "Get in touch with Devsynx. Book a consultation, request a project quote, or reach out to our engineering leadership team.",
-  path: "/contact/",
-});
+const pageSchema = {
+  ...buildWebPageSchema({
+    title: "Contact DEVSYNX: Call, WhatsApp or Book a Call",
+    description: "Call or WhatsApp DEVSYNX on +92 302 946 2542, email info@devsynx.com, or book a free 30 minute call.",
+    path: "/contact/",
+  }),
+  "@type": "ContactPage",
+  about: { "@id": "https://devsynx.com/#organization" },
+};
 
 const faqSchema = buildFaqSchema(contactFaqs);
 
@@ -251,7 +255,7 @@ export default function ContactPage() {
                   <div className="contact-info__card-badge">Contact details</div>
                   <h3 className="contact-info__title">Contact Information</h3>
                   <p className="contact-info__text">
-                    Reach out directly or fill out the form. We typically respond within a few hours.
+                    Reach out directly or fill out the form. We reply within 24 hours, usually sooner on WhatsApp.
                   </p>
 
                   <div className="contact-info__items">

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     canonical: "https://devsynx.com/portfolio/",
   },
   openGraph: {
-    title: "Global Client Portfolio & Engineering Showcase | Devsynx",
+    title: "Global Client Portfolio & Engineering Showcase | DEVSYNX",
     description: "Production software platforms, high-converting stores, mobile apps, and SEO architectures engineered worldwide.",
     url: "https://devsynx.com/portfolio/",
     siteName: "Devsynx",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Client Portfolio & Engineering Showcase | Devsynx",
+    title: "Global Client Portfolio & Engineering Showcase | DEVSYNX",
     description: "Production software platforms, high-converting stores, mobile apps, and SEO architectures engineered worldwide.",
   },
 };
@@ -44,7 +44,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const pageSchema = buildWebPageSchema({
-  title: "Global Client Portfolio & Engineering Showcase | Devsynx",
+  title: "Global Client Portfolio & Engineering Showcase | DEVSYNX",
   description:
     "Explore Devsynx's global portfolio across Mobile Applications, Custom Software & SaaS, SEO Results, Digital Marketing, and UI/UX Design.",
   path: "/portfolio/",

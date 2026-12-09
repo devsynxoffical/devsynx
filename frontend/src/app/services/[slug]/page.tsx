@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...blogIntentKeywords.slice(0, 6),
       ...topCountryKeywords.slice(0, 8),
     ],
-    ogImageAlt: `${service.title} | Devsynx`,
+    ogImageAlt: `${service.title} | DEVSYNX`,
   });
 }
 
