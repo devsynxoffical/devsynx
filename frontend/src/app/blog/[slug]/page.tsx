@@ -54,6 +54,18 @@ function getMatchingService(slug: string): {
         href: "/services/voice-ai-bots/",
         description: "Autonomous low-latency voice AI agents for lead qualification, booking, and 24/7 customer support.",
       };
+    case "saas-development-cost":
+      return {
+        label: "SaaS Development Services",
+        href: "/services/saas-product-development/",
+        description: "SaaS products built in stages, from MVP to scale, with fixed prices per milestone and code you own.",
+      };
+    case "how-ai-agents-automate-business-operations":
+      return {
+        label: "AI Automation Agency",
+        href: "/ai-automation-agency/",
+        description: "AI agents, voice agents and chatbots connected to your CRM, calendar and databases, built and tested on your real workflows.",
+      };
     case "ai-chatbot-vs-ai-voice-agent":
       return {
         label: "AI Automation Agency",

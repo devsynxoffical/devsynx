@@ -6,6 +6,7 @@ import Link from "next/link";
 import "@/styles/case-study.css";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import type { ClientProject } from "@/data/clients";
+import { servicesForCaseStudy } from "@/data/caseStudyServices";
 
 interface ClientProjectDetailClientProps {
   project: ClientProject;
@@ -513,6 +514,22 @@ export function ClientProjectDetailClient({
         </div>
       </section>
 
+      {/* Related services (case study → service page → contact) */}
+      <section className="section" style={{ paddingTop: 48, paddingBottom: 48 }}>
+        <div className="container" style={{ textAlign: "center" }}>
+          <h2 className="section__title" style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)", marginBottom: 16 }}>
+            Services Used in This Project
+          </h2>
+          <nav aria-label="Related services" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            {servicesForCaseStudy(project).map((s) => (
+              <Link key={s.href} href={s.href} className="btn btn--outline btn--sm" style={{ textDecoration: "none" }}>
+                {s.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
       {/* ═══════════════════════════════════════
           CONVERSION CTA SECTION
           ═══════════════════════════════════════ */}
@@ -523,7 +540,7 @@ export function ClientProjectDetailClient({
               Ready to Build a Platform Like <span className="text-gradient">{project.clientName}?</span>
             </h2>
             <p className="section__subtitle" style={{ maxWidth: "680px", margin: "0 auto 32px" }}>
-              Devsynx turns complex software requirements into production-ready platforms delivered in under 30 days. Let&apos;s talk about your vision.
+              Tell us what you need to build. We reply within 24 hours with questions, a rough plan and a fixed-price quote.
             </p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
               <Link href="/contact/" className="btn btn--primary btn--lg btn--glow">
@@ -533,7 +550,7 @@ export function ClientProjectDetailClient({
                 </svg>
               </Link>
               <Link href="/clients/" className="btn btn--secondary btn--lg">
-                View All 18 Projects
+                View All Case Studies
               </Link>
             </div>
           </AnimatedSection>
