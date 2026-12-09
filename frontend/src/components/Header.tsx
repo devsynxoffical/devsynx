@@ -24,6 +24,18 @@ export const Header: React.FC = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpenId(id);
   };
+  const closeMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenId(null);
+    if (
+      typeof document !== "undefined" &&
+      navRef.current &&
+      document.activeElement instanceof HTMLElement &&
+      navRef.current.contains(document.activeElement)
+    ) {
+      document.activeElement.blur();
+    }
+  };
   const scheduleClose = (id: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpenId((cur) => (cur === id ? null : cur)), 220);
@@ -39,7 +51,7 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     setIsMenuOpen(false);
-    setOpenId(null);
+    closeMenu();
     setMobileOpenId(null);
   }, [pathname]);
 
@@ -52,7 +64,7 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenId(null);
+      if (e.key === "Escape") closeMenu();
     };
     const onClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenId(null);
@@ -102,13 +114,23 @@ export const Header: React.FC = () => {
                   className={`nav__item${wide ? " nav__item--wide" : ""}${isOpen ? " nav__item--open" : ""}`}
                   onMouseEnter={() => openMenu(menu.id)}
                   onMouseLeave={() => scheduleClose(menu.id)}
+                  onFocus={(e) => {
+                    if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+                      openMenu(menu.id);
+                    }
+                  }}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setOpenId((cur) => (cur === menu.id ? null : cur));
+                    }
+                  }}
                 >
                   <button
                     type="button"
                     className="header__nav-link nav__trigger"
                     aria-expanded={isOpen}
                     aria-controls={`nav-panel-${menu.id}`}
-                    onClick={() => setOpenId(isOpen ? null : menu.id)}
+                    onClick={() => (isOpen ? closeMenu() : openMenu(menu.id))}
                   >
                     {menu.label}
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -126,7 +148,7 @@ export const Header: React.FC = () => {
                         <ul className="nav__list">
                           {col.links.map((l) => (
                             <li key={l.href + l.label}>
-                              <Link href={l.href} className="nav__link" onClick={() => setOpenId(null)}>
+                              <Link href={l.href} className="nav__link" onClick={closeMenu}>
                                 <span className="nav__link-label">{l.label}</span>
                                 {l.desc ? <span className="nav__link-desc">{l.desc}</span> : null}
                               </Link>
@@ -136,7 +158,7 @@ export const Header: React.FC = () => {
                       </div>
                     ))}
                     {menu.footerLink ? (
-                      <Link href={menu.footerLink.href} className="nav__footer-link" onClick={() => setOpenId(null)}>
+                      <Link href={menu.footerLink.href} className="nav__footer-link" onClick={closeMenu}>
                         {menu.footerLink.label} →
                       </Link>
                     ) : null}

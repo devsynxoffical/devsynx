@@ -36,8 +36,7 @@
    menu buttons, so the short close delay in Header.tsx is used instead */
 .nav__item--wide .nav__panel::before { display: none; }
 .nav__panel--wide { width: min(940px, calc(100vw - 48px)); }
-.nav__item--open .nav__panel,
-.nav__item:focus-within .nav__panel {
+.nav__item--open .nav__panel {
   visibility: visible; opacity: 1; pointer-events: auto; transform: translate(-50%, 0);
 }
 .nav__col-title {
