@@ -115,6 +115,22 @@ export default function SeoServicesIslamabadPage() {
           text: "A single SEO expert can plan and advise but usually cannot change your website code or write all the content. An SEO company with developers and writers can carry out the whole plan, which is why results come faster.",
         },
       },
+      {
+        "@type": "Question",
+        name: "How do I choose an SEO company in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ask to see Search Console results from real clients, a written plan for the first three months, and confirmation that your website, Google Business Profile and Analytics stay in your name. Check whether the company can change your website code itself, and avoid anyone promising guaranteed number 1 rankings or selling thousands of cheap backlinks.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which Islamabad businesses do you do SEO for?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Mostly clinics and healthcare providers, schools and training institutes, real estate and housing projects, IT and consulting firms, restaurants and local service businesses. Each gets keywords and pages built around the services it sells and the sectors it serves.",
+        },
+      }
     ],
   };
 
@@ -385,6 +401,13 @@ export default function SeoServicesIslamabadPage() {
             </div>
 
             <div className="city-faq-item">
+              <h3 className="city-faq-question">Your first month of SEO</h3>
+              <p className="city-faq-answer">
+                Week one is a full audit of your website, Google Business Profile and competitors in Islamabad. In weeks two and three we fix technical problems, rewrite titles and the main service pages, and clean up your Business Profile categories, services and photos. By the end of the month you receive a written plan for the next two months and a first report from Search Console.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
               <h3 className="city-faq-question">Do I get a dedicated SEO expert in Islamabad?</h3>
               <p className="city-faq-answer">
                 Yes. Each account has an SEO lead who plans the work and reports to you, supported by our developers and writers. You can call or meet them in Rawalpindi or Islamabad.
@@ -508,6 +531,20 @@ export default function SeoServicesIslamabadPage() {
               <h3 className="city-faq-question">Do you offer SEO services in Rawalpindi?</h3>
               <p className="city-faq-answer">
                 Yes. We manage SEO for businesses in Saddar, Bahria Town, DHA, and Satellite Town. If your business is registered in Rawalpindi, your Google Map Pack visibility anchors around your address, and our localized strategy targets high-intent queries across Rawalpindi.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How do I choose an SEO company in Islamabad?</h3>
+              <p className="city-faq-answer">
+                Ask to see Search Console results from real clients, a written plan for the first three months, and confirmation that your website, Google Business Profile and Analytics stay in your name. Check whether the company can change your website code itself, and avoid anyone promising guaranteed number 1 rankings or selling thousands of cheap backlinks.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Which Islamabad businesses do you do SEO for?</h3>
+              <p className="city-faq-answer">
+                Mostly clinics and healthcare providers, schools and training institutes, real estate and housing projects, IT and consulting firms, restaurants and local service businesses. Each gets keywords and pages built around the services it sells and the sectors it serves.
               </p>
             </div>
 
