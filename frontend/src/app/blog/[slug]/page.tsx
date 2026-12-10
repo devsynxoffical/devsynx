@@ -66,6 +66,18 @@ function getMatchingService(slug: string): {
         href: "/ai-automation-agency/",
         description: "AI agents, voice agents and chatbots connected to your CRM, calendar and databases, built and tested on your real workflows.",
       };
+    case "custom-vs-off-the-shelf-software":
+      return {
+        label: "Custom Software Development Company",
+        href: "/custom-software-development-company/",
+        description: "Bespoke portals, internal tools, SaaS platforms and integrations built around your exact workflow with full code ownership.",
+      };
+    case "custom-software-development-process":
+      return {
+        label: "Custom Software & MVP Development",
+        href: "/custom-software-development-company/",
+        description: "Structured 6-step engineering delivery from discovery and Figma prototypes to weekly demos, QA and production launch.",
+      };
     case "ai-chatbot-vs-ai-voice-agent":
       return {
         label: "AI Automation Agency",

@@ -14,12 +14,15 @@
 
 ## Services
 - [Custom software development](https://devsynx.com/custom-software-development-company/): SaaS platforms, portals, CRM and ERP systems, integrations
-- [MVP development](https://devsynx.com/mvp-development-company/): scoped MVPs, typically launched in about 30 days
+- [SaaS product development](https://devsynx.com/services/saas-product-development/): multi-tenant web platforms, Stripe/Paddle billing, RBAC and analytics
+- [MVP development](https://devsynx.com/mvp-development-company/): scoped MVPs, typically launched in 4 to 8 weeks
 - [Hire dedicated developers](https://devsynx.com/hire-dedicated-developers/): React, Next.js, Node.js, Python, Flutter and AI engineers
 - [AI automation agency](https://devsynx.com/ai-automation-agency/): AI voice agents, WhatsApp and web chatbots, workflow automation
+- [ERP development](https://devsynx.com/erp-development-company/): custom ERP modules and Odoo implementation for inventory, sales, accounting and HR
+- [Custom CRM development](https://devsynx.com/custom-crm-development/): bespoke sales pipelines, portals and Salesforce/HubSpot integrations
 - [Web development](https://devsynx.com/services/custom-web-development/): Next.js, WordPress and Shopify websites and web apps
 - [Mobile app development](https://devsynx.com/app-development-company-pakistan/): Flutter and React Native apps for iOS and Android
-- [SEO services](https://devsynx.com/services/seo-services/): technical, local and e-commerce SEO
+- [SEO services](https://devsynx.com/services/seo-services/): technical, local and e-commerce SEO ([verified SEO results](https://devsynx.com/portfolio/seo-results/))
 - [All services](https://devsynx.com/services/)
 
 ## Pakistan
@@ -57,12 +60,20 @@
 - [All case studies](https://devsynx.com/clients/)
 
 ## Guides
+- [Custom vs off-the-shelf software](https://devsynx.com/blog/custom-vs-off-the-shelf-software/)
+- [Custom software development process](https://devsynx.com/blog/custom-software-development-process/)
+- [SaaS development cost in 2027](https://devsynx.com/blog/saas-development-cost/)
+- [How AI agents automate business operations](https://devsynx.com/blog/how-ai-agents-automate-business-operations/)
 - [How to choose a software development company](https://devsynx.com/blog/how-to-choose-a-software-development-company/)
 - [Software development cost](https://devsynx.com/blog/how-much-does-software-development-cost/)
 - [How to build an MVP in 30 days](https://devsynx.com/blog/how-to-build-an-mvp-in-30-days/)
 - [SaaS vs custom software](https://devsynx.com/blog/saas-vs-custom-software/)
 - [Business process automation examples](https://devsynx.com/blog/business-process-automation-guide/)
 - [AI calling agents for business](https://devsynx.com/blog/ai-calling-agents-for-business/)
+- [AI chatbot vs AI voice agent](https://devsynx.com/blog/ai-chatbot-vs-ai-voice-agent/)
+- [How to hire dedicated developers](https://devsynx.com/blog/how-to-hire-dedicated-developers/)
+- [In-house vs outsourced app development](https://devsynx.com/blog/in-house-vs-outsourced-app-development/)
+- [Shopify custom app vs app store app](https://devsynx.com/blog/shopify-custom-app-vs-app-store-app/)
 - [Why outsource software development to Pakistan](https://devsynx.com/blog/why-outsource-software-development-to-pakistan/)
 - [Cloud migration checklist](https://devsynx.com/blog/cloud-migration-checklist/)
 - [Next.js SEO guide](https://devsynx.com/blog/nextjs-seo-optimization-guide/)
