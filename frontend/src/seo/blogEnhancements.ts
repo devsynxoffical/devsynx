@@ -25,7 +25,7 @@ const TODAY = "2026-11-07";
 
 export const blogEnhancements: Record<string, BlogEnhancement> = {
   "how-to-choose-a-software-development-company": {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-11",
     takeaways: [
       "Judge a software company by work you can open and test, not by its pitch deck: ask for live URLs, app store links and two reference calls.",
       "Get IP assignment, repository access from day one, and milestone-based payments written into the contract before any code is written.",
@@ -49,6 +49,16 @@ export const blogEnhancements: Record<string, BlogEnhancement> = {
         heading: "Contract Clauses That Protect You",
         content:
           "• Intellectual property: all code, designs and data are assigned to you on payment of each milestone.\n• Repository access: the code lives in your GitHub/GitLab organisation, or is mirrored there weekly.\n• Acceptance testing: each milestone is paid only after you accept it on a staging environment.\n• Warranty: at least 30 days of free bug fixes after launch.\n• Termination: you can end the contract with notice and keep everything paid for so far.\n• Confidentiality: an NDA covering your data, users and business plans.",
+      },
+      {
+        heading: "How to Vet and Compare Software Development Companies Side by Side",
+        content:
+          "Comparisons only work when every company answers the same question. Send all shortlisted vendors the same one-page brief and ask for proposals in the same format: feature list, team, milestones, price and support terms. Score each one on the vendor scoring sheet above, then call two references for the top two and ask what went wrong on their project and how the vendor handled it. If you are not technical, pay an independent developer for an hour to review a code sample or the proposed architecture. Finally, give the leading vendor a small paid task, such as one screen or one integration, and judge the result, the communication and the speed before signing the full contract.",
+      },
+      {
+        heading: "Enterprise Checklist for Selecting a Software Development Company",
+        content:
+          "Larger organisations need more than a good portfolio. Check that the vendor will sign your NDA and data processing terms, can work inside your access rules (named accounts, least-privilege access, no shared passwords), and can show how it handles personal data, backups and security patches. Ask for a written support agreement with response times by severity, a documented handover process including architecture notes and deployment instructions, and proof that more than one engineer knows each part of the system. Confirm who owns cloud accounts and licences, how incidents are reported, and what happens to your code and data if the contract ends.",
       },
       {
         heading: "Local vs Offshore: Making the Trade-off Honestly",
