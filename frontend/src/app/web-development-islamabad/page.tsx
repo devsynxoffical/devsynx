@@ -340,6 +340,20 @@ export default function WebDevelopmentIslamabadPage() {
             </div>
 
             <div className="city-faq-item">
+              <h3 className="city-faq-question">Redesigning an old website without losing Google rankings</h3>
+              <p className="city-faq-answer">
+                Many Islamabad businesses already have a website that ranks for a few searches. Before a redesign, we list every page that gets traffic in Search Console, keep the same addresses where possible and set up permanent redirects where they must change, keep titles and content that already rank, and submit the new sitemap on launch day. We then check Search Console for errors in the weeks after launch, so the new site keeps the visitors the old one earned.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Who owns the website when it is finished?</h3>
+              <p className="city-faq-answer">
+                You do. The domain is registered in your name, hosting is in your account, and you receive the full code and admin logins at handover. If you later move to another company or hire your own developer, nothing is locked to us.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
               <h3 className="city-faq-question">Can I meet your team in person?</h3>
               <p className="city-faq-answer">
                 Yes. Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, a short drive from Islamabad. We can meet at our office or yours for the first meeting and key reviews.
