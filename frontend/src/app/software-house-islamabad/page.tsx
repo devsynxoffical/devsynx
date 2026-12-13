@@ -443,6 +443,22 @@ export default function SoftwareHouseIslamabadPage() {
               </p>
             </div>
             <div className="city-faq-item">
+              <h3 className="city-faq-question">Restaurants, cafes and retail outlets</h3>
+              <p className="city-faq-answer">
+                Point of sale with stock, recipes and branch-wise sales for outlets in F-6, F-7, Blue Area and Gulberg Greens,
+                online ordering that sends orders to WhatsApp or the kitchen screen, and FBR-ready invoices for retailers that
+                must report sales.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Companies moving off Excel and paper files</h3>
+              <p className="city-faq-answer">
+                Attendance and payroll, leave and expense approvals, purchase requests, asset registers and customer records in
+                one system with role-based access. Our own HR system, with facial-recognition attendance and automatic payroll,
+                runs this way every day, so you can see it working before you decide.
+              </p>
+            </div>
+            <div className="city-faq-item">
               <h3 className="city-faq-question">Startups and IT exporters</h3>
               <p className="city-faq-answer">
                 MVPs for founders and white-label development for local agencies serving clients in the Gulf, UK and US, under
