@@ -40,6 +40,21 @@ function invoice_issue(int $id): void {
     update('invoices', ['status' => 'issued', 'entry_id' => $eid], $id);
     audit('issue', 'invoice', $id, null, ['number' => $v['number'], 'pkr' => $pkr]);
 }
+/* Change the amount of an issued single-line invoice, re-posting its revenue entry. Payments already recorded stay as they are. */
+function invoice_retotal(int $id, float $new): void {
+    $v = row("SELECT * FROM invoices WHERE id=? FOR UPDATE", [$id]); $new = r2($new);
+    if (!$v || !in_array($v['status'], ['issued', 'partial', 'paid'], true)) fail('This invoice cannot be changed.');
+    if ($new <= 0) fail('The amount must be more than zero.');
+    if ($new < (float)$v['paid'] - 0.004) fail("Invoice {$v['number']} already has " . number_format((float)$v['paid']) . " {$v['currency']} received, so the amount cannot be lower than that.");
+    void_entry((int)$v['entry_id']);
+    q("UPDATE invoice_items SET qty=1, unit_price=?, amount=? WHERE invoice_id=?", [$new, $new, $id]);
+    $pkr = r2($new * (float)$v['fx_rate']); $tag = ['cur' => $v['currency'], 'rate' => $v['fx_rate'], 'client' => $v['client_id'], 'project' => $v['project_id']];
+    $eid = post_entry($v['issue_date'], "Invoice {$v['number']} (amount changed)", 'invoice', $id, [
+        ['acc' => acc_by_code('1100'), 'dr' => $pkr, 'native' => $new] + $tag, ['acc' => acc_by_code('4000'), 'cr' => $pkr, 'native' => -$new] + $tag]);
+    $paid = (float)$v['paid'];
+    update('invoices', ['total' => $new, 'entry_id' => $eid, 'status' => $paid >= $new - 0.004 ? 'paid' : ($paid > 0.004 ? 'partial' : 'issued')], $id);
+    audit('update', 'invoice', $id, ['total' => $v['total']], ['total' => $new, 'number' => $v['number']]);
+}
 /** $legacy: money received before this system existed, settled against opening equity instead of a cash account. */
 function invoice_pay(int $invId, string $date, float $amount, float $wht, int $accId, float $recvNative, float $rateIn, ?string $method, ?string $ref, bool $legacy = false): int {
     $v = row("SELECT * FROM invoices WHERE id=? FOR UPDATE", [$invId]);

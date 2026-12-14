@@ -120,13 +120,23 @@ wr('projects.save', function () {
         'start_date' => d('start_date'), 'end_date' => d('end_date'), 'manager_user_id' => i('manager_user_id'), 'lead_by' => sn('lead_by', 120),
         'billing' => $billing, 'monthly_amount' => $billing === 'monthly' ? n('monthly_amount') : 0, 'bill_from' => $billing === 'monthly' ? $from : null,
         'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'notes' => sn('notes', 2000)];
+    $was = i('id') ? row("SELECT billing, agreed_amount FROM projects WHERE id=?", [i('id')]) : null; $inv = null;
+    if ($was && $was['billing'] === 'fixed' && $billing === 'fixed' && $d['agreed_amount'] > 0) {
+        // The agreed price changed: keep the project's single full-amount invoice in step with it.
+        $live = rows("SELECT id, number, total, paid, notes FROM invoices WHERE project_id=? AND status IN ('issued','partial','paid')", [i('id')]);
+        $changed = abs((float)$was['agreed_amount'] - $d['agreed_amount']) > 0.004; $one = count($live) === 1 ? $live[0] : null;
+        $full = $one && (abs((float)$one['total'] - (float)$was['agreed_amount']) < 0.01 || $one['notes'] === 'Imported from previous records') && (int)val("SELECT COUNT(*) FROM invoice_items WHERE invoice_id=?", [$one['id']]) === 1;
+        if ($full && abs((float)$one['total'] - $d['agreed_amount']) > 0.004) {
+            invoice_retotal((int)$one['id'], $d['agreed_amount']); $inv = "Invoice {$one['number']} was changed to the new amount.";
+        } elseif ($changed && $live && !$full) $inv = 'The invoices of this project were not changed, because the agreed amount was not billed as one single invoice. Check them under Invoices.';
+    }
     $id = save_row('projects', $d, 'project');
     if (is_array(in('members'))) {
         q("DELETE FROM project_members WHERE project_id=?", [$id]);
         foreach (array_unique(array_map('intval', in('members'))) as $e) if ($e > 0) q("INSERT IGNORE INTO project_members (project_id,employee_id) VALUES (?,?)", [$id, $e]);
     }
     $sync = $billing === 'monthly' ? retainers_sync($id) : null;
-    return ['id' => $id, 'sync' => $sync];
+    return ['id' => $id, 'sync' => $sync, 'invoice_note' => $inv];
 });
 rd('projects.get', function () {
     $id = i('id', true); $p = project_access($id); $full = can('projects');

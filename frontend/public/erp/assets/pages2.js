@@ -23,7 +23,7 @@ F.project = (x = {}) => formModal({ title: x.id ? 'Edit project' : 'New project'
   (M().users || []).length && { k: 'manager_user_id', label: 'Project manager (login)', t: 'select', blank: 'None', options: opts(M().users), hint: 'A Project Manager login only sees the projects assigned here.' },
   (M().employees || []).length && { k: 'members', label: 'Team members (hold Ctrl or Cmd to pick several)', t: 'multi', options: opts(M().employees), w: 'full' }, { k: 'notes', label: 'Remarks', t: 'textarea', w: 'full' }],
   submit: async v => { const r = await api.post('projects.save', x.id ? { ...v, id: x.id } : v); await reloadMeta();
-    toast(r.sync && r.sync.created ? `Project saved. ${r.sync.created} monthly invoice(s) created automatically.` : 'Project saved.'); if (r.sync && r.sync.skipped.length) toast(r.sync.skipped.join('; '), true);
+    toast(r.sync && r.sync.created ? `Project saved. ${r.sync.created} monthly invoice(s) created automatically.` : 'Project saved.'); if (r.sync && r.sync.skipped.length) toast(r.sync.skipped.join('; '), true); if (r.invoice_note) toast(r.invoice_note);
     if (E.cur.name === 'projects' && !E.cur.arg) E.go('projects/' + r.id); else E.refresh(); } });
 
 /* ---------- clients ---------- */
