@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DEVSYNX SEO Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --teal:#06909D; --teal-dark:#057E8A; --teal-deep:#04505A; --ink:#0F172A; --text:#334155; --muted:#64748B;
+    --gold:#FDBD02; --gold-dark:#B45309; --line:#E2E8F0; --tint:#E9F7F8; --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#d9dee3}
+  body{font-family:"Plus Jakarta Sans","Inter",sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;background:var(--paper);margin:0 auto 10mm;position:relative;overflow:hidden;page-break-after:always}
+  .page:last-child{page-break-after:auto;margin-bottom:0}
+  @media print{html,body{background:#fff}.page{margin:0}}
+
+  /* ---------- page 1 ---------- */
+  .hero{background:linear-gradient(150deg,var(--teal) 0%,var(--teal-dark) 55%,var(--teal-deep) 100%);color:#fff;padding:10mm 15mm 22mm;position:relative}
+  .hero::after{content:"";position:absolute;right:-30mm;top:-25mm;width:110mm;height:110mm;border-radius:50%;border:14mm solid rgba(255,255,255,.06)}
+  .brand{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .logo-chip{background:#fff;border-radius:4mm;padding:2.2mm 4mm;display:flex;align-items:center}
+  .logo-chip img{height:15mm;display:block}
+  .brand .site{font-size:9.5pt;font-weight:600;letter-spacing:.04em;opacity:.9}
+  .eyebrow{margin-top:7mm;font-size:9pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
+  h1{font-size:28pt;line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-top:3mm;max-width:150mm;position:relative;z-index:1}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{margin-top:4mm;font-size:10.5pt;line-height:1.55;max-width:140mm;opacity:.92;position:relative;z-index:1}
+
+  .free{margin:-15mm 15mm 0;background:#fff;border-radius:5mm;box-shadow:0 6px 24px rgba(4,80,90,.18);padding:5mm 6mm;position:relative;z-index:2}
+  .free-title{display:flex;align-items:center;gap:3mm;font-size:10pt;font-weight:800;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+  .free-title .tag{background:var(--gold);color:var(--ink);padding:1mm 3mm;border-radius:10mm;font-size:9pt;letter-spacing:.08em}
+  .free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+  .free-item{border:1px solid var(--line);border-radius:3.5mm;padding:3.5mm;background:var(--tint)}
+  .free-item .ic{width:9mm;height:9mm;border-radius:2.5mm;background:var(--teal);display:flex;align-items:center;justify-content:center}
+  .free-item .ic svg{width:5mm;height:5mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .free-item h3{font-size:10.5pt;color:var(--ink);margin-top:3mm;line-height:1.25}
+  .free-item p{font-size:8.6pt;line-height:1.45;margin-top:1.5mm;color:var(--text)}
+  .free-item .val{display:inline-block;margin-top:2mm;font-size:8pt;font-weight:700;color:var(--teal-dark)}
+
+  .section-head{padding:0 15mm;margin-top:5mm}
+  .section-head h2{font-size:17pt;color:var(--ink);font-weight:800}
+  .section-head p{font-size:9.5pt;color:var(--muted);margin-top:1mm}
+
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:6mm;padding:0 15mm;margin-top:5.5mm}
+  .plan{border:1.5px solid var(--line);border-radius:5mm;padding:5mm 6mm 4mm;position:relative;background:#fff}
+  .plan.pro{border-color:var(--teal);background:linear-gradient(180deg,#F3FBFC 0%,#fff 60%)}
+  .ribbon{position:absolute;top:-3.2mm;right:6mm;background:var(--gold);color:var(--ink);font-size:8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1.2mm 3mm;border-radius:10mm}
+  .plan .name{font-size:9pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark)}
+  .plan .title{font-size:15pt;font-weight:800;color:var(--ink);margin-top:1mm}
+  .price{display:flex;align-items:baseline;gap:1.5mm;margin-top:2mm}
+  .price .amt{font-size:26pt;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
+  .price .per{font-size:10pt;color:var(--muted);font-weight:600}
+  .plan .for{font-size:8.8pt;color:var(--muted);margin-top:2mm;line-height:1.45}
+  .plan ul{list-style:none;margin-top:3mm;border-top:1px dashed var(--line);padding-top:2.5mm}
+  .plan li{display:flex;gap:2.5mm;align-items:flex-start;font-size:9.6pt;color:var(--ink);font-weight:500;padding:.9mm 0;line-height:1.3}
+  .plan li svg{flex:none;width:4.4mm;height:4.4mm;margin-top:.3mm}
+  .plan li.inherit{font-weight:700;color:var(--teal-dark)}
+  .plan li.bonus{color:var(--gold-dark);font-weight:700}
+  .plan .note{margin-top:3mm;font-size:8pt;color:var(--muted)}
+
+  .p1-foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3.5mm}
+  .p1-foot b{color:var(--ink)}
+
+  /* ---------- page 2 ---------- */
+  .top-band{height:4mm;background:linear-gradient(90deg,var(--teal),var(--teal-deep))}
+  .p2{padding:11mm 15mm 0}
+  .p2 .eyebrow{margin-top:0;color:var(--teal-dark)}
+  .p2 h2{font-size:21pt;color:var(--ink);font-weight:800;line-height:1.15;margin-top:2mm}
+  .p2 .intro{font-size:10pt;line-height:1.55;margin-top:2.5mm;max-width:165mm}
+
+  .timeline{margin-top:6mm;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}
+  .wk{border-radius:4mm;padding:4.5mm 4mm;background:var(--tint);border-top:3px solid var(--teal);position:relative}
+  .wk .n{font-size:8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark)}
+  .wk h3{font-size:10.5pt;color:var(--ink);margin-top:1.5mm;line-height:1.25}
+  .wk ul{list-style:none;margin-top:2.5mm}
+  .wk li{font-size:8.4pt;line-height:1.4;padding:.8mm 0 .8mm 3.2mm;position:relative}
+  .wk li::before{content:"";position:absolute;left:0;top:2.4mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--teal)}
+
+  .gloss{margin-top:8mm}
+  .gloss h2{font-size:15pt}
+  .gloss-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm 7mm;margin-top:4mm}
+  .g{display:flex;gap:3mm}
+  .g .dot{flex:none;width:7mm;height:7mm;border-radius:2mm;background:#fff;border:1.5px solid var(--teal);color:var(--teal-dark);font-weight:800;font-size:8pt;display:flex;align-items:center;justify-content:center}
+  .g h4{font-size:9.6pt;color:var(--ink)}
+  .g p{font-size:8.5pt;line-height:1.42;margin-top:.6mm}
+
+  .gbp{margin-top:7mm;border-radius:5mm;background:var(--ink);color:#E2E8F0;padding:6mm 7mm;display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:center}
+  .gbp .k{font-size:8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .gbp h3{font-size:14pt;color:#fff;margin-top:1.5mm;line-height:1.25}
+  .gbp p{font-size:8.8pt;line-height:1.5;margin-top:2mm}
+  .gbp ul{list-style:none}
+  .gbp li{font-size:8.8pt;padding:1.1mm 0 1.1mm 5mm;position:relative;line-height:1.35}
+  .gbp li::before{content:"";position:absolute;left:0;top:2.3mm;width:2.2mm;height:1.2mm;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+
+  .why{margin-top:7mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .why div{border:1px solid var(--line);border-radius:4mm;padding:4mm}
+  .why h4{font-size:9.8pt;color:var(--ink)}
+  .why p{font-size:8.4pt;line-height:1.42;margin-top:1.2mm}
+
+  .cta{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(150deg,var(--teal) 0%,var(--teal-deep) 100%);color:#fff;padding:7mm 15mm 8mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}
+  .cta h3{font-size:15pt;line-height:1.2}
+  .cta h3 span{color:var(--gold)}
+  .cta p{font-size:9pt;opacity:.9;margin-top:1.5mm}
+  .contact{font-size:9.4pt;line-height:1.75;text-align:right;white-space:nowrap}
+  .contact b{font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <div class="hero">
+    <div class="brand">
+      <div class="logo-chip"><img src="logo.png" alt="DEVSYNX"></div>
+      <div class="site">devsynx.com</div>
+    </div>
+    <div class="eyebrow">SEO Packages</div>
+    <h1>Get found on Google.<br>Get <em>more customers.</em></h1>
+    <p class="lede">Clear monthly SEO plans for businesses that want steady enquiries from search, Google Maps and AI answers. Simple pricing, real work every month, and a team that can fix your website itself.</p>
+  </div>
+
+  <div class="free">
+    <div class="free-title"><span class="tag">Free</span> Included before you pay anything</div>
+    <div class="free-grid">
+      <div class="free-item">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+        <h3>Technical SEO Audit</h3>
+        <p>A full check of your website: speed, indexing, mobile issues, broken pages and what is holding your rankings back.</p>
+        <span class="val">Free of cost</span>
+      </div>
+      <div class="free-item">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>30-Day SEO Approach</h3>
+        <p>Your step-by-step plan for the first 30 days: the keywords to target, the pages to fix and the quick wins to start with.</p>
+        <span class="val">Free of cost</span>
+      </div>
+      <div class="free-item">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Google Business Profile</h3>
+        <p>We manage your Google Business Profile with any SEO package, so you show up on Google Maps in your area.</p>
+        <span class="val">Free with every package</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Choose your plan</h2>
+    <p>Monthly plans. Prices in US dollars.</p>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="name">Plan 01</div>
+      <div class="title">Basic SEO</div>
+      <div class="price"><span class="amt">$150</span><span class="per">/ month</span></div>
+      <p class="for">For local businesses that want a healthy website and steady growth in Google rankings.</p>
+      <ul>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Technical SEO</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>On-Page SEO</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Off-Page SEO &amp; Backlinking</li>
+        <li class="bonus"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#FDBD02"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Business Profile, managed free</li>
+      </ul>
+    </div>
+
+    <div class="plan pro">
+      <div class="ribbon">Most complete</div>
+      <div class="name">Plan 02</div>
+      <div class="title">Advanced SEO</div>
+      <div class="price"><span class="amt">$250</span><span class="per">/ month</span></div>
+      <p class="for">For businesses that want to rank on Google and be recommended by AI search tools too.</p>
+      <ul>
+        <li class="inherit"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#057E8A"/><path d="M10 5.5v9M5.5 10h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Everything in Basic SEO</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Advanced SEO Strategy</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>AEO (Answer Engine Optimization)</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>GEO (Generative Engine Optimization)</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>AI Search Optimization</li>
+        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#06909D"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Content &amp; Keyword Optimization</li>
+        <li class="bonus"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#FDBD02"/><path d="M6 10.3l2.6 2.6L14 7.5" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Business Profile, managed free</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="p1-foot">
+    <span><b>DEVSYNX Private Limited</b> &middot; Software house &amp; SEO agency</span>
+    <span>Turn over for our 30-day approach &rarr;</span>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <div class="top-band"></div>
+  <div class="p2">
+    <div class="eyebrow">Our free 30-day approach</div>
+    <h2>What happens in your first 30 days</h2>
+    <p class="intro">Every client starts with the same plan. You get it free, so you can see exactly what we will do before you commit to a monthly package.</p>
+
+    <div class="timeline">
+      <div class="wk">
+        <div class="n">Week 1</div>
+        <h3>Audit</h3>
+        <ul>
+          <li>Free technical SEO audit</li>
+          <li>Speed, indexing and mobile check</li>
+          <li>Google Search Console and Analytics set up</li>
+        </ul>
+      </div>
+      <div class="wk">
+        <div class="n">Week 2</div>
+        <h3>Research</h3>
+        <ul>
+          <li>Keywords your customers search</li>
+          <li>Competitor check in your area</li>
+          <li>Google Business Profile review</li>
+        </ul>
+      </div>
+      <div class="wk">
+        <div class="n">Week 3</div>
+        <h3>Fix &amp; improve</h3>
+        <ul>
+          <li>Technical fixes on your site</li>
+          <li>Titles, headings and page content</li>
+          <li>Google Business Profile updated</li>
+        </ul>
+      </div>
+      <div class="wk">
+        <div class="n">Week 4</div>
+        <h3>Plan &amp; grow</h3>
+        <ul>
+          <li>First backlinks and listings</li>
+          <li>Your month-by-month SEO roadmap</li>
+          <li>First progress report</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gloss">
+      <h2>What each service means</h2>
+      <div class="gloss-grid">
+        <div class="g"><div class="dot">01</div><div><h4>Technical SEO</h4><p>Fast, error-free pages that Google can crawl and index properly.</p></div></div>
+        <div class="g"><div class="dot">02</div><div><h4>On-Page SEO</h4><p>Titles, headings, content and internal links set up for the searches you want.</p></div></div>
+        <div class="g"><div class="dot">03</div><div><h4>Off-Page SEO &amp; Backlinking</h4><p>Quality links and business listings that build trust with Google.</p></div></div>
+        <div class="g"><div class="dot">04</div><div><h4>Content &amp; Keyword Optimization</h4><p>New and improved pages that answer what your customers are searching for.</p></div></div>
+        <div class="g"><div class="dot">05</div><div><h4>AEO (Answer Engine Optimization)</h4><p>Clear answers and structured data so Google can show you in answer boxes.</p></div></div>
+        <div class="g"><div class="dot">06</div><div><h4>GEO &amp; AI Search Optimization</h4><p>Help ChatGPT, Gemini and Google AI Overviews find and mention your business.</p></div></div>
+      </div>
+    </div>
+
+    <div class="gbp">
+      <div>
+        <div class="k">Free with every SEO package</div>
+        <h3>We manage your Google Business Profile</h3>
+        <p>Most local customers find a business on Google Maps first. We keep your profile complete and active at no extra cost.</p>
+      </div>
+      <ul>
+        <li>Profile set up and fully optimised</li>
+        <li>Regular posts and offers</li>
+        <li>Replies to customer reviews</li>
+        <li>Photos, services and hours kept up to date</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <div><h4>Developers in-house</h4><p>We are a software house, so website fixes are done by our own team, not passed on.</p></div>
+      <div><h4>Monthly reporting</h4><p>Rankings, traffic and enquiries every month, from your own Google accounts.</p></div>
+      <div><h4>You own everything</h4><p>Your website, content and accounts stay in your name.</p></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Claim your <span>free SEO audit</span> today</h3>
+      <p>Send us your website and we will send back your audit and 30-day plan.</p>
+    </div>
+    <div class="contact">
+      <b>devsynx.com</b><br>
+      info@devsynx.com<br>
+      +92 302 946 2542
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
