@@ -27,7 +27,7 @@ rd('clients.get', function () {
     return ['client' => $c,
         'projects' => rows("SELECT p.*, COALESCE((SELECT SUM(total) FROM invoices i WHERE i.project_id=p.id AND i.status IN " . INV_LIVE . "),0) invoiced,
             COALESCE((SELECT SUM(paid) FROM invoices i WHERE i.project_id=p.id AND i.status IN " . INV_LIVE . "),0) received FROM projects p WHERE p.client_id=? ORDER BY p.id DESC", [$id]),
-        'invoices' => rows("SELECT i.*, p.name project FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.client_id=? ORDER BY i.issue_date DESC, i.id DESC", [$id]),
+        'invoices' => rows("SELECT i.*, p.name project, p.status project_status FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.client_id=? ORDER BY i.issue_date DESC, i.id DESC", [$id]),
         'payments' => rows("SELECT pm.*, i.number, i.currency, a.name account FROM payments pm JOIN invoices i ON i.id=pm.invoice_id JOIN gl_accounts a ON a.id=pm.account_id WHERE pm.client_id=? ORDER BY pm.pay_date DESC, pm.id DESC", [$id])];
 });
 
@@ -95,6 +95,14 @@ rd('projects.list', function () {
     need('projects', 'projects.own'); $full = can('projects');
     $rs = $full ? rows(project_sql() . " ORDER BY p.id DESC") : rows(project_sql() . " WHERE p.manager_user_id=? ORDER BY p.id DESC", [user()['id']]);
     return array_map(fn($p) => project_shape($p, $full), $rs);
+});
+wr('projects.status', function () {
+    $id = i('id', true); if (!can('invoices')) project_access($id);
+    $p = row("SELECT * FROM projects WHERE id=?", [$id]); if (!$p) fail('Project not found.', 404);
+    $st = opt('status', ['active', 'on_hold', 'cancelled']);
+    update('projects', ['status' => $st], $id);
+    audit('status', 'projects', $id, ['status' => $p['status']], ['status' => $st]);
+    return ['status' => $st];
 });
 wr('projects.save', function () {
     need('projects');

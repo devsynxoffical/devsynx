@@ -35,7 +35,7 @@ function budget_rows(string $p): array {
 function alerts(): array {
     $a = [];
     if (can('invoices')) {
-        $r = row("SELECT COUNT(*) c, COALESCE(SUM((total-paid)*fx_rate),0) v FROM invoices WHERE status IN ('issued','partial') AND due_date < CURDATE()");
+        $r = row("SELECT COUNT(*) c, COALESCE(SUM((total-paid)*fx_rate),0) v FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN ('issued','partial') AND i.due_date < CURDATE() AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')");
         if ($r['c']) $a[] = ['level' => 'bad', 'text' => "{$r['c']} invoice(s) are overdue, PKR " . number_format((float)$r['v']) . ' outstanding', 'link' => 'invoices'];
         $r = row("SELECT COUNT(*) c FROM invoices WHERE status IN ('issued','partial') AND due_date BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY");
         if ($r['c']) $a[] = ['level' => 'warn', 'text' => "{$r['c']} invoice(s) fall due within 7 days", 'link' => 'invoices'];
@@ -76,7 +76,7 @@ rd('dashboard.get', function () {
         'cash_out' => (float)val("SELECT COALESCE(SUM(l.credit),0)" . JL . "WHERE a.subtype='cash' AND e.source<>'transfer' AND e.entry_date BETWEEN ? AND ?", [$from, $to]),
         'top_expenses' => rows("SELECT a.name, SUM(l.debit-l.credit) v" . JL . "WHERE a.type='expense' AND e.entry_date BETWEEN ? AND ? GROUP BY a.id HAVING v<>0 ORDER BY v DESC LIMIT 6", [$from, $to]),
         'recent' => rows("SELECT e.id, e.entry_date, e.memo, e.source, SUM(l.debit) amount FROM journal_entries e JOIN journal_lines l ON l.entry_id=e.id GROUP BY e.id ORDER BY e.id DESC LIMIT 8"),
-        'open_invoices' => rows("SELECT i.id,i.number,i.due_date,i.currency,i.total-i.paid balance,c.name client FROM invoices i JOIN clients c ON c.id=i.client_id WHERE i.status IN ('issued','partial') ORDER BY i.due_date LIMIT 6"),
+        'open_invoices' => rows("SELECT i.id,i.number,i.due_date,i.status,i.currency,i.total-i.paid balance,c.name client,p.status project_status FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN ('issued','partial') ORDER BY i.due_date LIMIT 6"),
         'alerts' => alerts()];
 });
 rd('analytics.get', function () {
@@ -180,9 +180,9 @@ rd('reports.get', function () {
         return rep("Expense Category Report ($range)", [['category', 'Category'], ['amount', 'Amount (PKR)', $M], ['share', 'Share']], $rs, sum_cols($rs, ['amount'], 'category'));
     }
     case 'receivables': {
-        $rs = rows("SELECT c.name client, i.number, i.issue_date, i.due_date, i.currency, i.total, i.paid, i.total-i.paid balance, ROUND((i.total-i.paid)*i.fx_rate,2) balance_pkr, GREATEST(DATEDIFF(CURDATE(), i.due_date),0) days_overdue
-            FROM invoices i JOIN clients c ON c.id=i.client_id WHERE i.status IN ('issued','partial') ORDER BY i.due_date");
-        foreach ($rs as &$r) { $dd = (int)$r['days_overdue']; $r['age'] = $dd === 0 ? 'Not due' : ($dd <= 30 ? '1-30 days' : ($dd <= 60 ? '31-60 days' : ($dd <= 90 ? '61-90 days' : 'Over 90 days'))); }
+        $rs = rows("SELECT c.name client, i.number, i.issue_date, i.due_date, i.currency, i.total, i.paid, i.total-i.paid balance, ROUND((i.total-i.paid)*i.fx_rate,2) balance_pkr, GREATEST(DATEDIFF(CURDATE(), i.due_date),0) days_overdue, p.status pstatus
+            FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN ('issued','partial') ORDER BY i.due_date");
+        foreach ($rs as &$r) { $ps = $r['pstatus']; unset($r['pstatus']); if ($ps === 'on_hold' || $ps === 'cancelled') { $r['days_overdue'] = 0; $r['age'] = $ps === 'on_hold' ? 'Project paused' : 'Project cancelled'; continue; } $dd = (int)$r['days_overdue']; $r['age'] = $dd === 0 ? 'Not due' : ($dd <= 30 ? '1-30 days' : ($dd <= 60 ? '31-60 days' : ($dd <= 90 ? '61-90 days' : 'Over 90 days'))); }
         return rep('Receivables Report (as of today)', [['client', 'Client'], ['number', 'Invoice'], ['issue_date', 'Issued', 'date'], ['due_date', 'Due', 'date'], ['currency', 'Currency'], ['total', 'Total', $M], ['paid', 'Received', $M], ['balance', 'Balance', $M],
             ['balance_pkr', 'Balance (PKR)', $M], ['age', 'Age']], $rs, sum_cols($rs, ['balance_pkr'], 'client'));
     }

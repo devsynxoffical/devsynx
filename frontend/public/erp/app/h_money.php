@@ -107,16 +107,16 @@ function retainers_sync(?int $pid = null): array {
 
 rd('invoices.list', function () {
     need('invoices'); $w = ['1=1']; $p = [];
-    if ($s = s('status', 12)) { if ($s === 'open') $w[] = "i.status IN ('issued','partial')"; elseif ($s === 'overdue') $w[] = "i.status IN ('issued','partial') AND i.due_date < CURDATE()"; else { $w[] = 'i.status=?'; $p[] = $s; } }
+    if ($s = s('status', 12)) { if ($s === 'open') $w[] = "i.status IN ('issued','partial')"; elseif ($s === 'overdue') $w[] = "i.status IN ('issued','partial') AND i.due_date < CURDATE() AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')"; else { $w[] = 'i.status=?'; $p[] = $s; } }
     if ($c = i('client_id')) { $w[] = 'i.client_id=?'; $p[] = $c; }
     if ($f = d('from')) { $w[] = 'i.issue_date>=?'; $p[] = $f; }
     if ($t = d('to')) { $w[] = 'i.issue_date<=?'; $p[] = $t; }
-    return rows("SELECT i.*, c.name client, p.name project FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id
+    return rows("SELECT i.*, c.name client, p.name project, p.status project_status FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id
         WHERE " . implode(' AND ', $w) . " ORDER BY i.issue_date DESC, i.id DESC LIMIT 1000", $p);
 });
 rd('invoices.get', function () {
     need('invoices'); $id = i('id', true);
-    $v = row("SELECT i.*, c.name client, c.company, c.email client_email, c.country, p.name project FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id WHERE i.id=?", [$id]);
+    $v = row("SELECT i.*, c.name client, c.company, c.email client_email, c.country, p.name project, p.status project_status FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id WHERE i.id=?", [$id]);
     if (!$v) fail('Invoice not found.', 404);
     $co = []; foreach (['company_name', 'company_address', 'company_email', 'company_phone', 'company_ntn', 'invoice_footer', 'bank_details'] as $k) $co[$k] = setting($k, '');
     return ['invoice' => $v, 'items' => rows("SELECT * FROM invoice_items WHERE invoice_id=? ORDER BY id", [$id]),

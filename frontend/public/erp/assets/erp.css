@@ -98,10 +98,10 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .empty{padding:38px 18px;text-align:center;color:var(--muted)}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:700;background:#EEF2F6;color:#475569;white-space:nowrap;text-transform:capitalize}
 .b-paid,.b-active,.b-approved,.b-finalized,.b-present,.b-done,.b-ok{background:var(--good-l);color:#087A54}
-.b-partial,.b-pending,.b-draft,.b-late,.b-half,.b-warn,.b-on_hold,.b-on_leave,.b-lead{background:var(--warn-l);color:var(--warn)}
+.b-partial,.b-pending,.b-draft,.b-late,.b-half,.b-warn,.b-on_hold,.b-paused,.b-on_leave,.b-lead{background:var(--warn-l);color:var(--warn)}
 .b-overdue,.b-rejected,.b-absent,.b-over,.b-terminated,.b-cancelled,.b-bad{background:var(--bad-l);color:var(--bad)}
 .b-issued,.b-leave,.b-info,.b-monthly{background:var(--info-l);color:var(--info)}
-.b-void,.b-resigned,.b-holiday,.b-none{background:#EEF2F6;color:#64748B}
+.b-void,.b-pcancel,.b-resigned,.b-holiday,.b-none{background:#EEF2F6;color:#64748B}
 
 /* charts */
 .chart{width:100%;height:auto;display:block}

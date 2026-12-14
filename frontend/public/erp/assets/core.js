@@ -15,6 +15,8 @@ const monthName = p => p ? new Date(p + '-01T00:00:00').toLocaleDateString('en-G
 const label = s => String(s || '').replace(/_/g, ' ');
 const can = (...ps) => { const p = E.S.perms || []; return p.includes('*') || ps.some(x => p.includes(x)); };
 const badge = (v, text) => `<span class="badge b-${esc(v)}">${esc(text || label(v))}</span>`;
+const invView = (r, ps) => { const open = ['issued', 'partial'].includes(r.status); ps = ps || r.project_status; return open && ps === 'on_hold' ? 'paused' : open && ps === 'cancelled' ? 'pcancel' : open && r.due_date && r.due_date < today() ? 'overdue' : r.status; };
+const invBadge = (r, ps) => { const v = invView(r, ps); return badge(v, v === 'paused' ? 'project paused' : v === 'pcancel' ? 'project cancelled' : '') + (['paused', 'pcancel'].includes(v) && r.status === 'partial' ? ' ' + badge('partial') : ''); };
 const M = () => E.S.meta || {};
 const opts = (list, lab) => (list || []).map(o => [o.id, lab ? lab(o) : o.name]);
 const curOpts = () => (M().currencies || []).map(c => [c.code, c.code + ' - ' + c.name]);
