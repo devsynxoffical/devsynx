@@ -496,3 +496,54 @@ wr('import.run', function () {
     audit('import', 'projects', null, null, array_diff_key($out, ['skipped' => 1]));
     return $out;
 });
+
+/* Import employees with their salary history and salaries already paid before this system started. */
+wr('import.staff', function () {
+    need('settings'); $rws = in('rows'); if (!is_array($rws) || !$rws) fail('There is nothing to import.');
+    if (count($rws) > 200) fail('Import at most 200 employees at a time.');
+    $isDate = fn($v) => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) && strtotime($v) !== false;
+    $out = ['employees' => 0, 'slips' => 0, 'paid' => 0, 'unpaid' => 0, 'skipped' => []]; $byPeriod = []; $uid = user()['id'];
+    foreach ($rws as $n => $r) {
+        $line = $n + 1; $name = trim((string)($r['name'] ?? '')); if ($name === '') { $out['skipped'][] = "Row $line: no name"; continue; }
+        if (val("SELECT id FROM employees WHERE LOWER(name)=LOWER(?)", [$name])) { $out['skipped'][] = "Row $line: $name already exists"; continue; }
+        $salary = r2((float)($r['salary'] ?? 0)); $start = r2((float)($r['start_salary'] ?? 0)) ?: $salary;
+        $join = $isDate($r['join_date'] ?? null) ? $r['join_date'] : null; $raise = $isDate($r['raise_date'] ?? null) ? $r['raise_date'] : null;
+        if ($salary <= 0) { $out['skipped'][] = "Row $line: $name has no salary"; continue; }
+        $eid = insert('employees', ['name' => mb_substr($name, 0, 120), 'department' => mb_substr(trim((string)($r['department'] ?? '')), 0, 80) ?: null,
+            'designation' => mb_substr(trim((string)($r['designation'] ?? '')), 0, 120) ?: null, 'join_date' => $join, 'salary' => $salary, 'status' => 'active']);
+        insert('salary_history', ['employee_id' => $eid, 'effective_date' => $join ?? today(), 'old_salary' => 0, 'new_salary' => $start, 'changed_by' => $uid]);
+        if (abs($start - $salary) > 0.004) insert('salary_history', ['employee_id' => $eid, 'effective_date' => $raise ?? today(), 'old_salary' => $start, 'new_salary' => $salary, 'changed_by' => $uid]);
+        $out['employees']++;
+        foreach ((is_array($r['slips'] ?? null) ? $r['slips'] : []) as $s) {
+            $p = (string)($s['period'] ?? ''); $amt = r2((float)($s['amount'] ?? 0));
+            if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $p) || $amt <= 0 || $p > date('Y-m')) { $out['skipped'][] = "$name: salary line \"$p\" was not understood"; continue; }
+            $byPeriod[$p][] = ['emp' => $eid, 'name' => $name, 'amount' => $amt, 'pay_date' => $isDate($s['pay_date'] ?? null) ? $s['pay_date'] : null];
+        }
+    }
+    ksort($byPeriod); $eq = acc_by_code('3100');
+    foreach ($byPeriod as $p => $slips) {
+        $label = date('F Y', strtotime("$p-01"));
+        if (val("SELECT id FROM payroll_runs WHERE period=?", [$p])) { $out['skipped'][] = "Payroll for $label already exists, so its old salaries were not added. Add them in that payroll instead."; continue; }
+        [, $to] = month_bounds($p); $date = min($to, today()); $run = insert('payroll_runs', ['period' => $p, 'created_by' => $uid]); $lines = []; $made = [];
+        foreach ($slips as $s) {
+            if (isset($made[$s['emp']])) { $out['skipped'][] = "{$s['name']}: more than one salary line for $label, only the first was used"; continue; }
+            $made[$s['emp']] = insert('payslips', ['run_id' => $run, 'employee_id' => $s['emp'], 'basic' => $s['amount'], 'net' => $s['amount'], 'notes' => 'Imported from previous records']);
+            $lines[] = ['acc' => acc_by_code('5000'), 'dr' => $s['amount'], 'employee' => $s['emp']];
+            $lines[] = ['acc' => acc_by_code('2100'), 'cr' => $s['amount'], 'employee' => $s['emp']];
+            $out['slips']++;
+        }
+        $entry = post_entry($date, "Payroll $label", 'payroll', $run, $lines);
+        update('payroll_runs', ['status' => 'finalized', 'entry_id' => $entry, 'finalized_at' => date('Y-m-d H:i:s')], $run);
+        foreach ($slips as $s) {
+            $sid = $made[$s['emp']] ?? null; if (!$sid) continue;
+            if (!$s['pay_date']) { $out['unpaid']++; continue; }
+            if ((float)val("SELECT paid FROM payslips WHERE id=?", [$sid]) > 0) continue;
+            $pid = insert('payslip_payments', ['payslip_id' => $sid, 'pay_date' => $s['pay_date'], 'account_id' => $eq, 'amount' => $s['amount'], 'native' => $s['amount'], 'created_by' => $uid]);
+            $pe = post_entry($s['pay_date'], "Salary $p: {$s['name']} (paid before this system)", 'salary_payment', $pid,
+                [['acc' => acc_by_code('2100'), 'dr' => $s['amount'], 'employee' => $s['emp']], ['acc' => $eq, 'cr' => $s['amount'], 'employee' => $s['emp']]]);
+            update('payslip_payments', ['entry_id' => $pe], $pid); q("UPDATE payslips SET paid=? WHERE id=?", [$s['amount'], $sid]); $out['paid']++;
+        }
+    }
+    audit('import', 'employees', null, null, array_diff_key($out, ['skipped' => 1]));
+    return $out;
+});
