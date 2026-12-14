@@ -187,3 +187,4 @@ body{background:#fff}body.printing>*:not(#print-root){display:none!important}bod
 .nw{white-space:nowrap}
 .t .acts .x{white-space:nowrap}
 .stat.clk{cursor:pointer;transition:box-shadow .15s,transform .15s}.stat.clk:hover,.stat.clk:focus-visible{box-shadow:0 6px 22px rgba(15,23,42,.12);transform:translateY(-1px);outline:none}
+.mt{margin-top:16px}
