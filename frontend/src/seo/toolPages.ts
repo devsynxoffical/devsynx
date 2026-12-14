@@ -28,7 +28,7 @@ export const toolPages: ToolPage[] = [
     keywords: ["app development cost calculator", "app development cost", "how much does it cost to build an app", "mobile app cost estimator", "app cost calculator"],
     h1: "App Development Cost Calculator",
     quickAnswer:
-      "At DEVSYNX, most mobile apps cost between about $600 and $2,500 (PKR 175,000–700,000). A simple app with login and a few screens costs about $600–850, a medium app with payments, notifications and an admin panel about $850–1,300, and a complex marketplace or on-demand app about $1,450–2,500. US and UK agencies often quote $10,000–250,000+ for similar apps because their hourly rates are $80–160. Use the calculator below for an estimate based on your features.",
+      "At DEVSYNX, most mobile apps cost between about $700 and $2,500 (PKR 200,000–700,000). A simple app with login and a few screens costs about $700–850, a medium app with payments, notifications and an admin panel about $850–1,300, and a complex marketplace or on-demand app about $1,450–2,500. US and UK agencies often quote $10,000–250,000+ for similar apps because their hourly rates are $80–160. Use the calculator below for an estimate based on your features.",
     calcTitle: "Estimate your app",
     config: {
       teamSize: 3,
@@ -139,6 +139,16 @@ export const toolPages: ToolPage[] = [
           "Most apps we build cost about $700 to $2,500 (roughly \u00a3550 to \u00a32,000), depending on screens, features, platforms and design. In Pakistan, mobile apps range from PKR 200,000 to 700,000. The price is fixed in writing before work starts and paid by milestone, and the backend, admin panel and store submission are included.",
       },
       {
+        heading: "App development cost in Pakistan",
+        content:
+          "For a business in Pakistan, a simple app with login and a few screens costs about PKR 200,000 to 240,000, a medium app with payments, notifications and an admin panel about PKR 240,000 to 370,000, and a marketplace, delivery or on-demand app about PKR 400,000 to 700,000. On top of the build, budget for a Google Play developer account (a one-time 25 US dollars), an Apple Developer account if you want an iPhone app (99 US dollars a year), server hosting, and SMS charges if users log in with a one-time code. Payments through JazzCash, Easypaisa or a card gateway are included in the build price; the payment provider charges its own fee on each transaction.",
+      },
+      {
+        heading: "Why app quotes in Pakistan vary so much",
+        content:
+          "One company may quote PKR 80,000 and another PKR 600,000 for what sounds like the same app. Usually the cheaper quote leaves out the backend, the admin panel, the iPhone version or store publishing, or is a ready-made template with your logo. Before comparing prices, write down the screens and features you need and ask each company to confirm in writing what is included: both platforms or one, the admin panel, hosting setup, store submission, source code ownership and how many months of bug fixes after launch.",
+      },
+      {
         heading: "Cost by type of app",
         content:
           "A booking or ordering app for one business sits at the lower end. Marketplaces with customers, vendors and drivers, social apps with chat and media, and apps that connect to hardware sit at the higher end, because each extra user role, real-time feature or device adds design, development and testing.",
@@ -148,6 +158,7 @@ export const toolPages: ToolPage[] = [
       { question: "How much does it cost to make an app in the UK?", answer: "UK agencies and freelancers usually charge UK day rates, so a first version often costs many thousands of pounds. With DEVSYNX, most apps cost about \u00a3550 to \u00a32,000 for a fixed scope, with calls during UK working hours and the code owned by you." },
       { question: "How much does it cost to develop an app in the US?", answer: "US agency quotes for a first version commonly reach tens of thousands of dollars. Most apps we build for US clients cost about $700 to $2,500 at a fixed price, with calls in your morning and full code ownership." },
       { question: "How much does it cost to build an app?", answer: "With DEVSYNX, most apps cost about $700–2,500 (PKR 200,000–700,000 in Pakistan), depending on the number of screens and features, whether you build for one or both platforms and the design level. US and UK agencies often charge $10,000–250,000+ for similar apps because of higher hourly rates." },
+      { question: "How much does it cost to make an app in Pakistan?", answer: "At DEVSYNX, a simple app costs about PKR 200,000 to 240,000, a medium app with payments and an admin panel about PKR 240,000 to 370,000, and a marketplace or delivery app up to about PKR 700,000. Add the Google Play fee (25 US dollars once), the Apple fee (99 US dollars a year) if you want an iPhone app, and hosting." },
       { question: "How long does it take to build an app?", answer: "A simple app usually takes 6–10 weeks, a medium app 3–5 months and a complex app 6 months or more, depending on team size and how quickly decisions are made." },
       { question: "Is it cheaper to build for iOS and Android with Flutter or React Native?", answer: "Usually yes. A cross-platform framework lets one codebase run on both platforms, typically adding 20–30% to the cost of a single-platform app instead of nearly doubling it with two native apps." },
       { question: "What are the ongoing costs of an app?", answer: "Hosting, third-party services (maps, SMS, email, AI APIs), app store developer fees, and maintenance for OS updates and bug fixes. A common planning figure is 15–20% of the build cost per year." },
@@ -167,7 +178,7 @@ export const toolPages: ToolPage[] = [
     metaTitle: "Website Cost Calculator: Free Price Estimate 2026",
     metaDescription:
       "Free website cost calculator: pick the site type, design and features for a fixed-price estimate in USD and PKR, from $100 landing pages to $2,000 web apps.",
-    keywords: ["website cost calculator", "website development cost", "how much does a website cost", "web design cost calculator", "ecommerce website cost"],
+    keywords: ["website cost calculator", "web development cost calculator", "website development cost", "website development cost in pakistan", "ecommerce website development cost", "ecommerce website price", "how much does a website cost", "web design cost calculator", "ecommerce website cost"],
     h1: "Website Cost Calculator",
     quickAnswer:
       "At DEVSYNX, a landing page costs about $100–150, a small business website (5–10 pages) about $200–250, a business site with a CMS about $300–450 (PKR 35,000–120,000 for static and business sites), an e-commerce store about $500–700 and a custom web application about $1,000–2,000. Western agencies often charge $1,500–15,000 for a small site and $5,000–60,000 for an online store. Use the calculator for an estimate based on your site.",
@@ -259,6 +270,21 @@ export const toolPages: ToolPage[] = [
           "For businesses in Pakistan, DEVSYNX publishes fixed PKR price ranges: business websites from about PKR 35,000, e-commerce stores from about PKR 60,000 and custom web applications from about PKR 150,000. See the web development pages for Islamabad, Lahore and Karachi for details.",
       },
       {
+        heading: "Website development cost in Pakistan by type of site",
+        content:
+          "In Pakistan, a company website with five to ten pages, a contact form and WhatsApp button usually falls at the lower end of the PKR 35,000 to 120,000 range, while a larger business site with a content system, blog and service pages for several cities sits at the upper end. An online store with cash on delivery, courier booking and a product catalogue starts from about PKR 60,000, and a custom web application such as a booking portal, school system or customer dashboard starts from about PKR 150,000. Domain and hosting are paid yearly on top, and maintenance plans start from PKR 25,000 a month for sites that need regular updates.",
+      },
+      {
+        heading: "E-commerce website development cost",
+        content:
+          "With DEVSYNX, an online store costs about $500 to $700 for a fixed scope, or from about PKR 60,000 in Pakistan. The price depends on how many products and variants you have, whether products are added by us or imported from a spreadsheet, which payment gateways and courier services must connect, whether you need cash on delivery or several currencies, and how much custom design you want. Shopify stores cost less to build but add a monthly plan and app fees; a custom store costs more upfront but has no platform fees and suits unusual pricing, bundles or B2B ordering. Select E-commerce store above, add payments and any other features, and the calculator shows a range for your store.",
+      },
+      {
+        heading: "How to use this web development cost calculator",
+        content:
+          "Start with the kind of website you need, then the design level, then tick only the features you will use at launch. The estimate updates as you choose and shows a price range and a rough timeline. Features you can add later, such as a members area or multiple languages, are better left out of the first version so the site goes live sooner. Use the result as a budget guide, then send us your choices for a fixed written quote within 48 hours.",
+      },
+      {
         heading: "Website development cost in the US and UK",
         content:
           "Western agencies price websites mainly by hourly or day rates, so a small business site often costs a few thousand dollars or pounds and an online store considerably more. An experienced offshore team can deliver the same pages, design quality and SEO setup for much less, as long as you get a written scope, a preview link during the build and full ownership of the site.",
@@ -275,6 +301,8 @@ export const toolPages: ToolPage[] = [
       { question: "How long does it take to build a website?", answer: "A landing page takes about 1–2 weeks, a small business website 2–4 weeks, an e-commerce store 4–8 weeks and a custom web application 2–6 months." },
       { question: "Is WordPress cheaper than a custom website?", answer: "Usually yes for content-focused sites, because themes and plugins cover common features. A custom build costs more upfront but can be faster, more secure and better for complex features." },
       { question: "What are the monthly costs of running a website?", answer: "Hosting, domain renewal, premium plugins or apps, email services and maintenance. For a small business site this is often modest; e-commerce and web apps cost more because of payment fees, apps and higher hosting needs." },
+      { question: "How much does an e-commerce website cost?", answer: "With DEVSYNX, an online store costs about $500 to $700 for a fixed scope, or from about PKR 60,000 in Pakistan. Large catalogues, several payment gateways, courier integration and custom features such as B2B pricing add to the cost." },
+      { question: "Why do website quotes in Pakistan vary so much?", answer: "Quotes differ because they cover different things. A cheap quote is often a theme with your logo and no content, SEO setup or support, while a higher one may include custom design, copywriting, speed work and training. Compare quotes by asking for the number of pages, the features, who writes the content, what happens after launch and whether the domain and hosting are in your name." },
       { question: "How much does a website cost in Pakistan?", answer: "At DEVSYNX, business websites start at about PKR 35,000, e-commerce stores at about PKR 60,000 and custom web applications at about PKR 150,000, with fixed quotes in writing." },
     ],
     related: [

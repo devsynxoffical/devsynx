@@ -226,7 +226,7 @@ export default function RootLayout({
         {/* Google tag (gtag.js) */}
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-VP1M3HVXMD"
+          src="https://www.googletagmanager.com/gtag/js?id=G-FR2CLSY6EW"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -236,6 +236,7 @@ export default function RootLayout({
               gtag('js', new Date());
 
               gtag('config', 'G-VP1M3HVXMD');
+              gtag('config', 'G-FR2CLSY6EW');
             `,
           }}
         />

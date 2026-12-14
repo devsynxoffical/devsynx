@@ -45,6 +45,22 @@ export default function DigitalMarketingAgencyIslamabadPage() {
     mainEntity: [
       {
         "@type": "Question",
+        name: "Do you do SEO for Islamabad businesses as well as ads?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Ads bring enquiries from the first week, while SEO and a well-run Google Business Profile bring enquiries that do not stop when the budget does. For most Islamabad service businesses we start ads and local SEO together, then shift budget towards whichever brings cheaper enquiries. Our SEO results, taken from clients' own Search Console accounts, are on our SEO portfolio page.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I know the agency is not wasting my ad budget?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ask for access to your own ad accounts, conversion tracking set up before ads go live, and a monthly report that shows cost per enquiry, not just clicks and reach. We set up all three, the ad accounts and payment methods stay in your name, and you can pause or change budgets yourself at any time.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "How much should I spend on ads in Islamabad?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -436,6 +452,20 @@ export default function DigitalMarketingAgencyIslamabadPage() {
               <h3 className="city-faq-question">Do you work with businesses in Rawalpindi and Bahria Town?</h3>
               <p className="city-faq-answer">
                 Yes. We manage digital marketing campaigns for businesses across Rawalpindi, including Saddar, Bahria Town, DHA, and Satellite Town. We configure hyper-local geographic radius targeting to show your ads exclusively to nearby potential customers.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Do you do SEO for Islamabad businesses as well as ads?</h3>
+              <p className="city-faq-answer">
+                Yes. Ads bring enquiries from the first week, while SEO and a well-run Google Business Profile bring enquiries that do not stop when the budget does. For most Islamabad service businesses we start ads and local SEO together, then shift budget towards whichever brings cheaper enquiries. Our SEO results, taken from clients&apos; own Search Console accounts, are on our SEO portfolio page.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How do I know the agency is not wasting my ad budget?</h3>
+              <p className="city-faq-answer">
+                Ask for access to your own ad accounts, conversion tracking set up before ads go live, and a monthly report that shows cost per enquiry, not just clicks and reach. We set up all three, the ad accounts and payment methods stay in your name, and you can pause or change budgets yourself at any time.
               </p>
             </div>
 

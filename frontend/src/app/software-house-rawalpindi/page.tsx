@@ -324,6 +324,20 @@ export default function SoftwareHouseRawalpindiPage() {
             </div>
 
             <div className="city-faq-item">
+              <h3 className="city-faq-question">Software we have built that you can see</h3>
+              <p className="city-faq-answer">
+                Our own products are built and run from the Rawalpindi office. They include an HR system with facial-recognition attendance, leave requests and automatic payroll; a WhatsApp Business API suite with a shared team inbox, broadcasts and CRM sync; and a CRM with lead distribution and activity logs for sales teams. When you visit, we can show you these systems running, so you can judge the quality before you pay anything.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Small projects are welcome too</h3>
+              <p className="city-faq-answer">
+                Not every Rawalpindi business needs an ERP. Many of our local projects start small: a five-page website with a WhatsApp button from PKR 35,000, a Google Business Profile set up properly, or a simple stock register for one shop. Once the first project works, it can grow into billing, a customer ledger or an online store without starting again, because the code and accounts stay in your name.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
               <h3 className="city-faq-question">Can you build a stock and billing system for my shop?</h3>
               <p className="city-faq-answer">
                 Yes. We build stock, billing, customer-ledger and supplier-payment systems for Rawalpindi traders and retailers, usable on a computer and on the phone.
