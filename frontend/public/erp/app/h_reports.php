@@ -74,6 +74,9 @@ rd('dashboard.get', function () {
         rows("SELECT name, salary FROM employees WHERE status IN ('active','on_leave') AND salary>0 AND (join_date IS NULL OR join_date<=?) AND (end_date IS NULL OR end_date>=?) ORDER BY name", [$to, $from]);
     return ['period' => $p, 'month' => $m, 'ytd' => $y, 'total_revenue' => pnl_totals('2000-01-01', max($to, today()))['income'],
         'salary_expected' => r2(array_sum(array_map(fn($e) => (float)$e['salary'], $staff))), 'salary_staff' => count($staff),
+        'expense_paid' => r2((float)val("SELECT COALESCE(SUM(amount_pkr),0) FROM expense_payments WHERE is_void=0 AND pay_date BETWEEN ? AND ?", [$from, $to])
+            + (float)val("SELECT COALESCE(SUM(amount),0) FROM payslip_payments WHERE is_void=0 AND pay_date BETWEEN ? AND ?", [$from, $to])
+            + (float)val("SELECT COALESCE(SUM(amount),0) FROM salary_advances WHERE is_void=0 AND adv_date BETWEEN ? AND ?", [$from, $to])),
         'due_month' => (float)val("SELECT COALESCE(SUM((i.total-i.paid)*i.fx_rate),0) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
             WHERE i.status IN ('issued','partial') AND i.due_date<=? AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')", [$to]),
         'due_month_count' => (int)val("SELECT COUNT(DISTINCT i.client_id, COALESCE(i.project_id,0)) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
