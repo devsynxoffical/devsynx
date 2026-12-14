@@ -52,7 +52,7 @@ rd('boot', function () {
             'employee_id' => $u['employee_id'], 'totp_enabled' => (int)$u['totp_enabled'], 'must_change' => (int)$u['must_change']];
         $out['perms'] = perms_list();
         if (!$u['must_change']) {
-            if (can('invoices') && ($_SESSION['ret_sync'] ?? '') !== today() . SCHEMA_VERSION) { tx(fn() => retainers_sync()); $_SESSION['ret_sync'] = today() . SCHEMA_VERSION; }
+            if (can('invoices') && ($_SESSION['ret_sync'] ?? '') !== today() . SCHEMA_VERSION . 'b') { tx(function () { fixed_due_sync(); retainers_sync(); }); $_SESSION['ret_sync'] = today() . SCHEMA_VERSION . 'b'; }
             $out['meta'] = lookups();
         }
     }

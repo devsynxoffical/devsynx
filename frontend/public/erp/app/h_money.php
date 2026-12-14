@@ -108,6 +108,22 @@ function cycle_date(string $start, int $k): string {
 }
 /* Monthly projects: one invoice per month of service, counted from the exact billing start date.
    'advance' invoices on the day each month of service starts, 'arrears' on the day it completes. */
+// A fixed-price project is owed its agreed amount without a separate invoicing step.
+function project_due_ensure(int $pid, bool $strict = true, array $statuses = ['active', 'on_hold', 'done']): bool {
+    $p = row("SELECT id, client_id, name, status, currency, agreed_amount, start_date, pay_due, billing FROM projects WHERE id=?", [$pid]);
+    if (!$p || $p['billing'] !== 'fixed' || !$p['client_id'] || (float)$p['agreed_amount'] <= 0 || !in_array($p['status'], $statuses, true)) return false;
+    if (val("SELECT COUNT(*) FROM invoices WHERE project_id=? AND status IN ('issued','partial','paid')", [$pid])) return false;
+    $date = $p['start_date'] && $p['start_date'] <= today() ? $p['start_date'] : today(); $rate = latest_rate($p['currency'], $date);
+    if (!$rate) { if ($strict) fail("Add an exchange rate for {$p['currency']} under Settings first."); return false; }
+    invoice_create((int)$p['client_id'], $pid, $date, $p['pay_due'] && $p['pay_due'] >= $date ? $p['pay_due'] : null, $p['currency'], (float)$rate, [['description' => $p['name'], 'qty' => 1, 'unit_price' => (float)$p['agreed_amount']]], null, true);
+    return true;
+}
+function fixed_due_sync(): int {
+    $n = 0;
+    foreach (rows("SELECT p.id FROM projects p WHERE p.billing='fixed' AND p.client_id IS NOT NULL AND p.agreed_amount>0 AND p.status IN ('active','on_hold')
+        AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.project_id=p.id AND i.status IN ('issued','partial','paid'))") as $r) if (project_due_ensure((int)$r['id'], false)) $n++;
+    return $n;
+}
 function retainers_sync(?int $pid = null): array {
     $made = 0; $skipped = []; $today = today(); $fmt = fn($x) => date('j M Y', strtotime($x));
     $ps = rows("SELECT * FROM projects WHERE billing='monthly' AND monthly_amount>0 AND bill_from IS NOT NULL AND client_id IS NOT NULL" . ($pid ? " AND id=" . (int)$pid : ''));
@@ -191,7 +207,7 @@ wr('payments.void', function () {
     audit('void', 'payment', $p['id'], $p);
     return ['voided' => true];
 });
-wr('retainers.sync', function () { need('invoices'); return retainers_sync(); });
+wr('retainers.sync', function () { need('invoices'); fixed_due_sync(); return retainers_sync(); });
 rd('payments.list', function () {
     need('revenue'); $from = d('from') ?? date('Y-01-01'); $to = d('to') ?? today();
     return ['payments' => rows("SELECT pm.*, i.number, i.currency, c.name client, a.name account FROM payments pm JOIN invoices i ON i.id=pm.invoice_id JOIN clients c ON c.id=pm.client_id
@@ -594,6 +610,7 @@ rd('due.list', function () {
 wr('due.receive', function () {
     need('invoices'); $cid = i('client_id', true); $pid = i('project_id'); $cur = cur(); $date = d('pay_date') ?? today();
     $amount = n('amount'); $wht = n('wht'); $settle = r2($amount + $wht); if ($amount < 0 || $wht < 0 || $settle <= 0) fail('Enter the amount received.');
+    if ($pid) project_due_ensure($pid);
     $open = rows("SELECT id, total-paid due FROM invoices WHERE client_id=? AND project_id <=> ? AND currency=? AND status IN ('issued','partial') ORDER BY due_date, id FOR UPDATE", [$cid, $pid, $cur]);
     $due = r2(array_sum(array_map(fn($v) => (float)$v['due'], $open)));
     if (!$open) fail('Nothing is pending here.');
