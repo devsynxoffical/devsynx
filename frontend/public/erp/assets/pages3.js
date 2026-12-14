@@ -62,7 +62,7 @@ function parseImport(text) {
     payment: col('payment'), received: col('received', 'received amount'), billing: col('billing'), bill_from: col('from month', 'first month'), bill_to: col('to month', 'last month'), date: col('date'), service: col('service') };
   if (ix.project < 0 || ix.client < 0) throw new Error('The first row must be the header and include "Client" and "Project" columns.');
   return lines.slice(1).map(l => { const c = l.split(sep), g = k => ix[k] >= 0 ? (c[ix[k]] || '').trim() : '', r = {}; let amt = g('amount').toLowerCase();
-    r.currency = (g('currency') || (amt.includes('$') ? 'USD' : 'PKR')).toUpperCase(); r.billing = /month/.test(g('billing').toLowerCase()) || /month/.test(amt) ? 'monthly' : 'fixed';
+    r.currency = (g('currency') || (amt.includes('$') ? 'USD' : 'PKR')).toUpperCase(); r.billing = /month/.test(g('billing').toLowerCase()) || /month/.test(amt) ? 'monthly' : 'fixed'; r.timing = /after|arrear|complete/.test(g('billing').toLowerCase()) ? 'arrears' : 'advance';
     const m = amt.replace(/,/g, '').match(/([\d.]+)\s*(k)?/); r.amount = m ? String(Number(m[1]) * (m[2] ? 1000 : 1)) : '';
     const s = g('status').toLowerCase(); r.status = /lead|discussion/.test(s) ? 'lead' : /done|complete/.test(s) ? 'done' : /hold|pause/.test(s) ? 'on_hold' : /cancel/.test(s) ? 'cancelled' : 'active';
     const p = g('payment').toLowerCase(); r.payment = /^received|^paid/.test(p) ? 'received' : /some|partial|%/.test(p) ? 'partial' : 'pending';

@@ -107,11 +107,11 @@ wr('projects.status', function () {
 wr('projects.save', function () {
     need('projects');
     $billing = opt('billing', ['fixed', 'monthly'], 'fixed');
-    $from = in('bill_from') ? period('bill_from') . '-01' : null; $to = in('bill_to') ? period('bill_to') . '-01' : null;
+    $from = in('bill_from') ? (preg_match('/^\d{4}-\d{2}$/', (string)in('bill_from')) ? in('bill_from') . '-01' : d('bill_from')) : null; $to = in('bill_to') ? period('bill_to') . '-01' : null;
     if ($billing === 'monthly') {
-        if (!$from) fail('Choose the month the monthly billing starts.');
+        if (!$from) fail('Choose the date the monthly billing starts.');
         if (n('monthly_amount') <= 0) fail('Enter the monthly amount.');
-        if ($to && $to < $from) fail('The last billing month is before the first.');
+        if ($to && substr($to, 0, 7) < substr($from, 0, 7)) fail('The last billing month is before the first.');
         if (!i('client_id')) fail('Choose a client for monthly billing.');
         if (opt('status', ['lead', 'active', 'on_hold', 'done', 'cancelled'], 'active') === 'done' && !$to) fail('For a finished monthly project, set the last month to bill.');
     }
@@ -119,7 +119,7 @@ wr('projects.save', function () {
         'status' => opt('status', ['lead', 'active', 'on_hold', 'done', 'cancelled'], 'active'), 'currency' => cur(), 'agreed_amount' => n('agreed_amount'),
         'start_date' => d('start_date'), 'end_date' => d('end_date'), 'manager_user_id' => i('manager_user_id'), 'lead_by' => sn('lead_by', 120),
         'billing' => $billing, 'monthly_amount' => $billing === 'monthly' ? n('monthly_amount') : 0, 'bill_from' => $billing === 'monthly' ? $from : null,
-        'bill_to' => $billing === 'monthly' ? $to : null, 'notes' => sn('notes', 2000)];
+        'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'notes' => sn('notes', 2000)];
     $id = save_row('projects', $d, 'project');
     if (is_array(in('members'))) {
         q("DELETE FROM project_members WHERE project_id=?", [$id]);

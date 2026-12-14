@@ -86,19 +86,38 @@ function invoice_pay(int $invId, string $date, float $amount, float $wht, int $a
     return $pid;
 }
 /** Create missing monthly invoices for retainer projects (SEO, social media and other monthly work). */
+/* The date k months after $start, keeping the same day of the month (or the month's last day when it is shorter). */
+function cycle_date(string $start, int $k): string {
+    $d = new DateTime($start); $day = (int)$d->format('j'); $d->modify('first day of this month'); if ($k) $d->modify("+$k month");
+    return $d->format('Y-m-') . sprintf('%02d', min($day, (int)$d->format('t')));
+}
+/* Monthly projects: one invoice per month of service, counted from the exact billing start date.
+   'advance' invoices on the day each month of service starts, 'arrears' on the day it completes. */
 function retainers_sync(?int $pid = null): array {
-    $made = 0; $skipped = []; $now = date('Y-m');
-    $ps = rows("SELECT * FROM projects WHERE billing='monthly' AND monthly_amount>0 AND bill_from IS NOT NULL AND client_id IS NOT NULL AND status IN ('active','done')" . ($pid ? " AND id=" . (int)$pid : ''));
+    $made = 0; $skipped = []; $today = today(); $fmt = fn($x) => date('j M Y', strtotime($x));
+    $ps = rows("SELECT * FROM projects WHERE billing='monthly' AND monthly_amount>0 AND bill_from IS NOT NULL AND client_id IS NOT NULL" . ($pid ? " AND id=" . (int)$pid : ''));
     foreach ($ps as $p) {
-        $end = $p['bill_to'] ? min(substr($p['bill_to'], 0, 7), $now) : ($p['status'] === 'active' ? $now : null);
-        if ($end === null) continue;
-        $have = array_column(rows("SELECT period FROM invoices WHERE project_id=? AND period IS NOT NULL", [$p['id']]), 'period');
-        for ($m = substr($p['bill_from'], 0, 7); $m <= $end; $m = date('Y-m', strtotime("$m-01 +1 month"))) {
-            if (in_array($m, $have, true)) continue;
-            $date = "$m-01"; $rate = latest_rate($p['currency'], $date);
+        $arr = ($p['bill_timing'] ?? 'advance') === 'arrears'; $endM = $p['bill_to'] ? substr($p['bill_to'], 0, 7) : null;
+        $create = $p['status'] === 'active' || ($p['status'] === 'done' && $endM);
+        $have = []; foreach (rows("SELECT id, period, issue_date, status, entry_id FROM invoices WHERE project_id=? AND period IS NOT NULL ORDER BY (status='void'), id", [$p['id']]) as $v) $have[$v['period']] ??= $v;
+        $lastM = max(substr($today, 0, 7), $have ? max(array_keys($have)) : '');
+        for ($k = 0; $k < 600; $k++) {
+            $cs = cycle_date($p['bill_from'], $k); $ce = cycle_date($p['bill_from'], $k + 1); $date = $arr ? $ce : $cs; $m = substr($date, 0, 7);
+            if ($m > $lastM) break;
+            $desc = $p['name'] . ': ' . $fmt($cs) . ' to ' . $fmt($ce);
+            if (isset($have[$m])) {
+                $v = $have[$m];
+                if ($v['status'] !== 'void' && $v['issue_date'] !== $date) {
+                    q("UPDATE invoices SET issue_date=?, due_date=? WHERE id=?", [$date, due_from($date), $v['id']]);
+                    if ($v['entry_id']) q("UPDATE journal_entries SET entry_date=? WHERE id=?", [$date, $v['entry_id']]);
+                    if ((int)val("SELECT COUNT(*) FROM invoice_items WHERE invoice_id=?", [$v['id']]) === 1) q("UPDATE invoice_items SET description=? WHERE invoice_id=?", [mb_substr($desc, 0, 255), $v['id']]);
+                }
+                continue;
+            }
+            if (!$create || $date > $today || ($endM && $m > $endM)) continue;
+            $rate = latest_rate($p['currency'], $date);
             if (!$rate) { $skipped[] = "{$p['name']}: add an exchange rate for {$p['currency']} first"; break; }
-            invoice_create((int)$p['client_id'], (int)$p['id'], $date, null, $p['currency'], $rate,
-                [['description' => $p['name'] . ' - ' . date('F Y', strtotime($date)), 'qty' => 1, 'unit_price' => (float)$p['monthly_amount']]], null, true, $m);
+            invoice_create((int)$p['client_id'], (int)$p['id'], $date, null, $p['currency'], $rate, [['description' => $desc, 'qty' => 1, 'unit_price' => (float)$p['monthly_amount']]], null, true, $m);
             $made++;
         }
     }
@@ -472,12 +491,12 @@ wr('import.run', function () {
         $cid = val("SELECT id FROM clients WHERE LOWER(name)=LOWER(?)", [$cname]);
         if (!$cid) { $cid = insert('clients', ['name' => mb_substr($cname, 0, 120), 'currency' => $cur]); $out['clients']++; }
         if (val("SELECT id FROM projects WHERE client_id=? AND LOWER(name)=LOWER(?)", [$cid, $pname])) { $out['skipped'][] = "Row $line: $cname / $pname already exists"; continue; }
-        $from = preg_match('/^\d{4}-\d{2}$/', $g('bill_from')) ? $g('bill_from') . '-01' : null; $to = preg_match('/^\d{4}-\d{2}$/', $g('bill_to')) ? $g('bill_to') . '-01' : null;
+        $from = preg_match('/^\d{4}-\d{2}$/', $g('bill_from')) ? $g('bill_from') . '-01' : (preg_match('/^\d{4}-\d{2}-\d{2}$/', $g('bill_from')) ? $g('bill_from') : null); $to = preg_match('/^\d{4}-\d{2}$/', $g('bill_to')) ? $g('bill_to') . '-01' : null;
         if ($billing === 'monthly' && !$from) { $out['skipped'][] = "Row $line: monthly project needs a start month"; continue; }
         if ($billing === 'monthly' && !$to && $status === 'done') { $status = 'active'; $out['skipped'][] = "Row $line: $pname is monthly with no last month, so it was imported as ongoing. Set a last month on the project if it has ended."; }
         $pid = insert('projects', ['client_id' => $cid, 'name' => mb_substr($pname, 0, 160), 'service' => mb_substr($g('service'), 0, 120) ?: null, 'status' => $status, 'currency' => $cur,
             'agreed_amount' => $billing === 'fixed' ? $amount : 0, 'billing' => $billing, 'monthly_amount' => $billing === 'monthly' ? $amount : 0, 'bill_from' => $billing === 'monthly' ? $from : null,
-            'bill_to' => $billing === 'monthly' ? $to : null, 'lead_by' => mb_substr($g('lead'), 0, 120) ?: null, 'notes' => mb_substr($g('remarks'), 0, 2000) ?: null, 'start_date' => $date]);
+            'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => $g('timing') === 'arrears' ? 'arrears' : 'advance', 'lead_by' => mb_substr($g('lead'), 0, 120) ?: null, 'notes' => mb_substr($g('remarks'), 0, 2000) ?: null, 'start_date' => $date]);
         $out['projects']++;
         if ($amount <= 0 || $status === 'lead' || $status === 'cancelled') continue;
         $pay = strtolower($g('payment')); $recv = (float)str_replace(',', '', $g('received')); $invs = [];
