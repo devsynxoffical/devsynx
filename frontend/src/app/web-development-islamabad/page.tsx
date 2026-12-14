@@ -111,6 +111,30 @@ export default function WebDevelopmentIslamabadPage() {
       },
       {
         "@type": "Question",
+        name: "How do I choose a web development company in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Compare companies on things you can check yourself. Open two or three of their live websites on your phone and see how fast they load. Ask for a written quote that lists the pages, features and number of revisions, with a fixed price and delivery date. Confirm that the domain and hosting will be in your name, and ask who you will talk to during the project and after launch. A company that answers these plainly, and lets you speak to the people who will build the site, is usually a safe choice. If you are unsure, start with a small first phase such as the home page and one service page.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you build web applications and portals, not only websites?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Apart from company websites and online stores, we build web applications that staff or customers sign in to: booking and appointment systems, customer and supplier portals, admin dashboards with reports, admission and fee portals for schools, and internal tools that replace shared Excel files. These are built with Next.js and React on the front and a secure database behind, with user roles so each person only sees what they should. We agree the screens in Figma first, then deliver in stages you can test on a private link.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you look after the website after launch?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, if you want us to. Monthly care starts from PKR 25,000 and covers hosting checks, security updates, daily backups, fixing bugs and small content or design changes. If you prefer to manage the site yourself, we train your team at handover and remain available for one-off work.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "Can I meet your team in person?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -350,6 +374,27 @@ export default function WebDevelopmentIslamabadPage() {
               <h3 className="city-faq-question">Who owns the website when it is finished?</h3>
               <p className="city-faq-answer">
                 You do. The domain is registered in your name, hosting is in your account, and you receive the full code and admin logins at handover. If you later move to another company or hire your own developer, nothing is locked to us.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How do I choose a web development company in Islamabad?</h3>
+              <p className="city-faq-answer">
+                Compare companies on things you can check yourself. Open two or three of their live websites on your phone and see how fast they load. Ask for a written quote that lists the pages, features and number of revisions, with a fixed price and delivery date. Confirm that the domain and hosting will be in your name, and ask who you will talk to during the project and after launch. A company that answers these plainly, and lets you speak to the people who will build the site, is usually a safe choice. If you are unsure, start with a small first phase such as the home page and one service page.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Do you build web applications and portals, not only websites?</h3>
+              <p className="city-faq-answer">
+                Yes. Apart from company websites and online stores, we build web applications that staff or customers sign in to: booking and appointment systems, customer and supplier portals, admin dashboards with reports, admission and fee portals for schools, and internal tools that replace shared Excel files. These are built with Next.js and React on the front and a secure database behind, with user roles so each person only sees what they should. We agree the screens in Figma first, then deliver in stages you can test on a private link.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Do you look after the website after launch?</h3>
+              <p className="city-faq-answer">
+                Yes, if you want us to. Monthly care starts from PKR 25,000 and covers hosting checks, security updates, daily backups, fixing bugs and small content or design changes. If you prefer to manage the site yourself, we train your team at handover and remain available for one-off work.
               </p>
             </div>
 
