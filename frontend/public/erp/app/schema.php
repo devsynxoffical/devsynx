@@ -2,7 +2,7 @@
 declare(strict_types=1);
 defined('ERP') or exit;
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 function schema_sql(): array {
     $M = 'DECIMAL(18,2) NOT NULL DEFAULT 0';
@@ -135,5 +135,9 @@ function migrate(): void {
             AND DATE_FORMAT(start_date,'%Y-%m')=DATE_FORMAT(bill_from,'%Y-%m')");
     }
     seed_data();
+    if ($old < 3 && !val("SELECT id FROM gl_accounts WHERE type='expense' AND (name LIKE '%petrol%' OR name LIKE '%fuel%')")) {
+        $next = (int)val("SELECT GREATEST(COALESCE(MAX(CAST(code AS UNSIGNED)),6000),6000)+10 FROM gl_accounts WHERE type='expense' AND code>='6000'");
+        insert('gl_accounts', ['code' => (string)$next, 'name' => 'Petrol', 'type' => 'expense', 'subtype' => 'expense', 'currency' => BASE_CUR]);
+    }
     set_setting('schema_version', (string)SCHEMA_VERSION);
 }
