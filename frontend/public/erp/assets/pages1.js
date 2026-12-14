@@ -51,7 +51,8 @@ F.invoice = (pre = {}) => {
 F.pay = inv => {
   const bal = (num(inv.total) - num(inv.paid)).toFixed(2), ic = inv.currency;
   formModal({ title: `Record payment: ${inv.number}`, note: `Balance due: <b>${money(bal, ic)}</b>. Partial payments are fine.`, fields: [
-    { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1 }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' },
+    { k: 'mode', label: 'How much did they pay?', t: 'select', value: 'full', options: [['full', 'Full remaining amount: ' + money(bal, ic)], ['part', 'Part payment (I will type the amount)']], onChange: v => ({ amount: v.mode === 'full' ? bal : '' }) },
+    { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1, dynLabel: v => v.mode === 'part' ? `Part amount received now (${ic})` : `Amount received (${ic})` }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' },
     { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
     { k: 'received_native', label: 'Amount that arrived', t: 'number', showIf: v => accCur(v.account_id) !== ic, dynLabel: v => `Amount that arrived in the account (${accCur(v.account_id)})`, hint: 'After conversion and bank or platform fees.' },
     fxField(v => accCur(v.account_id), 'Today\'s rate for this account currency. Any difference from the invoice rate is booked as exchange gain or loss.'),
@@ -243,7 +244,9 @@ E.pages.invoices = { title: 'Invoices & Payments', perm: 'invoices', async rende
 /* ---------- payments due: who still owes, per project ---------- */
 F.receive = r => { const ic = r.currency, bal = num(r.balance).toFixed(2), who = r.client + (r.project ? ' / ' + r.project : '');
   formModal({ title: 'Receive payment: ' + who, note: `Still pending: <b>${money(bal, ic)}</b>. Enter what you actually received; a part payment is fine and the rest stays pending. The money is added to the account you choose.`, fields: [
-    { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1 }, { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
+    { k: 'mode', label: 'How much did they pay?', t: 'select', value: 'full', options: [['full', 'Full remaining amount: ' + money(bal, ic)], ['part', 'Part payment (I will type the amount)']], onChange: v => ({ amount: v.mode === 'full' ? bal : '' }) },
+    { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1, dynLabel: v => v.mode === 'part' ? `Part amount received now (${ic})` : `Amount received (${ic})`, hint: 'For a part payment type only what came in. The rest stays pending under the same due date.' },
+    { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
     { k: 'received_native', label: 'Amount that arrived', t: 'number', showIf: v => accCur(v.account_id) !== ic, dynLabel: v => `Amount that arrived in the account (${accCur(v.account_id)})`, hint: 'After conversion and bank or platform fees.' },
     fxField(v => accCur(v.account_id), 'Today\'s rate for this account currency.'),
     { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'method', label: 'Method', t: 'select', blank: 'Not set', options: METHODS }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' }, { k: 'reference', label: 'Reference / transaction ID' }],
