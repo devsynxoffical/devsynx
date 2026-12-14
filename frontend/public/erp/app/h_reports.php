@@ -69,7 +69,15 @@ rd('dashboard.get', function () {
     $m = pnl_totals($from, $to); $y = pnl_totals(substr($p, 0, 4) . '-01-01', $to);
     $start = date('Y-m-01', strtotime("$from -11 months"));
     $cash = cash_accounts();
-    return ['period' => $p, 'month' => $m, 'ytd' => $y,
+    // Salaries of the month that Payroll has not been run for yet, so they are not left out of the picture.
+    $staff = val("SELECT id FROM payroll_runs WHERE period=?", [$p]) || $p > date('Y-m') ? [] :
+        rows("SELECT name, salary FROM employees WHERE status IN ('active','on_leave') AND salary>0 AND (join_date IS NULL OR join_date<=?) AND (end_date IS NULL OR end_date>=?) ORDER BY name", [$to, $from]);
+    return ['period' => $p, 'month' => $m, 'ytd' => $y, 'total_revenue' => pnl_totals('2000-01-01', max($to, today()))['income'],
+        'salary_expected' => r2(array_sum(array_map(fn($e) => (float)$e['salary'], $staff))), 'salary_staff' => count($staff),
+        'due_month' => (float)val("SELECT COALESCE(SUM((i.total-i.paid)*i.fx_rate),0) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
+            WHERE i.status IN ('issued','partial') AND i.due_date<=? AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')", [$to]),
+        'due_month_count' => (int)val("SELECT COUNT(DISTINCT i.client_id, COALESCE(i.project_id,0)) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
+            WHERE i.status IN ('issued','partial') AND i.due_date<=? AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')", [$to]),
         'receivables' => r2(account_balance('1100')), 'payables' => r2(-account_balance('2000')), 'salaries_payable' => r2(-account_balance('2100')),
         'cash_total' => r2(array_sum(array_column($cash, 'value_pkr'))), 'accounts' => $cash, 'series' => monthly_series($start, $to),
         'cash_in' => (float)val("SELECT COALESCE(SUM(l.debit),0)" . JL . "WHERE a.subtype='cash' AND e.source<>'transfer' AND e.entry_date BETWEEN ? AND ?", [$from, $to]),
