@@ -207,6 +207,22 @@ rd('accounts.statement', function () {
     foreach ($ls as &$l) { $bal = r2($bal + (float)$l['native']); $l['balance'] = $bal; }
     return ['account' => $a, 'from' => $from, 'to' => $to, 'opening' => $open, 'lines' => $ls, 'closing' => $bal];
 });
+wr('accounts.merge', function () {
+    need('accounts'); $from = cash_acc(i('id', true)); $to = cash_acc(i('into', true));
+    if ($from['id'] === $to['id']) fail('Choose a different account to merge into.');
+    if ($from['currency'] !== $to['currency']) fail("Both accounts must be in the same currency. Use a transfer to move {$from['currency']} into a {$to['currency']} account.");
+    $r = row("SELECT COALESCE(SUM(native),0) n, COALESCE(SUM(debit-credit),0) p FROM journal_lines WHERE account_id=?", [$from['id']]); $n = r2((float)$r['n']); $p = r2((float)$r['p']);
+    if ($n < -0.004) fail('This account has a negative balance. Correct it before merging.');
+    if ($n > 0.004 || abs($p) > 0.004) {
+        $tid = insert('transfers', ['t_date' => today(), 'from_account' => $from['id'], 'to_account' => $to['id'], 'from_native' => $n, 'to_native' => $n, 'amount_pkr' => $p, 'fee_pkr' => 0,
+            'note' => 'Account merged', 'created_by' => user()['id']]);
+        $eid = post_entry(today(), "Merge {$from['name']} into {$to['name']}", 'transfer', $tid, [cash_line($from, -$p, -$n), cash_line($to, $p, $n)]);
+        update('transfers', ['entry_id' => $eid], $tid);
+    }
+    update('gl_accounts', ['active' => 0], (int)$from['id']);
+    audit('merge', 'account', $from['id'], ['name' => $from['name'], 'balance' => $n], ['into' => $to['name']]);
+    return ['moved' => $n];
+});
 wr('accounts.transfer', function () {
     need('accounts'); $from = cash_acc(i('from_account', true)); $to = cash_acc(i('to_account', true));
     if ($from['id'] === $to['id']) fail('Choose two different accounts.');
