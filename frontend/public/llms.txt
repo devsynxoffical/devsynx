@@ -60,6 +60,8 @@
 - [All case studies](https://devsynx.com/clients/)
 
 ## Guides
+- [Flutter vs React Native in 2027](https://devsynx.com/blog/flutter-vs-react-native/)
+- [Mobile app development cost in 2027](https://devsynx.com/blog/mobile-app-development-cost/)
 - [Custom vs off-the-shelf software](https://devsynx.com/blog/custom-vs-off-the-shelf-software/)
 - [Custom software development process](https://devsynx.com/blog/custom-software-development-process/)
 - [SaaS development cost in 2027](https://devsynx.com/blog/saas-development-cost/)

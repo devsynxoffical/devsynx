@@ -78,6 +78,18 @@ function getMatchingService(slug: string): {
         href: "/custom-software-development-company/",
         description: "Structured 6-step engineering delivery from discovery and Figma prototypes to weekly demos, QA and production launch.",
       };
+    case "flutter-vs-react-native":
+      return {
+        label: "Mobile App & Flutter Development",
+        href: "/services/mobile-app-development/",
+        description: "Production iOS and Android apps built in Flutter and React Native with backend APIs, admin panels and store launch.",
+      };
+    case "mobile-app-development-cost":
+      return {
+        label: "Free App Development Cost Calculator",
+        href: "/tools/app-development-cost-calculator/",
+        description: "Estimate mobile app hours, timeline and fixed-price cost in USD and PKR by platform, screens and features.",
+      };
     case "ai-chatbot-vs-ai-voice-agent":
       return {
         label: "AI Automation Agency",
