@@ -220,13 +220,17 @@ rd('accounts.statement', function () {
 wr('accounts.merge', function () {
     need('accounts'); $from = cash_acc(i('id', true)); $to = cash_acc(i('into', true));
     if ($from['id'] === $to['id']) fail('Choose a different account to merge into.');
-    if ($from['currency'] !== $to['currency']) fail("Both accounts must be in the same currency. Use a transfer to move {$from['currency']} into a {$to['currency']} account.");
     $r = row("SELECT COALESCE(SUM(native),0) n, COALESCE(SUM(debit-credit),0) p FROM journal_lines WHERE account_id=?", [$from['id']]); $n = r2((float)$r['n']); $p = r2((float)$r['p']);
     if ($n < -0.004) fail('This account has a negative balance. Correct it before merging.');
     if ($n > 0.004 || abs($p) > 0.004) {
-        $tid = insert('transfers', ['t_date' => today(), 'from_account' => $from['id'], 'to_account' => $to['id'], 'from_native' => $n, 'to_native' => $n, 'amount_pkr' => $p, 'fee_pkr' => 0,
+        $same = $from['currency'] === $to['currency']; $tn = $same ? $n : r2(n('to_amount'));
+        if (!$same && $tn <= 0) fail("Enter how much is added to {$to['name']} in {$to['currency']}.");
+        $toPkr = $same ? $p : ($to['currency'] === BASE_CUR ? $tn : $p);
+        $lines = [cash_line($from, -$p, -$n), cash_line($to, $toPkr, $tn)];
+        if (abs($toPkr - $p) > 0.004) $lines[] = ['acc' => acc_by_code('4900'), 'cr' => r2($toPkr - $p)];
+        $tid = insert('transfers', ['t_date' => today(), 'from_account' => $from['id'], 'to_account' => $to['id'], 'from_native' => $n, 'to_native' => $tn, 'amount_pkr' => $p, 'fee_pkr' => 0,
             'note' => 'Account merged', 'created_by' => user()['id']]);
-        $eid = post_entry(today(), "Merge {$from['name']} into {$to['name']}", 'transfer', $tid, [cash_line($from, -$p, -$n), cash_line($to, $p, $n)]);
+        $eid = post_entry(today(), "Merge {$from['name']} into {$to['name']}", 'transfer', $tid, $lines);
         update('transfers', ['entry_id' => $eid], $tid);
     }
     update('gl_accounts', ['active' => 0], (int)$from['id']);
