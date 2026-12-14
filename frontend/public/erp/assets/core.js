@@ -23,6 +23,7 @@ const curOpts = () => (M().currencies || []).map(c => [c.code, c.code + ' - ' + 
 const accOpts = () => (M().accounts || []).map(a => [a.id, a.name + ' (' + a.currency + ')']);
 const rateOf = c => { const x = (M().currencies || []).find(k => k.code === c); return x && x.rate ? x.rate : ''; };
 const accCur = id => { const a = (M().accounts || []).find(k => String(k.id) === String(id)); return a ? a.currency : 'PKR'; };
+const mainAcc = () => { const A = M().accounts || []; return A.find(a => a.kind === 'bank' && a.currency === 'PKR') || A.find(a => a.currency === 'PKR') || A[0] || {}; };
 const METHODS = ['Bank transfer', 'Cash', 'Wise', 'Payoneer', 'Card', 'Cheque', 'JazzCash / Easypaisa', 'Other'].map(m => [m, m]);
 
 /* ---------- API ---------- */

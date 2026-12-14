@@ -50,15 +50,14 @@ F.invoice = (pre = {}) => {
 
 F.pay = inv => {
   const bal = (num(inv.total) - num(inv.paid)).toFixed(2), ic = inv.currency;
-  formModal({ title: `Record payment: ${inv.number}`, note: `Balance due: <b>${money(bal, ic)}</b>. Partial payments are fine.`, fields: [
+  formModal({ title: `Record payment: ${inv.number}`, note: `Balance due: <b>${money(bal, ic)}</b>. Partial payments are fine. The money is added to <b>${esc(mainAcc().name || 'the bank account')}</b>.`, fields: [
     { k: 'mode', label: 'How much did they pay?', t: 'select', value: 'full', options: [['full', 'Full remaining amount: ' + money(bal, ic)], ['part', 'Part payment (I will type the amount)']], onChange: v => ({ amount: v.mode === 'full' ? bal : '' }) },
     { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1, dynLabel: v => v.mode === 'part' ? `Part amount received now (${ic})` : `Amount received (${ic})` }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' },
-    { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
-    { k: 'received_native', label: 'Amount that arrived', t: 'number', showIf: v => accCur(v.account_id) !== ic, dynLabel: v => `Amount that arrived in the account (${accCur(v.account_id)})`, hint: 'After conversion and bank or platform fees.' },
-    fxField(v => accCur(v.account_id), 'Today\'s rate for this account currency. Any difference from the invoice rate is booked as exchange gain or loss.'),
-    { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'method', label: 'Method', t: 'select', blank: 'Not set', options: METHODS }, { k: 'reference', label: 'Reference / transaction ID' }],
-    values: { fx_rate: rateOf(accCur((M().accounts || [{}])[0].id)) },
-    submit: async v => { await api.post('invoices.pay', { ...v, invoice_id: inv.id }); toast('Payment recorded.'); await E.refresh(); return () => F.invoiceView(inv.id); } });
+    { k: 'received_native', label: `Amount that arrived in the bank (${mainAcc().currency || 'PKR'})`, t: 'number', showIf: () => (mainAcc().currency || 'PKR') !== ic, hint: 'After conversion and bank or platform fees.' },
+    fxField(() => mainAcc().currency || 'PKR', 'Today\'s rate for the bank account currency.'),
+    { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'reference', label: 'Reference / transaction ID' }],
+    values: { fx_rate: rateOf(mainAcc().currency || 'PKR') },
+    submit: async v => { await api.post('invoices.pay', { ...v, invoice_id: inv.id, account_id: mainAcc().id, method: 'Bank transfer' }); toast('Payment recorded.'); await E.refresh(); return () => F.invoiceView(inv.id); } });
 };
 
 F.invoiceDoc = d => {
@@ -139,7 +138,7 @@ E.pages.accounts = { title: 'Accounts & Cash', perm: 'accounts', async render(el
     tr: () => formModal({ title: 'Transfer between accounts', fields: [{ k: 'from_account', label: 'From', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.from_account)) }) }, { k: 'to_account', label: 'To', t: 'select', options: accOpts(), req: 1 },
       { k: 'from_native', label: 'Amount sent', t: 'number', req: 1, dynLabel: v => `Amount sent (${accCur(v.from_account)})` }, { k: 'to_native', label: 'Amount received', t: 'number', showIf: v => accCur(v.from_account) !== accCur(v.to_account), dynLabel: v => `Amount received (${accCur(v.to_account)})` },
       fxField(v => accCur(v.from_account)), { k: 'fee_pkr', label: 'Bank / platform fee (PKR)', t: 'number' }, { k: 't_date', label: 'Date', t: 'date', value: today(), req: 1 }, { k: 'note', label: 'Note' }],
-      values: { fx_rate: rateOf(accCur((M().accounts || [{}])[0].id)) }, submit: async v => { await api.post('accounts.transfer', v); toast('Transfer recorded.'); E.refresh(); } }),
+      values: { fx_rate: rateOf(mainAcc().currency || 'PKR') }, submit: async v => { await api.post('accounts.transfer', v); toast('Transfer recorded.'); E.refresh(); } }),
     trvoid: id => doAct('Void this transfer?', 'accounts.transfer_void', { id }, { danger: true, ok: 'Void transfer' }),
     reval: id => { const a = byId(id); formModal({ title: 'Revalue ' + a.name, note: `Holds ${money(a.native_balance, a.currency)}, booked at ${money(a.book_pkr)}. Enter today's rate to book the exchange gain or loss.`, fields: [{ k: 'fx_rate', label: `Rate today (PKR for 1 ${a.currency})`, t: 'number', req: 1, value: a.rate || '' }, { k: 'date', label: 'Date', t: 'date', value: today() }],
       submit: async v => { const r = await api.post('accounts.revalue', { ...v, account_id: id }); toast(num(r.diff) ? 'Exchange difference booked: ' + money(r.diff) : 'No difference to book.'); E.refresh(); } }); },
@@ -179,18 +178,18 @@ E.pages.expenses = { title: 'Expenses', perm: 'expenses|expenses.submit', async 
     const pkr = (M().accounts || []).filter(a => a.currency === 'PKR'), bal = id => accs.find(a => String(a.id) === String(id));
     let lastAcc = ''; try { lastAcc = localStorage.getItem('dsx_qacc') || ''; } catch (e) { /* private mode */ }
     const q = st.quick = st.quick || { cat: '' };
-    $('#quick').innerHTML = `<h3>Quick expense</h3><p class="sub">Pick what it was for, type the amount and press Add. It is recorded as paid and taken out of the account straight away.</p><div class="pad">
+    $('#quick').innerHTML = `<h3>Quick expense</h3><p class="sub">Pick what it was for, type the amount and press Add. It is recorded as paid and taken out of ${esc(mainAcc().name || 'the bank account')} straight away.</p><div class="pad">
       <div class="chips mb">${(M().categories || []).map(c => `<button type="button" class="chip${String(q.cat) === String(c.id) ? ' on' : ''}" data-act="qcat" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
       <form class="qrow" id="qf"><label class="fld"><span>Amount (Rs)</span><input name="amount" inputmode="decimal" autocomplete="off" required></label>
-        <label class="fld"><span>Paid from</span><select name="account" required>${pkr.map(a => `<option value="${esc(a.id)}"${String(a.id) === lastAcc ? ' selected' : ''}>${esc(a.name)}${bal(a.id) ? ' (' + money(bal(a.id).native_balance) + ')' : ''}</option>`).join('')}</select></label>
+        
         <label class="fld"><span>Date</span><input type="date" name="date" value="${today()}" required></label><label class="fld grow"><span>Note (optional)</span><input name="note" maxlength="150" autocomplete="off"></label>
         <button class="btn" type="submit">Add</button></form>
       ${accs.length ? `<div class="qbal"><span>Total in accounts <b>${money(accs.reduce((s, a) => s + num(a.value_pkr), 0))}</b></span>${accs.map(a => `<span>${esc(a.name)} <b>${money(a.native_balance, a.currency)}</b></span>`).join('')}</div>` : ''}</div>`;
     $('#qf').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), cat = (M().categories || []).find(c => String(c.id) === String(q.cat));
       if (!cat) return toast('Choose what the expense was for.', true); if (!(num(v.amount) > 0)) return toast('Enter the amount.', true);
       const btn = $('button', f); btn.disabled = true;
-      try { await api.post('expenses.save', { title: v.note.trim() || cat.name, category_id: cat.id, amount: v.amount, currency: 'PKR', expense_date: v.date, approve: 1, pay_account_id: v.account, method: 'Quick expense' });
-        try { localStorage.setItem('dsx_qacc', v.account); } catch (x) { /* private mode */ } toast(`${cat.name}: ${money(v.amount)} added and paid.`); E.refresh(); }
+      try { await api.post('expenses.save', { title: v.note.trim() || cat.name, category_id: cat.id, amount: v.amount, currency: 'PKR', expense_date: v.date, approve: 1, pay_account_id: mainAcc().id, method: 'Bank transfer' });
+        toast(`${cat.name}: ${money(v.amount)} added and paid.`); E.refresh(); }
       catch (x) { toast(x.message, true); btn.disabled = false; } });
   }
   const draw = listCard($('#list'), { rows: pick(st.tab), empty: 'No expenses here.', cols: [{ k: 'expense_date', label: 'Date', t: 'date' }, { k: 'title', label: 'Title', f: r => `<b>${esc(r.title)}</b>${r.project ? `<br><span class="muted small">${esc(r.project)}</span>` : ''}` }, { k: 'category', label: 'Category' },
@@ -243,15 +242,14 @@ E.pages.invoices = { title: 'Invoices & Payments', perm: 'invoices', async rende
 
 /* ---------- payments due: who still owes, per project ---------- */
 F.receive = r => { const ic = r.currency, bal = num(r.balance).toFixed(2), who = r.client + (r.project ? ' / ' + r.project : '');
-  formModal({ title: 'Receive payment: ' + who, note: `Still pending: <b>${money(bal, ic)}</b>. Enter what you actually received; a part payment is fine and the rest stays pending. The money is added to the account you choose.`, fields: [
+  formModal({ title: 'Receive payment: ' + who, note: `Still pending: <b>${money(bal, ic)}</b>. Enter what you actually received; a part payment is fine and the rest stays pending. The money is added to <b>${esc(mainAcc().name || 'the bank account')}</b>.`, fields: [
     { k: 'mode', label: 'How much did they pay?', t: 'select', value: 'full', options: [['full', 'Full remaining amount: ' + money(bal, ic)], ['part', 'Part payment (I will type the amount)']], onChange: v => ({ amount: v.mode === 'full' ? bal : '' }) },
     { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1, dynLabel: v => v.mode === 'part' ? `Part amount received now (${ic})` : `Amount received (${ic})`, hint: 'For a part payment type only what came in. The rest stays pending under the same due date.' },
-    { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
-    { k: 'received_native', label: 'Amount that arrived', t: 'number', showIf: v => accCur(v.account_id) !== ic, dynLabel: v => `Amount that arrived in the account (${accCur(v.account_id)})`, hint: 'After conversion and bank or platform fees.' },
-    fxField(v => accCur(v.account_id), 'Today\'s rate for this account currency.'),
-    { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'method', label: 'Method', t: 'select', blank: 'Not set', options: METHODS }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' }, { k: 'reference', label: 'Reference / transaction ID' }],
-    values: { fx_rate: rateOf(accCur((M().accounts || [{}])[0].id)) },
-    submit: async v => { const x = await api.post('due.receive', { ...v, client_id: r.client_id, project_id: r.project_id || '', currency: ic }); toast(x.remaining > 0.004 ? `Payment recorded. ${money(x.remaining, ic)} still pending.` : 'Payment recorded. Fully paid.'); E.refresh(); } });
+    { k: 'received_native', label: `Amount that arrived in the bank (${mainAcc().currency || 'PKR'})`, t: 'number', showIf: () => (mainAcc().currency || 'PKR') !== ic, hint: 'After conversion and bank or platform fees.' },
+    fxField(() => mainAcc().currency || 'PKR', 'Today\'s rate for the bank account currency.'),
+    { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' }, { k: 'reference', label: 'Reference / transaction ID' }],
+    values: { fx_rate: rateOf(mainAcc().currency || 'PKR') },
+    submit: async v => { const x = await api.post('due.receive', { ...v, account_id: mainAcc().id, method: 'Bank transfer', client_id: r.client_id, project_id: r.project_id || '', currency: ic }); toast(x.remaining > 0.004 ? `Payment recorded. ${money(x.remaining, ic)} still pending.` : 'Payment recorded. Fully paid.'); E.refresh(); } });
 };
 E.pages.due = { title: 'Payments Due', perm: 'invoices', async render(el) {
   const st = E.S.due = E.S.due || { tab: 'open' }, rows = await api.get('due.list'), td = today(), day = 864e5;
