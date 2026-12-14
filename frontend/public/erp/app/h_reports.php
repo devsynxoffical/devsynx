@@ -85,7 +85,7 @@ rd('analytics.get', function () {
         'by_client' => rows("SELECT c.name, SUM(l.credit-l.debit) v" . JL . "JOIN clients c ON c.id=l.client_id WHERE a.type='income' AND a.subtype<>'fx' AND e.entry_date BETWEEN ? AND ? GROUP BY c.id HAVING v<>0 ORDER BY v DESC LIMIT 10", [$from, $to]),
         'by_category' => rows("SELECT a.name, SUM(l.debit-l.credit) v" . JL . "WHERE a.type='expense' AND e.entry_date BETWEEN ? AND ? GROUP BY a.id HAVING v<>0 ORDER BY v DESC", [$from, $to]),
         'by_currency' => rows("SELECT i.currency name, SUM(i.total*i.fx_rate) v, SUM(i.total) native FROM invoices i WHERE i.status IN " . INV_LIVE . " AND i.issue_date BETWEEN ? AND ? GROUP BY i.currency ORDER BY v DESC", [$from, $to]),
-        'by_service' => rows("SELECT COALESCE(NULLIF(p.service,''),'Not set') name, SUM(i.total*i.fx_rate) v FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN " . INV_LIVE . " AND i.issue_date BETWEEN ? AND ? GROUP BY name ORDER BY v DESC LIMIT 10", [$from, $to]),
+        'by_service' => rows("SELECT COALESCE(NULLIF(p.service,''),'Not set') name, SUM(i.total*i.fx_rate) v FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN " . INV_LIVE . " AND i.issue_date BETWEEN ? AND ? GROUP BY COALESCE(NULLIF(p.service,''),'Not set') ORDER BY v DESC LIMIT 10", [$from, $to]),
         'by_method' => rows("SELECT COALESCE(NULLIF(pm.method,''),'Not set') name, SUM(pm.amount*i.fx_rate) v FROM payments pm JOIN invoices i ON i.id=pm.invoice_id WHERE pm.is_void=0 AND pm.pay_date BETWEEN ? AND ? GROUP BY name ORDER BY v DESC", [$from, $to])];
 });
 
