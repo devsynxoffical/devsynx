@@ -203,6 +203,17 @@ wr('accounts.opening', function () {
     opening_post(i('account_id', true), $amt, d('date') ?? today());
     return ['posted' => true];
 });
+wr('accounts.setbalance', function () {
+    // The owner types the real balance; the difference is posted as an adjustment so the history stays intact.
+    need('accounts'); $id = i('account_id', true); $a = cash_acc_any($id); $new = n('balance', true); $date = d('date') ?? today();
+    if ($new < 0) fail('The balance cannot be below zero.');
+    $cur = (float)val("SELECT COALESCE(SUM(l.native),0) FROM journal_lines l JOIN journal_entries e ON e.id=l.entry_id WHERE l.account_id=?", [$id]);
+    $diff = r2($new - $cur); if (abs($diff) < 0.005) fail('That is already the balance.');
+    $pkr = r2($diff * rate_in($a['currency'], $date));
+    $eid = post_entry($date, "Balance correction: {$a['name']}", 'opening', $id, [cash_line($a, $pkr, $diff), ['acc' => acc_by_code('3100'), 'cr' => $pkr]]);
+    audit('update', 'account_balance', $eid, ['balance' => $cur], ['account' => $a['name'], 'balance' => $new, 'currency' => $a['currency']]);
+    return ['old' => $cur, 'new' => $new, 'change' => $diff];
+});
 rd('accounts.statement', function () {
     need('accounts'); $id = i('id', true); $a = cash_acc_any($id);
     $from = d('from') ?? date('Y-m-01'); $to = d('to') ?? today();
