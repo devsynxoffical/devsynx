@@ -581,3 +581,31 @@ wr('import.staff', function () {
     audit('import', 'employees', null, null, array_diff_key($out, ['skipped' => 1]));
     return $out;
 });
+
+/* Payments due: who still owes money, per client and project, without dealing with individual invoices. */
+rd('due.list', function () {
+    need('invoices');
+    return rows("SELECT c.id client_id, c.name client, p.id project_id, p.name project, p.status project_status, p.billing, i.currency,
+            SUM(i.total) total, SUM(i.paid) paid, SUM(i.total-i.paid) balance, ROUND(SUM((i.total-i.paid)*i.fx_rate),2) balance_pkr,
+            MIN(CASE WHEN i.status<>'paid' THEN i.due_date END) next_due, MAX(CASE WHEN i.status<>'paid' THEN i.due_date END) last_due, SUM(i.status<>'paid') open_count
+        FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id
+        WHERE i.status IN ('issued','partial','paid') GROUP BY c.id, c.name, p.id, p.name, p.status, p.billing, i.currency HAVING SUM(i.total-i.paid) > 0.004 ORDER BY next_due, client");
+});
+wr('due.receive', function () {
+    need('invoices'); $cid = i('client_id', true); $pid = i('project_id'); $cur = cur(); $date = d('pay_date') ?? today();
+    $amount = n('amount'); $wht = n('wht'); $settle = r2($amount + $wht); if ($amount < 0 || $wht < 0 || $settle <= 0) fail('Enter the amount received.');
+    $open = rows("SELECT id, total-paid due FROM invoices WHERE client_id=? AND project_id <=> ? AND currency=? AND status IN ('issued','partial') ORDER BY due_date, id FOR UPDATE", [$cid, $pid, $cur]);
+    $due = r2(array_sum(array_map(fn($v) => (float)$v['due'], $open)));
+    if (!$open) fail('Nothing is pending here.');
+    if ($settle > $due + 0.005) fail("This is more than the amount still pending ($cur " . number_format($due, 2) . ').');
+    $acc = i('account_id', true); $native = n('received_native'); $rate = n('fx_rate'); $method = sn('method', 40); $ref = sn('reference', 120);
+    $left = $settle; $aLeft = $amount; $wLeft = $wht; $nLeft = $native; $n = 0;
+    foreach ($open as $v) {
+        if ($left <= 0.004) break;
+        $share = min($left, r2((float)$v['due'])); $last = $share >= $left - 0.004; $f = $share / $settle;
+        $w = $last ? $wLeft : min($wLeft, r2($wht * $f)); $a = $last ? $aLeft : r2($share - $w); $nat = $last ? $nLeft : r2($native * $f);
+        invoice_pay((int)$v['id'], $date, $a, $w, $acc, $nat, $rate, $method, $ref);
+        $left = r2($left - $share); $aLeft = r2($aLeft - $a); $wLeft = r2($wLeft - $w); $nLeft = r2($nLeft - $nat); $n++;
+    }
+    return ['applied' => $n, 'remaining' => r2($due - $settle)];
+});

@@ -119,7 +119,7 @@ wr('projects.save', function () {
         'status' => opt('status', ['lead', 'active', 'on_hold', 'done', 'cancelled'], 'active'), 'currency' => cur(), 'agreed_amount' => n('agreed_amount'),
         'start_date' => d('start_date'), 'end_date' => d('end_date'), 'manager_user_id' => i('manager_user_id'), 'lead_by' => sn('lead_by', 120),
         'billing' => $billing, 'monthly_amount' => $billing === 'monthly' ? n('monthly_amount') : 0, 'bill_from' => $billing === 'monthly' ? $from : null,
-        'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'notes' => sn('notes', 2000)];
+        'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'pay_due' => $billing === 'fixed' ? d('pay_due') : null, 'notes' => sn('notes', 2000)];
     $was = i('id') ? row("SELECT billing, agreed_amount FROM projects WHERE id=?", [i('id')]) : null; $inv = null;
     if ($was && $was['billing'] === 'fixed' && $billing === 'fixed' && $d['agreed_amount'] > 0) {
         // The agreed price changed: keep the project's single full-amount invoice in step with it.
@@ -134,6 +134,16 @@ wr('projects.save', function () {
     if (is_array(in('members'))) {
         q("DELETE FROM project_members WHERE project_id=?", [$id]);
         foreach (array_unique(array_map('intval', in('members'))) as $e) if ($e > 0) q("INSERT IGNORE INTO project_members (project_id,employee_id) VALUES (?,?)", [$id, $e]);
+    }
+    if ($billing === 'fixed' && $d['client_id'] && can('invoices')) {
+        // No separate invoicing step: an active fixed-price project is owed its agreed amount straight away.
+        $live = rows("SELECT id, issue_date FROM invoices WHERE project_id=? AND status IN ('issued','partial','paid')", [$id]);
+        if (!$live && $d['agreed_amount'] > 0 && in_array($d['status'], ['active', 'on_hold', 'done'], true)) {
+            $date = $d['start_date'] && $d['start_date'] <= today() ? $d['start_date'] : today(); $rate = latest_rate($d['currency'], $date);
+            if (!$rate) fail("Add an exchange rate for {$d['currency']} under Settings first.");
+            invoice_create((int)$d['client_id'], $id, $date, $d['pay_due'] && $d['pay_due'] >= $date ? $d['pay_due'] : null, $d['currency'], $rate, [['description' => $d['name'], 'qty' => 1, 'unit_price' => $d['agreed_amount']]], null, true);
+            $inv = 'The agreed amount was added to Payments Due.';
+        } elseif (count($live) === 1 && $d['pay_due']) q("UPDATE invoices SET due_date=? WHERE id=? AND status IN ('issued','partial')", [max($d['pay_due'], $live[0]['issue_date']), $live[0]['id']]);
     }
     $sync = $billing === 'monthly' ? retainers_sync($id) : null;
     return ['id' => $id, 'sync' => $sync, 'invoice_note' => $inv];

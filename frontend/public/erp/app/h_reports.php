@@ -36,9 +36,9 @@ function alerts(): array {
     $a = [];
     if (can('invoices')) {
         $r = row("SELECT COUNT(*) c, COALESCE(SUM((total-paid)*fx_rate),0) v FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN ('issued','partial') AND i.due_date < CURDATE() AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')");
-        if ($r['c']) $a[] = ['level' => 'bad', 'text' => "{$r['c']} invoice(s) are overdue, PKR " . number_format((float)$r['v']) . ' outstanding', 'link' => 'invoices'];
+        if ($r['c']) $a[] = ['level' => 'bad', 'text' => "{$r['c']} payment(s) from clients are overdue, PKR " . number_format((float)$r['v']) . ' pending', 'link' => 'due'];
         $r = row("SELECT COUNT(*) c FROM invoices WHERE status IN ('issued','partial') AND due_date BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY");
-        if ($r['c']) $a[] = ['level' => 'warn', 'text' => "{$r['c']} invoice(s) fall due within 7 days", 'link' => 'invoices'];
+        if ($r['c']) $a[] = ['level' => 'warn', 'text' => "{$r['c']} client payment(s) fall due within 7 days", 'link' => 'due'];
     }
     if (can('subscriptions')) {
         $r = row("SELECT SUM(next_due < CURDATE()) late, SUM(next_due BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY) soon FROM subscriptions WHERE active=1");

@@ -99,10 +99,10 @@ E.pages.dashboard = { title: 'Dashboard', perm: 'dashboard', async render(el) {
     <div class="grid g21 mb"><div class="card"><h3>Revenue vs expenses</h3><p class="sub">Last 12 months, accrual basis</p><div class="pad">${barChart(d.series, [{ k: 'income', label: 'Revenue', c: 'c-teal' }, { k: 'expense', label: 'Expenses', c: 'c-gold' }])}</div></div>
       <div class="card"><h3>Account balances</h3><div class="pad">${d.accounts.map(a => `<div class="hb"><span>${esc(a.name)}</span><span></span><b>${money(a.native_balance, a.currency)}</b></div>`).join('')}<p class="muted small">Year to date profit: <b class="${d.ytd.profit < 0 ? 'neg' : 'pos'}">${money(d.ytd.profit)}</b></p></div></div></div>
     <div class="grid g3"><div class="card"><h3>Top expenses this month</h3><div class="pad">${hbars(d.top_expenses, 'c-gold')}</div></div>
-      <div class="card"><h3>Invoices awaiting payment</h3>${table([{ k: 'number', label: 'Invoice', f: r => link('inv', r.id, r.number) }, { k: 'client', label: 'Client' }, { k: 'due_date', label: 'Due', f: r => ['paused', 'pcancel'].includes(invView(r)) ? invBadge(r) : `<span class="${r.due_date < today() ? 'neg' : ''}">${fdate(r.due_date)}</span>` }, { k: 'balance', label: 'Balance', t: 'money', cur: r => r.currency }], d.open_invoices, { empty: 'No unpaid invoices.' })}</div>
+      <div class="card"><h3>Who still has to pay</h3>${table([{ k: 'client', label: 'Client', f: r => link('inv', r.id, r.client) }, { k: 'due_date', label: 'Due', f: r => ['paused', 'pcancel'].includes(invView(r)) ? invBadge(r) : `<span class="${r.due_date < today() ? 'neg' : ''}">${fdate(r.due_date)}</span>` }, { k: 'balance', label: 'Balance', t: 'money', cur: r => r.currency }], d.open_invoices, { empty: 'Nobody owes you anything right now.' })}</div>
       <div class="card"><h3>Recent activity</h3>${table([{ k: 'entry_date', label: 'Date', t: 'date' }, { k: 'memo', label: 'Entry' }, { k: 'amount', label: 'PKR', t: 'money' }], d.recent, { empty: 'No transactions yet.' })}</div></div>`;
   $('#dp').addEventListener('change', e => { if (e.target.value) { E.S.dashP = e.target.value; E.refresh(); } });
-  E.acts = { qinc: F.income, qexp: () => F.expense(), qemp: () => F.employee(), qpay: () => E.go('invoices'), inv: F.invoiceView };
+  E.acts = { qinc: F.income, qexp: () => F.expense(), qemp: () => F.employee(), qpay: () => E.go('due'), inv: F.invoiceView };
 } };
 
 E.pages.analytics = { title: 'Analytics', perm: 'analytics', async render(el) {
@@ -153,7 +153,7 @@ E.pages.accounts = { title: 'Accounts & Cash', perm: 'accounts', async render(el
 E.pages.revenue = { title: 'Revenue & Income', perm: 'revenue', async render(el) {
   const st = E.S.rv = E.S.rv || { from: yearStart(), to: today() }, [d, t] = await Promise.all([api.get('payments.list', st), api.get('analytics.get', st)]);
   const live = d.payments.filter(p => !num(p.is_void)), recv = live.reduce((s, p) => s + num(p.received_native) * num(p.account_rate), 0) + d.incomes.filter(i => !num(i.is_void)).reduce((s, i) => s + num(i.amount_pkr), 0);
-  el.innerHTML = rangeBar(st, `<span class="sp"></span>${can('invoices') ? '<a class="btn alt" href="#/invoices">Invoices</a>' : ''}<button class="btn" data-act="inc">Add income</button>`) +
+  el.innerHTML = rangeBar(st, `<span class="sp"></span>${can('invoices') ? '<a class="btn alt" href="#/due">Payments due</a>' : ''}<button class="btn" data-act="inc">Add income</button>`) +
     `<div class="grid g3 mb">${stat('Revenue recognised', money(t.totals.income), 'Accrual: counted when invoiced')}${stat('Money received', money(recv), 'Cash: counted when it arrives', 'good')}${stat('Difference', money(t.totals.income - recv), 'Mostly unpaid invoices', 'gold')}</div>
     <div class="card mb"><h3>Client payments</h3>${table([{ k: 'pay_date', label: 'Date', t: 'date' }, { k: 'client', label: 'Client' }, { k: 'number', label: 'Invoice', f: r => link('inv', r.invoice_id, r.number) }, { k: 'amount', label: 'Received', t: 'money', cur: r => r.currency }, { k: 'wht', label: 'Tax withheld', f: r => num(r.wht) ? money(r.wht, r.currency) : '', t: 'money' },
       { k: 'account', label: 'Account' }, { k: 'method', label: 'Method' }, { k: 'rate', label: 'Rate', f: r => r.currency === 'PKR' ? '' : fmt(r.account_rate, 4), t: 'money' }], d.payments, { empty: 'No client payments in this period.', rowClass: r => num(r.is_void) ? 'void' : '' })}</div>
@@ -238,6 +238,36 @@ E.pages.invoices = { title: 'Invoices & Payments', perm: 'invoices', async rende
         fields: [{ k: 'status', label: 'Project is', t: 'select', req: 1, w: 'full', value: cur === 'on_hold' || cur === 'cancelled' ? 'active' : 'on_hold', options: [['active', 'Active (running normally)'], ['on_hold', 'Paused'], ['cancelled', 'Cancelled']] }],
         submit: async v => { await api.post('projects.status', { id: r.project_id, status: v.status }); toast('Project status updated.'); E.refresh(); } }); }, pay: id => F.pay(rows.find(r => String(r.id) === String(id))),
     sync: async () => { try { const r = await api.post('retainers.sync'); toast(r.created ? r.created + ' monthly invoice(s) created.' : 'All monthly invoices are up to date.'); if (r.skipped.length) toast(r.skipped.join('; '), true); E.refresh(); } catch (e) { toast(e.message, true); } } };
+} };
+
+/* ---------- payments due: who still owes, per project ---------- */
+F.receive = r => { const ic = r.currency, bal = num(r.balance).toFixed(2), who = r.client + (r.project ? ' / ' + r.project : '');
+  formModal({ title: 'Receive payment: ' + who, note: `Still pending: <b>${money(bal, ic)}</b>. Enter what you actually received; a part payment is fine and the rest stays pending. The money is added to the account you choose.`, fields: [
+    { k: 'amount', label: `Amount received (${ic})`, t: 'number', value: bal, req: 1 }, { k: 'account_id', label: 'Received in account', t: 'select', options: accOpts(), req: 1, onChange: v => ({ fx_rate: rateOf(accCur(v.account_id)) }) },
+    { k: 'received_native', label: 'Amount that arrived', t: 'number', showIf: v => accCur(v.account_id) !== ic, dynLabel: v => `Amount that arrived in the account (${accCur(v.account_id)})`, hint: 'After conversion and bank or platform fees.' },
+    fxField(v => accCur(v.account_id), 'Today\'s rate for this account currency.'),
+    { k: 'pay_date', label: 'Date received', t: 'date', value: today(), req: 1 }, { k: 'method', label: 'Method', t: 'select', blank: 'Not set', options: METHODS }, { k: 'wht', label: `Tax withheld by client (${ic})`, t: 'number', hint: 'Leave empty if the client did not deduct tax.' }, { k: 'reference', label: 'Reference / transaction ID' }],
+    values: { fx_rate: rateOf(accCur((M().accounts || [{}])[0].id)) },
+    submit: async v => { const x = await api.post('due.receive', { ...v, client_id: r.client_id, project_id: r.project_id || '', currency: ic }); toast(x.remaining > 0.004 ? `Payment recorded. ${money(x.remaining, ic)} still pending.` : 'Payment recorded. Fully paid.'); E.refresh(); } });
+};
+E.pages.due = { title: 'Payments Due', perm: 'invoices', async render(el) {
+  const st = E.S.due = E.S.due || { tab: 'open' }, rows = await api.get('due.list'), td = today(), day = 864e5;
+  rows.forEach((r, i) => { r.id = i; r.held = ['on_hold', 'cancelled'].includes(r.project_status); r.days = r.next_due ? Math.round((new Date(r.next_due) - new Date(td)) / day) : null;
+    r.view = r.project_status === 'on_hold' ? 'paused' : r.project_status === 'cancelled' ? 'pcancel' : r.days != null && r.days < 0 ? 'overdue' : 'pending'; });
+  const pick = t => rows.filter(r => t === 'held' ? r.held : t === 'overdue' ? r.view === 'overdue' : !r.held), open = pick('open'), over = pick('overdue'), held = pick('held'), sum = l => l.reduce((s, r) => s + num(r.balance_pkr), 0);
+  const tabs = [['open', 'To receive'], ['overdue', 'Overdue'], ['held', 'Paused / cancelled']];
+  el.innerHTML = `<div class="bar"><input type="search" id="q" placeholder="Search client or project"><span class="sp"></span><a class="btn alt" href="#/invoices">Detailed records</a><a class="btn" href="#/projects">Add a project</a></div>
+    <div class="grid g3 mb">${stat('Still to receive', money(sum(open)), new Set(open.map(r => r.client_id)).size + ' client(s) on ' + open.length + ' project(s)', 'gold')}${stat('Overdue', money(sum(over)), over.length + ' past their due date', 'bad')}${stat('Paused or cancelled', money(sum(held)), held.length ? held.length + ' project(s), not counted above' : 'None')}</div>
+    <div class="tabs">${tabs.map(t => `<button data-act="tab" data-id="${t[0]}" class="${st.tab === t[0] ? 'on' : ''}">${t[1]} (${pick(t[0]).length})</button>`).join('')}</div><div class="card" id="list"></div>`;
+  const draw = listCard($('#list'), { rows: pick(st.tab), empty: 'Nothing here. Nobody owes you anything in this list.', cols: [{ k: 'client', label: 'Client', f: r => `<b>${esc(r.client)}</b>` }, { k: 'project', label: 'Project', f: r => r.project ? link('proj', r.project_id, r.project) + (r.billing === 'monthly' ? ' ' + badge('monthly', num(r.open_count) + ' month(s) unpaid') : '') : '<span class="muted">No project</span>' },
+    { k: 'balance', label: 'Remaining', f: r => `<b class="neg">${money(r.balance, r.currency)}</b><br><span class="muted small">of ${money(r.total, r.currency)}${num(r.paid) > 0 ? ', received ' + money(r.paid, r.currency) : ''}</span>`, t: 'money' },
+    { k: 'next_due', label: 'Due', f: r => `<span class="nw">${fdate(r.next_due)}</span>` + (r.last_due && r.last_due !== r.next_due ? ` <span class="muted small nw">to ${fdate(r.last_due)}</span>` : '') + '<br>' + (r.view === 'paused' ? badge('paused', 'project paused') : r.view === 'pcancel' ? badge('pcancel', 'project cancelled') : r.view === 'overdue' ? badge('overdue', `overdue ${-r.days} day(s)`) : badge(r.days <= 7 ? 'warn' : 'info', r.days === 0 ? 'due today' : `due in ${r.days} day(s)`)) }],
+    actions: r => [r.project_id && ['hold', r.held ? (r.view === 'paused' ? 'Resume' : 'Reopen') : 'Pause / cancel'], ['pay', 'Receive payment', 'go']] });
+  $('#q').addEventListener('input', e => draw(e.target.value.toLowerCase()));
+  E.acts = { tab: id => { st.tab = id; E.refresh(); }, proj: id => E.go('projects/' + id), pay: i => F.receive(rows[i]),
+    hold: i => { const r = rows[i], cur = r.project_status; formModal({ title: 'Project status: ' + r.project, size: 'narrow', note: `Still pending: <b>${money(r.balance, r.currency)}</b>. A paused or cancelled project keeps this amount on record but it is not counted as overdue, and monthly billing stops.`,
+      fields: [{ k: 'status', label: 'Project is', t: 'select', req: 1, w: 'full', value: r.held ? 'active' : 'on_hold', options: [['active', 'Active (running normally)'], ['on_hold', 'Paused'], ['cancelled', 'Cancelled']] }],
+      submit: async v => { await api.post('projects.status', { id: r.project_id, status: v.status }); toast('Project status updated.'); E.refresh(); } }); } };
 } };
 
 /* ---------- recurring payments and subscriptions ---------- */

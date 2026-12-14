@@ -2,7 +2,7 @@
 declare(strict_types=1);
 defined('ERP') or exit;
 
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 
 function schema_sql(): array {
     $M = 'DECIMAL(18,2) NOT NULL DEFAULT 0';
@@ -45,7 +45,7 @@ function schema_sql(): array {
         changed_by INT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY (employee_id)) $E",
     "CREATE TABLE IF NOT EXISTS projects (id INT AUTO_INCREMENT PRIMARY KEY, client_id INT NULL, name VARCHAR(160) NOT NULL, service VARCHAR(120) NULL,
         status VARCHAR(20) NOT NULL DEFAULT 'active', currency CHAR(3) NOT NULL DEFAULT 'PKR', agreed_amount $M, start_date DATE NULL, end_date DATE NULL,
-        manager_user_id INT NULL, lead_by VARCHAR(120) NULL, billing VARCHAR(10) NOT NULL DEFAULT 'fixed', monthly_amount $M, bill_from DATE NULL, bill_to DATE NULL, bill_timing VARCHAR(10) NOT NULL DEFAULT 'advance',
+        manager_user_id INT NULL, lead_by VARCHAR(120) NULL, billing VARCHAR(10) NOT NULL DEFAULT 'fixed', monthly_amount $M, bill_from DATE NULL, bill_to DATE NULL, bill_timing VARCHAR(10) NOT NULL DEFAULT 'advance', pay_due DATE NULL,
         notes TEXT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY (client_id)) $E",
     "CREATE TABLE IF NOT EXISTS project_members (project_id INT NOT NULL, employee_id INT NOT NULL, PRIMARY KEY (project_id, employee_id)) $E",
     "CREATE TABLE IF NOT EXISTS project_labour (id INT AUTO_INCREMENT PRIMARY KEY, project_id INT NOT NULL, employee_id INT NULL, work_date DATE NOT NULL, amount $M,
@@ -127,6 +127,7 @@ function migrate(): void {
     foreach (schema_sql() as $sql) db()->exec($sql);
     $old = (int)setting('schema_version', '0');
     if (!db()->query("SHOW COLUMNS FROM projects LIKE 'bill_timing'")->fetch()) db()->exec("ALTER TABLE projects ADD COLUMN bill_timing VARCHAR(10) NOT NULL DEFAULT 'advance' AFTER bill_to");
+    if (!db()->query("SHOW COLUMNS FROM projects LIKE 'pay_due'")->fetch()) db()->exec("ALTER TABLE projects ADD COLUMN pay_due DATE NULL AFTER bill_timing");
     if ($old === 1) {
         // Monthly projects used to bill by calendar month. Where the real start date is known, bill on that day of the month instead.
         db()->exec("UPDATE projects SET bill_timing='arrears', bill_from=start_date WHERE billing='monthly' AND bill_from IS NOT NULL AND DAY(bill_from)=1 AND start_date IS NOT NULL AND DAY(start_date)<>1
