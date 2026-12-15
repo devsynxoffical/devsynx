@@ -375,6 +375,8 @@ export const servicePageConfigs: GlobalConfig[] = [
       { href: "/usa/", label: "Software Development for US Companies" },
       { href: "/uk/", label: "Software Development UK" },
       { href: "/custom-software-development-company/", label: "Custom Software Development" },
+      { href: "/blog/offshore-vs-nearshore-vs-onshore-software-development/", label: "Offshore vs Nearshore vs Onshore Guide" },
+      { href: "/blog/how-to-manage-an-offshore-development-team/", label: "How to Manage an Offshore Team" },
     ],
     faqs: [
       { question: "What is offshore software development?", answer: "It means hiring a development team in another country to build or maintain your software, usually to reduce cost and add capacity. You keep control of the product, priorities and code while the team handles development." },

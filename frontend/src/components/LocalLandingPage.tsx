@@ -1,6 +1,7 @@
 import { SeoProof } from "@/components/seo-portfolio/SeoProof";
 import { Glyph, WhatsAppIcon } from "@/components/kit/Glyph";
 import Link from "next/link";
+import { sameCityServices } from "@/seo/cityClusters";
 import { clientProjects } from "@/data/clients";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/seo/metadata";
 import { pathToAbsoluteUrl } from "@/seo/priorityPages";
@@ -29,6 +30,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
     .map((id) => clientProjects.find((p) => p.id === id))
     .filter((p): p is (typeof clientProjects)[number] => Boolean(p));
 
+  const cityServices = sameCityServices(page.slug);
   const breadcrumbSchema = buildBreadcrumbSchema(page.breadcrumbs);
   const faqSchema = buildFaqSchema(page.faqs);
   const serviceSchema = {
@@ -226,6 +228,18 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
               ))}
             </div>
           </div>
+          {cityServices ? (
+            <p className="city-section__desc" style={{ marginTop: 24, textAlign: "center" }}>
+              More DEVSYNX services in {cityServices.city}:{" "}
+              {cityServices.links.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 ? (i === cityServices.links.length - 1 ? " and " : ", ") : ""}
+                  <Link href={l.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{l.label}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          ) : null}
           <div className="city-grid" style={{ marginTop: "32px" }}>
             {page.related.map((r) => (
               <Link href={r.href} className="city-card city-card__link" key={r.href} style={{ textDecoration: "none" }}>
