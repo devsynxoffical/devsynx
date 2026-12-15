@@ -36,9 +36,9 @@ function alerts(): array {
     $a = [];
     if (can('invoices')) {
         $r = row("SELECT COUNT(*) c, COALESCE(SUM((total-paid)*fx_rate),0) v FROM invoices i LEFT JOIN projects p ON p.id=i.project_id WHERE i.status IN ('issued','partial') AND i.due_date < CURDATE() AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')");
-        if ($r['c']) $a[] = ['level' => 'bad', 'text' => "{$r['c']} invoice(s) are overdue, PKR " . number_format((float)$r['v']) . ' outstanding', 'link' => 'invoices'];
+        if ($r['c']) $a[] = ['level' => 'bad', 'text' => "{$r['c']} payment(s) from clients are overdue, PKR " . number_format((float)$r['v']) . ' pending', 'link' => 'due'];
         $r = row("SELECT COUNT(*) c FROM invoices WHERE status IN ('issued','partial') AND due_date BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY");
-        if ($r['c']) $a[] = ['level' => 'warn', 'text' => "{$r['c']} invoice(s) fall due within 7 days", 'link' => 'invoices'];
+        if ($r['c']) $a[] = ['level' => 'warn', 'text' => "{$r['c']} client payment(s) fall due within 7 days", 'link' => 'due'];
     }
     if (can('subscriptions')) {
         $r = row("SELECT SUM(next_due < CURDATE()) late, SUM(next_due BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY) soon FROM subscriptions WHERE active=1");
@@ -69,7 +69,18 @@ rd('dashboard.get', function () {
     $m = pnl_totals($from, $to); $y = pnl_totals(substr($p, 0, 4) . '-01-01', $to);
     $start = date('Y-m-01', strtotime("$from -11 months"));
     $cash = cash_accounts();
-    return ['period' => $p, 'month' => $m, 'ytd' => $y,
+    // Salaries of the month that Payroll has not been run for yet, so they are not left out of the picture.
+    $staff = val("SELECT id FROM payroll_runs WHERE period=?", [$p]) || $p > date('Y-m') ? [] :
+        rows("SELECT name, salary FROM employees WHERE status IN ('active','on_leave') AND salary>0 AND (join_date IS NULL OR join_date<=?) AND (end_date IS NULL OR end_date>=?) ORDER BY name", [$to, $from]);
+    return ['period' => $p, 'month' => $m, 'ytd' => $y, 'total_revenue' => pnl_totals('2000-01-01', max($to, today()))['income'],
+        'salary_expected' => r2(array_sum(array_map(fn($e) => (float)$e['salary'], $staff))), 'salary_staff' => count($staff),
+        'expense_paid' => r2((float)val("SELECT COALESCE(SUM(amount_pkr),0) FROM expense_payments WHERE is_void=0 AND pay_date BETWEEN ? AND ?", [$from, $to])
+            + (float)val("SELECT COALESCE(SUM(amount),0) FROM payslip_payments WHERE is_void=0 AND pay_date BETWEEN ? AND ?", [$from, $to])
+            + (float)val("SELECT COALESCE(SUM(amount),0) FROM salary_advances WHERE is_void=0 AND adv_date BETWEEN ? AND ?", [$from, $to])),
+        'due_month' => (float)val("SELECT COALESCE(SUM((i.total-i.paid)*i.fx_rate),0) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
+            WHERE i.status IN ('issued','partial') AND i.due_date<=? AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')", [$to]),
+        'due_month_count' => (int)val("SELECT COUNT(DISTINCT i.client_id, COALESCE(i.project_id,0)) FROM invoices i LEFT JOIN projects p ON p.id=i.project_id
+            WHERE i.status IN ('issued','partial') AND i.due_date<=? AND COALESCE(p.status,'') NOT IN ('on_hold','cancelled')", [$to]),
         'receivables' => r2(account_balance('1100')), 'payables' => r2(-account_balance('2000')), 'salaries_payable' => r2(-account_balance('2100')),
         'cash_total' => r2(array_sum(array_column($cash, 'value_pkr'))), 'accounts' => $cash, 'series' => monthly_series($start, $to),
         'cash_in' => (float)val("SELECT COALESCE(SUM(l.debit),0)" . JL . "WHERE a.subtype='cash' AND e.source<>'transfer' AND e.entry_date BETWEEN ? AND ?", [$from, $to]),

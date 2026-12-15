@@ -108,6 +108,22 @@ function cycle_date(string $start, int $k): string {
 }
 /* Monthly projects: one invoice per month of service, counted from the exact billing start date.
    'advance' invoices on the day each month of service starts, 'arrears' on the day it completes. */
+// A fixed-price project is owed its agreed amount without a separate invoicing step.
+function project_due_ensure(int $pid, bool $strict = true, array $statuses = ['active', 'on_hold', 'done']): bool {
+    $p = row("SELECT id, client_id, name, status, currency, agreed_amount, start_date, pay_due, billing FROM projects WHERE id=?", [$pid]);
+    if (!$p || $p['billing'] !== 'fixed' || !$p['client_id'] || (float)$p['agreed_amount'] <= 0 || !in_array($p['status'], $statuses, true)) return false;
+    if (val("SELECT COUNT(*) FROM invoices WHERE project_id=? AND status IN ('issued','partial','paid')", [$pid])) return false;
+    $date = $p['start_date'] && $p['start_date'] <= today() ? $p['start_date'] : today(); $rate = latest_rate($p['currency'], $date);
+    if (!$rate) { if ($strict) fail("Add an exchange rate for {$p['currency']} under Settings first."); return false; }
+    invoice_create((int)$p['client_id'], $pid, $date, $p['pay_due'] && $p['pay_due'] >= $date ? $p['pay_due'] : null, $p['currency'], (float)$rate, [['description' => $p['name'], 'qty' => 1, 'unit_price' => (float)$p['agreed_amount']]], null, true);
+    return true;
+}
+function fixed_due_sync(): int {
+    $n = 0;
+    foreach (rows("SELECT p.id FROM projects p WHERE p.billing='fixed' AND p.client_id IS NOT NULL AND p.agreed_amount>0 AND p.status IN ('active','on_hold')
+        AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.project_id=p.id AND i.status IN ('issued','partial','paid'))") as $r) if (project_due_ensure((int)$r['id'], false)) $n++;
+    return $n;
+}
 function retainers_sync(?int $pid = null): array {
     $made = 0; $skipped = []; $today = today(); $fmt = fn($x) => date('j M Y', strtotime($x));
     $ps = rows("SELECT * FROM projects WHERE billing='monthly' AND monthly_amount>0 AND bill_from IS NOT NULL AND client_id IS NOT NULL" . ($pid ? " AND id=" . (int)$pid : ''));
@@ -191,7 +207,7 @@ wr('payments.void', function () {
     audit('void', 'payment', $p['id'], $p);
     return ['voided' => true];
 });
-wr('retainers.sync', function () { need('invoices'); return retainers_sync(); });
+wr('retainers.sync', function () { need('invoices'); fixed_due_sync(); return retainers_sync(); });
 rd('payments.list', function () {
     need('revenue'); $from = d('from') ?? date('Y-01-01'); $to = d('to') ?? today();
     return ['payments' => rows("SELECT pm.*, i.number, i.currency, c.name client, a.name account FROM payments pm JOIN invoices i ON i.id=pm.invoice_id JOIN clients c ON c.id=pm.client_id
@@ -580,4 +596,33 @@ wr('import.staff', function () {
     }
     audit('import', 'employees', null, null, array_diff_key($out, ['skipped' => 1]));
     return $out;
+});
+
+/* Payments due: who still owes money, per client and project, without dealing with individual invoices. */
+rd('due.list', function () {
+    need('invoices');
+    return rows("SELECT c.id client_id, c.name client, p.id project_id, p.name project, p.status project_status, p.billing, i.currency,
+            SUM(i.total) total, SUM(i.paid) paid, SUM(i.total-i.paid) balance, ROUND(SUM((i.total-i.paid)*i.fx_rate),2) balance_pkr,
+            MIN(CASE WHEN i.status<>'paid' THEN i.due_date END) next_due, MAX(CASE WHEN i.status<>'paid' THEN i.due_date END) last_due, SUM(i.status<>'paid') open_count
+        FROM invoices i JOIN clients c ON c.id=i.client_id LEFT JOIN projects p ON p.id=i.project_id
+        WHERE i.status IN ('issued','partial','paid') GROUP BY c.id, c.name, p.id, p.name, p.status, p.billing, i.currency HAVING SUM(i.total-i.paid) > 0.004 ORDER BY next_due, client");
+});
+wr('due.receive', function () {
+    need('invoices'); $cid = i('client_id', true); $pid = i('project_id'); $cur = cur(); $date = d('pay_date') ?? today();
+    $amount = n('amount'); $wht = n('wht'); $settle = r2($amount + $wht); if ($amount < 0 || $wht < 0 || $settle <= 0) fail('Enter the amount received.');
+    if ($pid) project_due_ensure($pid);
+    $open = rows("SELECT id, total-paid due FROM invoices WHERE client_id=? AND project_id <=> ? AND currency=? AND status IN ('issued','partial') ORDER BY due_date, id FOR UPDATE", [$cid, $pid, $cur]);
+    $due = r2(array_sum(array_map(fn($v) => (float)$v['due'], $open)));
+    if (!$open) fail('Nothing is pending here.');
+    if ($settle > $due + 0.005) fail("This is more than the amount still pending ($cur " . number_format($due, 2) . ').');
+    $acc = i('account_id', true); $native = n('received_native'); $rate = n('fx_rate'); $method = sn('method', 40); $ref = sn('reference', 120);
+    $left = $settle; $aLeft = $amount; $wLeft = $wht; $nLeft = $native; $n = 0;
+    foreach ($open as $v) {
+        if ($left <= 0.004) break;
+        $share = min($left, r2((float)$v['due'])); $last = $share >= $left - 0.004; $f = $share / $settle;
+        $w = $last ? $wLeft : min($wLeft, r2($wht * $f)); $a = $last ? $aLeft : r2($share - $w); $nat = $last ? $nLeft : r2($native * $f);
+        invoice_pay((int)$v['id'], $date, $a, $w, $acc, $nat, $rate, $method, $ref);
+        $left = r2($left - $share); $aLeft = r2($aLeft - $a); $wLeft = r2($wLeft - $w); $nLeft = r2($nLeft - $nat); $n++;
+    }
+    return ['applied' => $n, 'remaining' => r2($due - $settle)];
 });

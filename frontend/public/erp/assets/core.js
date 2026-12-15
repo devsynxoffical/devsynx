@@ -23,6 +23,7 @@ const curOpts = () => (M().currencies || []).map(c => [c.code, c.code + ' - ' + 
 const accOpts = () => (M().accounts || []).map(a => [a.id, a.name + ' (' + a.currency + ')']);
 const rateOf = c => { const x = (M().currencies || []).find(k => k.code === c); return x && x.rate ? x.rate : ''; };
 const accCur = id => { const a = (M().accounts || []).find(k => String(k.id) === String(id)); return a ? a.currency : 'PKR'; };
+const mainAcc = () => { const A = M().accounts || []; return A.find(a => a.kind === 'bank' && a.currency === 'PKR') || A.find(a => a.currency === 'PKR') || A[0] || {}; };
 const METHODS = ['Bank transfer', 'Cash', 'Wise', 'Payoneer', 'Card', 'Cheque', 'JazzCash / Easypaisa', 'Other'].map(m => [m, m]);
 
 /* ---------- API ---------- */
@@ -190,7 +191,7 @@ function strongPassword() {
 const ICON = {
   dashboard: 'M3 13h8V3H3zM13 21h8v-10h-8zM3 21h8v-6H3zM13 3v6h8V3z', analytics: 'M4 20V10M10 20V4M16 20v-8M22 20H2', accounts: 'M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18',
   revenue: 'M12 3v18M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H6', expenses: 'M4 4h16v16l-3-2-3 2-2-2-2 2-3-2-3 2zM8 9h8M8 13h5', transactions: 'M4 8h14l-3-3M20 16H6l3 3',
-  invoices: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6', subscriptions: 'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6', clients: 'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.8M16 4.2a3.5 3.5 0 010 6.6',
+  invoices: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6', due: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6', subscriptions: 'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6', clients: 'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.8M16 4.2a3.5 3.5 0 010 6.6',
   projects: 'M3 7h7l2 2h9v10H3z', employees: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0', payroll: 'M3 7h18v10H3zM12 14.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6 10v4M18 10v4',
   attendance: 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4M9 14l2 2 4-4', shareholders: 'M12 3a9 9 0 109 9h-9z M14 3v7h7a7 7 0 00-7-7z', reports: 'M5 3h10l4 4v14H5zM9 17v-4M12 17v-7M15 17v-2',
   budgets: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 12l4-4M12 7v1', logs: 'M12 7v5l3 2M3.5 12a8.5 8.5 0 108.5-8.5A8.6 8.6 0 005 6.5M3 3v4h4', settings: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 .6-1.6-1L15 4H9l-.4 2.6L7 7.6 5 7l-2 4 2 1v0l-2 1 2 4 2-.6 1.6 1L9 20h6l.4-2.6 1.6-1 2 .6 2-4z',
@@ -198,7 +199,7 @@ const ICON = {
 };
 const NAV = [
   ['OVERVIEW', [['dashboard', 'Dashboard', 'dashboard'], ['analytics', 'Analytics', 'analytics']]],
-  ['FINANCE', [['accounts', 'Accounts & Cash', 'accounts'], ['revenue', 'Revenue & Income', 'revenue'], ['expenses', 'Expenses', 'expenses|expenses.submit'], ['transactions', 'Transactions', 'transactions'], ['invoices', 'Invoices & Payments', 'invoices'], ['subscriptions', 'Recurring Payments', 'subscriptions']]],
+  ['FINANCE', [['accounts', 'Accounts & Cash', 'accounts'], ['revenue', 'Revenue & Income', 'revenue'], ['expenses', 'Expenses', 'expenses|expenses.submit'], ['transactions', 'Transactions', 'transactions'], ['due', 'Payments Due', 'invoices'], ['subscriptions', 'Recurring Payments', 'subscriptions']]],
   ['MANAGEMENT', [['clients', 'Clients', 'clients'], ['projects', 'Projects', 'projects|projects.own'], ['employees', 'Employees', 'employees.view'], ['payroll', 'Payroll & Salaries', 'payroll'], ['attendance', 'Attendance & Leaves', 'attendance'], ['shareholders', 'Partners & Shareholders', 'shareholders']]],
   ['REPORTING & SETTINGS', [['reports', 'Financial Reports', 'reports'], ['budgets', 'Budgets', 'budgets'], ['logs', 'Activity Logs', 'logs'], ['settings', 'Settings & Permissions', 'settings']]],
   ['MY SPACE', [['me', 'My Profile & Payslips', 'self'], ['account', 'Password & Security', 'self']]],

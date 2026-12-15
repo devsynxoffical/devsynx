@@ -119,7 +119,7 @@ wr('projects.save', function () {
         'status' => opt('status', ['lead', 'active', 'on_hold', 'done', 'cancelled'], 'active'), 'currency' => cur(), 'agreed_amount' => n('agreed_amount'),
         'start_date' => d('start_date'), 'end_date' => d('end_date'), 'manager_user_id' => i('manager_user_id'), 'lead_by' => sn('lead_by', 120),
         'billing' => $billing, 'monthly_amount' => $billing === 'monthly' ? n('monthly_amount') : 0, 'bill_from' => $billing === 'monthly' ? $from : null,
-        'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'notes' => sn('notes', 2000)];
+        'bill_to' => $billing === 'monthly' ? $to : null, 'bill_timing' => opt('bill_timing', ['advance', 'arrears'], 'advance'), 'pay_due' => $billing === 'fixed' ? d('pay_due') : null, 'notes' => sn('notes', 2000)];
     $was = i('id') ? row("SELECT billing, agreed_amount FROM projects WHERE id=?", [i('id')]) : null; $inv = null;
     if ($was && $was['billing'] === 'fixed' && $billing === 'fixed' && $d['agreed_amount'] > 0) {
         // The agreed price changed: keep the project's single full-amount invoice in step with it.
@@ -134,6 +134,12 @@ wr('projects.save', function () {
     if (is_array(in('members'))) {
         q("DELETE FROM project_members WHERE project_id=?", [$id]);
         foreach (array_unique(array_map('intval', in('members'))) as $e) if ($e > 0) q("INSERT IGNORE INTO project_members (project_id,employee_id) VALUES (?,?)", [$id, $e]);
+    }
+    if ($billing === 'fixed' && $d['client_id'] && can('invoices')) {
+        // No separate invoicing step: an active fixed-price project is owed its agreed amount straight away.
+        $live = rows("SELECT id, issue_date FROM invoices WHERE project_id=? AND status IN ('issued','partial','paid')", [$id]);
+        if (!$live) { if (project_due_ensure($id)) $inv = 'The agreed amount was added to Payments Due.';
+        } elseif (count($live) === 1 && $d['pay_due']) q("UPDATE invoices SET due_date=? WHERE id=? AND status IN ('issued','partial')", [max($d['pay_due'], $live[0]['issue_date']), $live[0]['id']]);
     }
     $sync = $billing === 'monthly' ? retainers_sync($id) : null;
     return ['id' => $id, 'sync' => $sync, 'invoice_note' => $inv];
@@ -197,6 +203,17 @@ wr('accounts.opening', function () {
     opening_post(i('account_id', true), $amt, d('date') ?? today());
     return ['posted' => true];
 });
+wr('accounts.setbalance', function () {
+    // The owner types the real balance; the difference is posted as an adjustment so the history stays intact.
+    need('accounts'); $id = i('account_id', true); $a = cash_acc_any($id); $new = n('balance', true); $date = d('date') ?? today();
+    if ($new < 0) fail('The balance cannot be below zero.');
+    $cur = (float)val("SELECT COALESCE(SUM(l.native),0) FROM journal_lines l JOIN journal_entries e ON e.id=l.entry_id WHERE l.account_id=?", [$id]);
+    $diff = r2($new - $cur); if (abs($diff) < 0.005) fail('That is already the balance.');
+    $pkr = r2($diff * rate_in($a['currency'], $date));
+    $eid = post_entry($date, "Balance correction: {$a['name']}", 'opening', $id, [cash_line($a, $pkr, $diff), ['acc' => acc_by_code('3100'), 'cr' => $pkr]]);
+    audit('update', 'account_balance', $eid, ['balance' => $cur], ['account' => $a['name'], 'balance' => $new, 'currency' => $a['currency']]);
+    return ['old' => $cur, 'new' => $new, 'change' => $diff];
+});
 rd('accounts.statement', function () {
     need('accounts'); $id = i('id', true); $a = cash_acc_any($id);
     $from = d('from') ?? date('Y-m-01'); $to = d('to') ?? today();
@@ -206,6 +223,26 @@ rd('accounts.statement', function () {
     $bal = $open;
     foreach ($ls as &$l) { $bal = r2($bal + (float)$l['native']); $l['balance'] = $bal; }
     return ['account' => $a, 'from' => $from, 'to' => $to, 'opening' => $open, 'lines' => $ls, 'closing' => $bal];
+});
+wr('accounts.merge', function () {
+    need('accounts'); $from = cash_acc(i('id', true)); $to = cash_acc(i('into', true));
+    if ($from['id'] === $to['id']) fail('Choose a different account to merge into.');
+    $r = row("SELECT COALESCE(SUM(native),0) n, COALESCE(SUM(debit-credit),0) p FROM journal_lines WHERE account_id=?", [$from['id']]); $n = r2((float)$r['n']); $p = r2((float)$r['p']);
+    if ($n < -0.004) fail('This account has a negative balance. Correct it before merging.');
+    if ($n > 0.004 || abs($p) > 0.004) {
+        $same = $from['currency'] === $to['currency']; $tn = $same ? $n : r2(n('to_amount'));
+        if (!$same && $tn <= 0) fail("Enter how much is added to {$to['name']} in {$to['currency']}.");
+        $toPkr = $same ? $p : ($to['currency'] === BASE_CUR ? $tn : $p);
+        $lines = [cash_line($from, -$p, -$n), cash_line($to, $toPkr, $tn)];
+        if (abs($toPkr - $p) > 0.004) $lines[] = ['acc' => acc_by_code('4900'), 'cr' => r2($toPkr - $p)];
+        $tid = insert('transfers', ['t_date' => today(), 'from_account' => $from['id'], 'to_account' => $to['id'], 'from_native' => $n, 'to_native' => $tn, 'amount_pkr' => $p, 'fee_pkr' => 0,
+            'note' => 'Account merged', 'created_by' => user()['id']]);
+        $eid = post_entry(today(), "Merge {$from['name']} into {$to['name']}", 'transfer', $tid, $lines);
+        update('transfers', ['entry_id' => $eid], $tid);
+    }
+    update('gl_accounts', ['active' => 0], (int)$from['id']);
+    audit('merge', 'account', $from['id'], ['name' => $from['name'], 'balance' => $n], ['into' => $to['name']]);
+    return ['moved' => $n];
 });
 wr('accounts.transfer', function () {
     need('accounts'); $from = cash_acc(i('from_account', true)); $to = cash_acc(i('to_account', true));

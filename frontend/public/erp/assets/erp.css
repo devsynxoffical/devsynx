@@ -178,3 +178,13 @@ body.nav-open .side{transform:none}body.nav-open::after{content:"";position:fixe
 @media print{
 body{background:#fff}body.printing>*:not(#print-root){display:none!important}body.printing #print-root{display:block;padding:10mm}
 .side,.top,.bar,.tabs,.acts,.btn,.x{display:none!important}.shell{display:block}.view{padding:0;max-width:none}.card{box-shadow:none;border-color:#ddd}@page{margin:12mm}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;color:var(--ink2);font-family:inherit}
+.chip:hover{border-color:var(--teal)}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.qrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.qrow .fld{margin:0;min-width:150px}.qrow .grow{flex:1;min-width:200px}.qrow .btn{height:42px}
+.qbal{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.qbal b{color:var(--ink);margin-left:4px}
+.t .acts{white-space:normal}.t .acts .x{margin:2px 0 2px 6px}
+.nw{white-space:nowrap}
+.t .acts .x{white-space:nowrap}
+.stat.clk{cursor:pointer;transition:box-shadow .15s,transform .15s}.stat.clk:hover,.stat.clk:focus-visible{box-shadow:0 6px 22px rgba(15,23,42,.12);transform:translateY(-1px);outline:none}
+.mt{margin-top:16px}
