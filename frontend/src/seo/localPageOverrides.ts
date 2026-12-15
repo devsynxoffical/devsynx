@@ -1545,6 +1545,9 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [{ question: "Do you sign US contracts and NDAs?", answer: "Yes. We sign an NDA before scoping and work under a US-law services agreement that assigns all code and intellectual property to your company." }, { question: "What overlap do you have with New York hours?", answer: "Our engineers cover the Eastern Time morning for stand-ups and live calls, and post written updates in Slack before your day starts." }],
   },
   "software-development-company-london": {
+    metaTitle: "Software Development Company London: Bespoke UK & GBP",
+    metaDescription:
+      "Bespoke software, SaaS & mobile apps for London and UK startups. 4–5 hr UK overlap, fixed GBP pricing, UK GDPR compliance & 100% source code ownership.",
     caseStudyIds: ["doughi", "spicify-app", "mdt-control", "odoo-service", "rankmora", "quickdoctor-ie"],
     highlights: { tag: "London Software", title: "What London Businesses Ask Us to Build", cards: [
             {
@@ -1943,8 +1946,9 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { heading: "WhatsApp and CRM integration", content: "Most UAE customers prefer WhatsApp to email. We connect websites, apps and internal systems to WhatsApp Business and CRMs such as Zoho, HubSpot and Salesforce, so enquiries, bookings and order updates reach the right person automatically." },
       { heading: "Time zone and working style", content: "Pakistan is one hour ahead of the UAE, so our working day lines up with yours. Calls, reviews and WhatsApp questions are answered the same day, and we can schedule in-person visits for larger projects." },
     ],
-    metaTitle: "IT & Software Development Company in Dubai, UAE",
-    metaDescription: "IT and software development company for Dubai and UAE businesses: custom software, web and mobile apps, ERP/CRM and AI automation. Fixed AED or USD pricing.",
+    metaTitle: "Software Development Company in Dubai: Fixed AED Prices",
+    metaDescription:
+      "Custom software, apps, portals & AI automation for Dubai & UAE firms. Fixed AED pricing, UAE working hours, Arabic/English builds & 100% code ownership.",
     h1Before: "IT & Software Development Company in",
     extraKeywords: ["it company dubai", "it company uae", "it company in dubai", "it companies in dubai", "it services company dubai"],
     caseStudyIds: ["horizone-invest", "alpha-ahead-real-estate", "rbo-accounting", "ygi-holiday-homes", "installmentguard", "whatsapp-business-api"],

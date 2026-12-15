@@ -66,6 +66,42 @@ function getMatchingService(slug: string): {
         href: "/ai-automation-agency/",
         description: "AI agents, voice agents and chatbots connected to your CRM, calendar and databases, built and tested on your real workflows.",
       };
+    case "custom-vs-off-the-shelf-software":
+      return {
+        label: "Custom Software Development Company",
+        href: "/custom-software-development-company/",
+        description: "Bespoke portals, internal tools, SaaS platforms and integrations built around your exact workflow with full code ownership.",
+      };
+    case "custom-software-development-process":
+      return {
+        label: "Custom Software & MVP Development",
+        href: "/custom-software-development-company/",
+        description: "Structured 6-step engineering delivery from discovery and Figma prototypes to weekly demos, QA and production launch.",
+      };
+    case "flutter-vs-react-native":
+      return {
+        label: "Mobile App & Flutter Development",
+        href: "/services/mobile-app-development/",
+        description: "Production iOS and Android apps built in Flutter and React Native with backend APIs, admin panels and store launch.",
+      };
+    case "offshore-vs-nearshore-vs-onshore-software-development":
+      return {
+        label: "Offshore Software Development",
+        href: "/offshore-software-development/",
+        description: "A senior offshore engineering team in Pakistan with milestone pricing, IP assignment and daily overlap hours.",
+      };
+    case "how-to-manage-an-offshore-development-team":
+      return {
+        label: "Hire Dedicated Developers",
+        href: "/hire-dedicated-developers/",
+        description: "Dedicated developers on a monthly plan, with daily updates, weekly demos and code in your own repositories.",
+      };
+    case "mobile-app-development-cost":
+      return {
+        label: "Free App Development Cost Calculator",
+        href: "/tools/app-development-cost-calculator/",
+        description: "Estimate mobile app hours, timeline and fixed-price cost in USD and PKR by platform, screens and features.",
+      };
     case "ai-chatbot-vs-ai-voice-agent":
       return {
         label: "AI Automation Agency",

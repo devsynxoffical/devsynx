@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { caseStudyPublished } from "@/data/caseStudyDates";
+import { servicesForCaseStudy } from "@/data/caseStudyServices";
 import { notFound } from "next/navigation";
 import { clientProjects, getAllClientSlugs, getClientBySlug } from "@/data/clients";
 import { ClientProjectDetailClient } from "./ClientProjectDetailClient";
@@ -58,14 +59,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...trendingTechKeywords2026.slice(0, 6),
   ];
 
-  const maxTitleLen = 48;
+  const maxTitleLen = 52;
   const rawTitle = `${project.clientName}: ${project.projectTitle} Case Study`;
   const shortTitle = `${project.clientName}: ${project.projectTitle}`;
+  // Fallback names the service delivered, e.g. "MIZN Abayas: Shopify Development Case Study"
+  const serviceLabel = servicesForCaseStudy(project, 1)[0]?.label ?? "Software Development";
+  const serviceTitle = `${project.clientName}: ${serviceLabel.replace(/\b[a-z]/g, (c) => c.toUpperCase())} Case Study`;
   const cleanTitle = rawTitle.length <= maxTitleLen
     ? rawTitle
     : shortTitle.length <= maxTitleLen
       ? shortTitle
-      : `${project.clientName} Case Study`;
+      : serviceTitle.length <= maxTitleLen
+        ? serviceTitle
+        : `${project.clientName} Case Study`;
 
   const topMetric = project.metrics?.[0]?.value ? `${project.metrics[0].label}: ${project.metrics[0].value}. ` : "";
   const rawDesc = `How DEVSYNX built ${project.projectTitle} for ${project.clientName}: ${topMetric}${project.description}`;
@@ -92,9 +98,14 @@ export default async function ClientDetailPage({ params }: Props) {
   }
 
   const currentIndex = clientProjects.findIndex((p) => p.id === slug);
+  // Related case studies: most shared services first, then portfolio order
+  const ownServices = new Set(servicesForCaseStudy(project, 3).map((l) => l.href));
   const relatedProjects = clientProjects
-    .filter((_, i) => i !== currentIndex)
-    .slice(0, 3);
+    .map((p, i) => ({ p, i, score: servicesForCaseStudy(p, 3).filter((l) => ownServices.has(l.href)).length }))
+    .filter(({ i }) => i !== currentIndex)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, 3)
+    .map(({ p }) => p);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },

@@ -4,6 +4,7 @@ import "@/styles/clients.css";
 import Link from "next/link";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { CoreServiceLinks } from "@/components/CoreServiceLinks";
+import { cityPagesFor } from "@/seo/cityClusters";
 import { FAQ } from "@/components/FAQ";
 import { PortfolioCardThumbnail } from "@/components/PortfolioCardThumbnail";
 import { clientProjects } from "@/data/clients";
@@ -360,6 +361,31 @@ export function ServicePageClient({ service, relatedServices }: ServicePageClien
         </div>
       </section>
 
+      {(() => {
+        const byService: Record<string, string[]> = {
+          "seo-services": ["seo-services-{c}", "seo-agency-{c}", "digital-marketing-agency-{c}"],
+          "custom-web-development": ["web-development-{c}", "web-design-company-{c}"],
+          "ecommerce-solutions": ["ecommerce-website-development-{c}"],
+          "mobile-app-development": ["app-development-company-{c}"],
+        };
+        const links = byService[service.slug] ? cityPagesFor(...byService[service.slug]) : [];
+        if (!links.length) return null;
+        return (
+          <nav aria-label="Where we work" className="container" style={{ padding: "32px 24px 0", textAlign: "center" }}>
+            <h2 className="section__title" style={{ fontSize: "clamp(1.4rem, 2.4vw, 1.9rem)", marginBottom: 12 }}>
+              {({ "seo-services": "SEO & Digital Marketing", "custom-web-development": "Web Development", "ecommerce-solutions": "E-commerce Development", "mobile-app-development": "App Development" } as Record<string, string>)[service.slug] ?? service.shortTitle} by City
+            </h2>
+            <p style={{ lineHeight: 2 }}>
+              {links.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 ? " · " : ""}
+                  <Link href={l.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{l.label}</Link>
+                </span>
+              ))}
+            </p>
+          </nav>
+        );
+      })()}
       <CoreServiceLinks currentPath={`/services/${service.slug}/`} />
 
       {/* Related Services */}
