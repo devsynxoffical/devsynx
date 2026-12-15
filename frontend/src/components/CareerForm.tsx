@@ -11,7 +11,7 @@ const MAX_CV_MB = 5;
  * to /careers-submit.php, which emails the application to the team and stores
  * the CV outside the public web folder.
  */
-export function CareerForm() {
+export function CareerForm({ defaultRole = "" }: { defaultRole?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [startedAt] = useState(() => Date.now());
@@ -82,8 +82,8 @@ export function CareerForm() {
       <div className="contact-form__row">
         <div className="contact-form__group">
           <label htmlFor="c-role" className="contact-form__label">Role <span>*</span></label>
-          <select id="c-role" name="role" className="contact-form__input" required defaultValue="">
-            <option value="" disabled>Select a role</option>
+          <select id="c-role" name="role" className="contact-form__input" required defaultValue={defaultRole}>
+            <option value="" disabled>Select an open role</option>
             {CAREER_ROLES.map((r) => (
               <option key={r} value={r}>{r}</option>
             ))}
@@ -103,7 +103,7 @@ export function CareerForm() {
       </div>
       <div className="contact-form__row">
         <div className="contact-form__group">
-          <label htmlFor="c-link" className="contact-form__label">LinkedIn, GitHub or portfolio link</label>
+          <label htmlFor="c-link" className="contact-form__label">LinkedIn, portfolio or social page link</label>
           <input type="url" id="c-link" name="portfolio" className="contact-form__input" placeholder="https://" maxLength={300} />
         </div>
         <div className="contact-form__group">
@@ -114,7 +114,7 @@ export function CareerForm() {
       <div className="contact-form__group">
         <label htmlFor="c-msg" className="contact-form__label">Tell us about yourself <span>*</span></label>
         <textarea id="c-msg" name="message" className="contact-form__textarea" rows={5} required maxLength={4000}
-          placeholder="Your skills, projects you are proud of, and why you want to join DEVSYNX." />
+          placeholder="Your skills, work you are proud of, and why you want this role." />
       </div>
       {error || status === "error" ? (
         <div role="alert" className="contact-form__subtitle" style={{ color: "#f87171" }}>

@@ -1,10 +1,12 @@
 import { Glyph } from "@/components/kit/Glyph";
 import type { Metadata } from "next";
+import Link from "next/link";
 import "@/styles/contact.css";
+import "@/styles/careers.css";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { PageHero } from "@/components/PageHero";
 import { CareerForm } from "@/components/CareerForm";
-import { CAREER_ROLES } from "@/seo/careers";
+import { OPEN_ROLES } from "@/seo/careers";
 import { FAQ } from "@/components/FAQ";
 import { buildBreadcrumbSchema, buildFaqSchema, buildPageMetadata, buildWebPageSchema } from "@/seo/metadata";
 
@@ -12,17 +14,18 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Careers at DEVSYNX: Jobs & Internships",
   absoluteTitle: true,
   description:
-    "Apply to DEVSYNX, a software house in Rawalpindi–Islamabad. Roles for developers, designers, AI engineers, SEO and marketing specialists, sales and interns.",
+    "Two open roles at DEVSYNX in Rawalpindi: Social Media Intern (paid internship) and Business Developer. Read what each role involves and apply online.",
   path: "/careers/",
-  keywords: ["devsynx careers", "software house jobs rawalpindi", "software house jobs islamabad", "developer jobs islamabad", "internship software house islamabad"],
+  keywords: ["devsynx careers", "software house jobs rawalpindi", "paid internship rawalpindi", "social media internship islamabad", "business developer jobs rawalpindi", "business development jobs islamabad"],
 });
 
 const faqs = [
-  { question: "Do you have open positions right now?", answer: "We hire when projects need new people, so openings change often. Apply for the role that fits you; we keep every application and contact you when a matching position opens." },
-  { question: "Where is the office?", answer: "Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, close to Islamabad. Some roles can be remote; mention your preference in your application." },
-  { question: "Do you offer internships?", answer: "Yes. Students and fresh graduates can apply for an internship in development, design, SEO or marketing. Choose \"Internship\" in the form and tell us what you want to learn." },
-  { question: "What does the hiring process look like?", answer: "We review your application and CV, then invite shortlisted candidates to a short call, followed by a practical round related to the role and a final interview." },
-  { question: "Can I apply without a CV?", answer: "Yes. Share a LinkedIn, GitHub or portfolio link instead and tell us about your work in the form." },
+  { question: "Which positions are open right now?", answer: "Two: Social Media Intern, which is a paid internship, and Business Developer. We are not hiring for other roles at the moment." },
+  { question: "Is the internship paid?", answer: "Yes. The Social Media Intern role is a paid internship with a monthly stipend. The amount is discussed at the interview." },
+  { question: "Where is the office?", answer: "Our office is on Old Airport Road, Chaklala Cantt., Rawalpindi, close to Islamabad." },
+  { question: "What does the hiring process look like?", answer: "We review your application and CV, then invite shortlisted candidates to a short call, followed by a practical task related to the role and a final interview." },
+  { question: "Can I apply without a CV?", answer: "Yes. Share a LinkedIn profile, portfolio or the social media pages you manage instead, and tell us about your work in the form." },
+  { question: "I am a developer or designer. Can I still apply?", answer: "Those roles are closed for now. New openings will be listed on this page when they are available." },
 ];
 
 const breadcrumbSchema = buildBreadcrumbSchema([
@@ -31,15 +34,15 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 const pageSchema = buildWebPageSchema({
   title: "Careers at DEVSYNX: Jobs & Internships",
-  description: "Apply for developer, designer, AI, SEO, marketing, sales and internship roles at DEVSYNX in Rawalpindi–Islamabad.",
+  description: "Open roles at DEVSYNX in Rawalpindi: Social Media Intern (paid internship) and Business Developer.",
   path: "/careers/",
 });
 const faqSchema = buildFaqSchema(faqs);
 
 const perks = [
-  { icon: "", title: "Real client projects", text: "Work on software, apps, AI and SEO projects for clients in Pakistan, the Gulf, the US and Europe." },
-  { icon: "", title: "Modern stack", text: "Next.js, React, Node.js, Flutter, Python, cloud services and AI tools in everyday work." },
-  { icon: "", title: "Learn and grow", text: "Code reviews, senior guidance and room to take on more responsibility as you prove yourself." },
+  { icon: "", title: "Real work from day one", text: "Your posts go live and your leads become real projects for clients in Pakistan, the Gulf, the US and Europe." },
+  { icon: "", title: "Paid, including the internship", text: "Both open roles are paid. The Social Media Intern role comes with a monthly stipend." },
+  { icon: "", title: "Learn and grow", text: "Senior guidance, regular feedback and room to take on more responsibility as you prove yourself." },
   { icon: "", title: "Small, close team", text: "Your work is visible and your ideas reach the people who make decisions." },
 ];
 
@@ -57,8 +60,35 @@ export default function CareersPage() {
             Build Your Career at <span className="text-gradient">DEVSYNX</span>
           </>
         }
-        subtitle="Join a growing software house in Rawalpindi–Islamabad building web apps, mobile apps, AI automation and SEO for clients worldwide."
+        subtitle="We are hiring for two roles at our Rawalpindi office: a Social Media Intern (paid internship) and a Business Developer."
       />
+
+      <section className="city-section city-section--alt" id="open-roles">
+        <div className="container">
+          <AnimatedSection animation="fade-up">
+            <div className="section__header" style={{ marginBottom: "32px" }}>
+              <h2 className="section__title">Open <span className="text-gradient">Roles</span></h2>
+              <p className="section__subtitle">Two positions are open right now. Read the details, then apply in about two minutes.</p>
+            </div>
+          </AnimatedSection>
+          <div className="job-grid">
+            {OPEN_ROLES.map((r) => (
+              <article className="job-card" key={r.slug}>
+                <div className="job-card__top">
+                  <span className="job-badge">{r.type}</span>
+                  <span className="job-badge job-badge--soft">{r.department}</span>
+                </div>
+                <h3 className="job-card__title">{r.title}</h3>
+                <p className="job-card__text">{r.summary}</p>
+                <p className="job-card__meta">{r.location}</p>
+                <div className="job-card__actions">
+                  <Link href={`/careers/${r.slug}/`} className="btn btn--primary">View role and apply</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
@@ -79,25 +109,6 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="city-section city-section--alt">
-        <div className="container">
-          <AnimatedSection animation="fade-up">
-            <div className="section__header" style={{ marginBottom: "24px" }}>
-              <h2 className="section__title">Roles We <span className="text-gradient">Hire For</span></h2>
-              <p className="section__subtitle">
-                Openings change as projects grow. Pick the role that fits you best; we keep every application and
-                reach out when a matching position opens.
-              </p>
-            </div>
-          </AnimatedSection>
-          <div className="area-tags" style={{ justifyContent: "center" }}>
-            {CAREER_ROLES.filter((r) => r !== "Other").map((r) => (
-              <span className="area-tag" key={r}>{r}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" id="apply">
         <div className="container">
           <div className="contact-layout">
@@ -105,7 +116,7 @@ export default function CareersPage() {
               <div className="contact-form__header">
                 <h2 className="contact-form__title">Apply Now</h2>
                 <p className="contact-form__subtitle">
-                  Fill in the form and attach your CV. It takes about two minutes.
+                  Choose the role, fill in the form and attach your CV. It takes about two minutes.
                 </p>
               </div>
               <CareerForm />
