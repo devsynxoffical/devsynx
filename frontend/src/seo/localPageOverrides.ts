@@ -314,6 +314,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { question: "Will it work with slow internet connections?", answer: "We design lightweight interfaces and, where needed, offline-capable mobile apps that save data locally and sync when the connection returns." }, {"question": "Are you a software house located in Multan?", "answer": "Our office is in Rawalpindi and we work with Multan businesses remotely through video calls, WhatsApp and weekly demos, with visits for key milestones when needed."}, {"question": "Can you build a pharmacy or clinic system for Multan?", "answer": "Yes. We build appointment, patient record, lab report and pharmacy stock systems, usable on a computer and on the phone."}],
   },
   "software-house-peshawar": {
+    guideExtra: [{"heading": "Clear multi-currency accounts for import and transit traders", "content": "Traders in Peshawar's wholesale markets often deal in rupees, dollars and dirhams in the same week, with goods on credit and payments arriving in parts. We build ledger systems where every party has a running account, each payment is recorded against the right bill and currency, and the owner sees who owes what at the end of the day. Statements can be sent on WhatsApp, and the same system tracks consignments from the border or port to the godown."}, {"heading": "How to choose a software house in Peshawar", "content": "Peshawar has freelancers, small local firms and teams in other cities that serve KP businesses. To compare them, ask each one to show a working system with a login, not screenshots. Get a written price for every stage, a delivery date, and confirmation that the source code and data are yours. Ask what happens after launch: who fixes problems, how fast, and at what cost. If your staff prefer Urdu or Pashto screens, ask for that at the start, because adding a language later costs more."}],
     guideTitle: "Software and Websites for Peshawar Businesses",
     guide: [
       { heading: "Trade and wholesale", content: "Peshawar is a major trading city with links to the rest of Khyber Pakhtunkhwa and across the border. Inventory, dealer ledgers, multi-branch stock and FBR-ready invoicing help wholesalers and traders keep accurate records across shops and warehouses." },
@@ -381,6 +382,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Can you visit Peshawar for project meetings?", answer: "Yes. Peshawar is about two hours from our Rawalpindi office by motorway, so we can hold kickoff workshops and milestone reviews on-site." },
       { question: "Do you build multi-currency invoicing?", answer: "Yes. We build invoicing and ledgers that handle multiple currencies with exchange rates recorded per transaction." },
+      { question: "Can the software screens be in Urdu or Pashto for our staff?", answer: "Yes. We can build the screens your staff use every day in Urdu or Pashto, with English for reports and accounts, so counter and godown staff can work without translation." },
     ],
   },
 
@@ -600,6 +602,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { question: "Do you also handle SEO for export websites?", answer: "Yes. We optimise product and category pages for the searches buyers in Europe and North America make, and build the site to load fast worldwide." }, {"question": "Can the software calculate piece-rate wages for our workers?", "answer": "Yes. Supervisors record completed pieces per worker and operation, rates are set per product, and the system calculates monthly wages, advances and deductions automatically, for the main unit and outside workshops."}, {"question": "Do you work with Sialkot companies without an office in the city?", "answer": "Yes. Our office is in Rawalpindi and we work with Sialkot businesses through video calls, WhatsApp and weekly preview links. For larger systems we can visit for the first workshop and for staff training."}],
   },
   "software-house-sargodha": {
+    guideExtra: [{"heading": "Grower payments and advances", "content": "Kinnow factories and commission agents in Sargodha pay hundreds of growers, many of whom take advances before the season. Keeping this in registers leads to disputes when the fruit is weighed and graded. We build a grower ledger where each advance, each delivery with its weight and grade, and each payment is recorded once, and the balance is always visible. Growers can receive a statement on WhatsApp, and the owner can see total advances outstanding before deciding on new ones."}, {"heading": "Choosing a software house in Sargodha", "content": "Most Sargodha businesses work with a software team outside the city, so judge them on how they work rather than where they sit. Ask for a demonstration of a system already in use, a fixed price in writing for each stage, and ownership of the code and data. For seasonal businesses the timing matters most: agree a delivery date well before the season starts, with time to train staff, and ask who will be on call during the busiest weeks."}],
     guideTitle: "Software and Websites for Sargodha Businesses",
     guide: [
       { heading: "Kinnow and citrus trade", content: "Sargodha is Pakistan's citrus centre, and kinnow growers, processors and exporters handle large seasonal volumes in a short window. Tools for grower purchases, grading, packing house stock, dispatch and export documents help keep the season organised." },
@@ -667,6 +670,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     faqs: [
       { question: "Can the system handle the busy season?", answer: "Yes. We design for peak weeks: fast data entry screens, offline mobile apps for packing and farm staff, and daily summary reports for owners." },
       { question: "Can you track profit per lot or per buyer?", answer: "Yes. We record costs from purchase through packing and freight so you can see margins per lot, per buyer and per season." },
+      { question: "Can growers and buyers get their statements on WhatsApp?", answer: "Yes. The system can send each grower or buyer a statement with deliveries, payments and the remaining balance on WhatsApp or as a printed slip." },
     ],
   },
 
