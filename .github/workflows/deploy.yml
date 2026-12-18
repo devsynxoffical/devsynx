@@ -14,6 +14,8 @@ name: Build and deploy to hosting (FTPS)
 #     SMTP_USER       mailbox address, default info@devsynx.com
 #     SMTP_HOST       mail server, default mail.devsynx.com
 #     SMTP_PORT       SSL port, default 465
+# Google indexing after deploy (optional):
+#     GOOGLE_INDEXING_CREDENTIALS  the whole Google service-account JSON (Indexing API, owner in Search Console)
 
 on:
   push:
@@ -78,6 +80,11 @@ jobs:
           print("contact-config.php written for", user, "via", host)
           PY
 
+      - name: Save the live sitemap (to detect changed pages after upload)
+        if: env.FTP_SERVER != ''
+        continue-on-error: true
+        run: curl -fsS --max-time 30 https://devsynx.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || echo "::warning::Could not fetch the live sitemap."
+
       - name: Skip deploy (FTP secrets not set yet)
         if: env.FTP_SERVER == ''
         run: echo "::warning::FTP_SERVER secret is not set, so the site was built but not uploaded."
@@ -94,3 +101,15 @@ jobs:
           security: loose
           local-dir: frontend/out/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+
+      # Google Indexing API: asks Google to recrawl only the pages that are new or whose sitemap date
+      # changed in this deploy (max 20). Needs the repository secret GOOGLE_INDEXING_CREDENTIALS (the
+      # whole service-account JSON). Never fails the deploy.
+      - name: Request Google indexing for new and changed pages
+        if: env.FTP_SERVER != ''
+        continue-on-error: true
+        working-directory: frontend
+        env:
+          GOOGLE_INDEXING_CREDENTIALS: ${{ secrets.GOOGLE_INDEXING_CREDENTIALS }}
+          OLD_SITEMAP: ${{ runner.temp }}/live-sitemap.xml
+        run: node scripts/google-indexing-changed.mjs
