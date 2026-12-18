@@ -61,4 +61,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   "europe": "2026-12-18",
   "seo-services-uk": "2026-12-18",
   "web-development-company-uk": "2026-12-18",
+  "seo-agency-birmingham": "2026-12-18",
+  "seo-agency-bristol": "2026-12-18",
+  "seo-agency-leeds": "2026-12-18",
+  "seo-agency-manchester": "2026-12-18",
 };

@@ -16,6 +16,7 @@ import { gulfPages2 } from "./gulfPages2";
 import { gulfPages3 } from "./gulfPages3";
 import { gulfPages4 } from "./gulfPages4";
 import { europePages } from "./europePages";
+import { ukCityPages } from "./ukCityPages";
 import { aeoPage } from "./aeoPage";
 import { servicePageConfigs } from "./servicePages";
 
@@ -1518,6 +1519,7 @@ const rawLocalPages: LocalPage[] = [
   ...gulfPages3,
   ...gulfPages4,
   ...europePages,
+  ...ukCityPages,
   aeoPage,
   ...globalPages,
   ...servicePageConfigs.map(globalPage),
