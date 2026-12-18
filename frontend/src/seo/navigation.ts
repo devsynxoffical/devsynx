@@ -163,6 +163,10 @@ export const navMenus: NavMenu[] = [
       {
         title: "UK, Europe & Australia",
         links: [
+          { label: "Europe (all countries)", href: "/europe/" },
+          { label: "SEO Services, UK", href: "/seo-services-uk/" },
+          { label: "Web Development, UK", href: "/web-development-company-uk/" },
+          { label: "App Development, UK", href: "/app-development-company-uk/" },
           { label: "London", href: "/software-development-company-london/" },
           { label: "Web Design & Development, London", href: "/web-design-company-london/" },
           { label: "App Development, London", href: "/app-development-company-london/" },
