@@ -169,6 +169,7 @@ export const navMenus: NavMenu[] = [
           { label: "SEO, Birmingham", href: "/seo-agency-birmingham/" },
           { label: "SEO, Bristol", href: "/seo-agency-bristol/" },
           { label: "SEO, Leeds", href: "/seo-agency-leeds/" },
+          { label: "SEO, Glasgow", href: "/seo-agency-glasgow/" },
           { label: "Web Development, UK", href: "/web-development-company-uk/" },
           { label: "App Development, UK", href: "/app-development-company-uk/" },
           { label: "London", href: "/software-development-company-london/" },

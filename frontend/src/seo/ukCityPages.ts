@@ -433,4 +433,105 @@ export const ukCityPages: LocalPage[] = [
     ],
     ctaTitle: "Get a free SEO audit for your firm",
   },
+  /* ---------------- Glasgow ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-glasgow",
+    path: "/seo-agency-glasgow/",
+    navLabel: "SEO Agency Glasgow",
+    metaTitle: "SEO Agency Glasgow | SEO for Trades & Services",
+    metaDescription:
+      "SEO for Glasgow and Scottish trades and service businesses: Google Business Profile, service-area pages, reviews and technical fixes. Fixed monthly GBP fee.",
+    keywords: ["seo agency glasgow", "seo glasgow", "seo company glasgow", "seo services glasgow", "local seo glasgow", "seo for tradesmen scotland"],
+    placeLabel: "Glasgow",
+    areaServed: ["Glasgow", "Edinburgh", "Lanarkshire", "Renfrewshire", "Scotland"],
+    breadcrumbs: crumbs("SEO Agency Glasgow", "/seo-agency-glasgow/"),
+    badge: "SEO for Scottish trades",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Glasgow",
+    h1After: "Trades & Service Firms",
+    quickAnswer:
+      "DEVSYNX helps Glasgow and Scottish trades and service businesses win more jobs from Google: plumbers, electricians, roofers, builders, cleaners, removals firms and other companies that travel to their customers. We set up your Google Business Profile as a service-area business, build pages for the services and areas you cover, set up a review routine and fix the technical side, for a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I run a trades business in Glasgow and want more jobs from Google.",
+    introTag: "Glasgow",
+    introTitle: "Most Glasgow Service Businesses Have No Shopfront",
+    intro: [
+      "A large share of businesses around Glasgow do their work at the customer's address: boiler repairs in the West End, roofing in East Kilbride, kitchen fitting in Paisley, end-of-tenancy cleaning across the city. Google calls these service-area businesses, and it ranks them differently from shops and offices.",
+      "A service-area business should hide its home or yard address on Google, list the areas it covers instead, and still prove to Google that it is a real, local company. That balance is where many trades get stuck: the profile is set up as if it were a shop, the website has one generic services page, and reviews arrive only by chance. The result is that national lead-generation sites and directories take the top results, and the trades pay them for the leads.",
+      "Our work is to make your own website and profile strong enough to win those searches directly. We have built lead-generation platforms for contractors in the US, including Contractor Leads and Roofing Systems, so we know how trade customers search and what makes them call.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "SEO Built for Trades and Call-Out Services",
+      cards: [
+        { icon: "📍", title: "Service-Area Business Profile", text: "Correct categories, hidden address, service areas, services list, photos of real jobs and weekly posts." },
+        { icon: "🛠", title: "One Page per Service", text: "Boiler repair, rewires, flat roofs, loft conversions: each service gets a page that answers what customers ask before they call." },
+        { icon: "⭐", title: "Reviews Routine", text: "A simple text or WhatsApp message after each job that turns happy customers into Google reviews, plus replies to every review." },
+        { icon: "📞", title: "Calls You Can Track", text: "Click-to-call buttons, quote forms and call tracking so you know which pages and searches bring jobs." },
+      ],
+    },
+    guideTitle: "How Local SEO Works for Glasgow Trades",
+    guide: [
+      {
+        heading: "Set the profile up as a service-area business",
+        content:
+          "If customers do not visit you, Google's guidelines say your address should be hidden and replaced with the areas you serve. We set the right primary category (for example Plumber or Roofing contractor), add every service you offer, list your areas such as Glasgow, East Dunbartonshire, Renfrewshire and North and South Lanarkshire, and add photos from real jobs. A profile set up this way is less likely to be suspended and more likely to appear in the map results.",
+      },
+      {
+        heading: "Service pages beat one long list",
+        content:
+          "Customers search for the job, not the trade: 'combi boiler replacement Glasgow', 'emergency electrician Paisley', 'flat roof repair East Kilbride'. A page for each main job, with what it involves, typical timescales, guarantees, certifications such as Gas Safe or NICEIC where you hold them, and photos of completed work, gives Google something specific to rank and gives the customer a reason to call.",
+      },
+      {
+        heading: "Area pages only where they add something",
+        content:
+          "Pages for each town you cover can help, but only if each one says something real: jobs you have done there, how quickly you can attend, local housing types such as tenement flats or new-build estates. Copies of the same page with a different town name are ignored by Google and can drag the whole site down, so we write fewer, better area pages.",
+      },
+      {
+        heading: "Reviews are the biggest local signal you control",
+        content:
+          "Businesses with a steady flow of recent reviews usually outrank those with a handful of old ones. We set up a short message your team sends after each finished job with a direct review link, and we reply to every review on your behalf. You never pay for reviews or write them yourself; Google removes those and can penalise the profile.",
+      },
+      {
+        heading: "Edinburgh and the rest of Scotland",
+        content:
+          "Many Glasgow firms also cover Edinburgh, Stirling or Ayrshire. If you have a real base or regular work there, we can build those areas into the plan, with a separate profile only where you have a genuine second location.",
+      },
+    ],
+    servicesTitle: "SEO Services for Glasgow",
+    services: [
+      { icon: "📍", title: "Google Business Profile", text: "Service-area set-up, posts, photos and review replies." },
+      { icon: "🛠", title: "Trades SEO", text: "Service and area pages written for trade customers." },
+      { icon: "⭐", title: "Review Generation", text: "A routine that brings in real reviews after every job." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, mobile, schema and indexing fixes." },
+      { icon: "🖥", title: "Trade Websites", text: "Fast sites with quote forms and click-to-call.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Call Answering", text: "AI agents that answer missed calls and book jobs.", href: "/ai-automation-agency-uk/", linkLabel: "AI Automation UK" },
+    ],
+    caseStudiesTitle: "Contractor, Lead-Generation and SEO Work",
+    caseStudyIds: ["contractor-leads", "roofing-systems", "ai-calling-agent", "progenius-students-seo", "rankmora", "doughi"],
+    pricingTitle: "SEO Plans for Glasgow Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free check of your profile and website. Three-month minimum, then month to month.",
+    pricing: [
+      ["Profile & Reviews", "3 – 6 months", "Small fixed monthly fee in GBP", "Service-area profile, posts, review routine and replies, citations"],
+      ["Trades SEO", "4 – 9 months", "Monthly fee in GBP", "Profile work plus service and area pages, technical fixes and call tracking"],
+      ["Website + SEO", "Build 3 – 5 weeks, then monthly", "Fixed build price, then monthly fee", "New fast trade website followed by ongoing local SEO"],
+    ],
+    areasTitle: "Areas Across Glasgow and Scotland",
+    areasNote: "Remote SEO for businesses that serve these areas; area pages only where you genuinely work.",
+    areas: ["Glasgow City Centre", "West End", "Southside", "East End", "Paisley", "East Kilbride", "Hamilton", "Motherwell", "Clydebank", "Bearsden", "Cumbernauld", "Kilmarnock", "Stirling", "Edinburgh"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-manchester/", label: "SEO Agency Manchester" },
+      { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Should my trades business show its address on Google?", answer: "Not if customers do not visit you. Google's guidelines say service-area businesses should hide the address and list the areas they serve instead." },
+      { question: "How do I get more Google reviews?", answer: "Ask every happy customer straight after the job with a direct review link by text or WhatsApp. A steady flow of recent reviews matters more than a large number of old ones." },
+      { question: "How much does SEO cost for a Glasgow trades business?", answer: "We charge a fixed monthly fee in GBP, with a small plan for profile and reviews only. You get the figure in writing after a free check of your profile and site." },
+      { question: "Can you help if my Google profile was suspended?", answer: "Yes. Suspensions are often caused by a wrong address set-up or keyword-stuffed names. We fix the cause and guide you through the reinstatement request." },
+      { question: "Are you based in Glasgow?", answer: "No. We are a remote team in Rawalpindi, Pakistan, working UK hours for calls. We do not claim a Scottish office." },
+    ],
+    ctaTitle: "Get a free check of your Google profile",
+  },
 ];
