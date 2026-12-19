@@ -83,7 +83,7 @@ jobs:
       - name: Save the live sitemap (to detect changed pages after upload)
         if: env.FTP_SERVER != ''
         continue-on-error: true
-        run: curl -fsS --max-time 30 https://devsynx.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || echo "::warning::Could not fetch the live sitemap."
+        run: curl -fsS --max-time 30 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" https://devsynx.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || echo "::warning::Could not fetch the live sitemap."
 
       - name: Skip deploy (FTP secrets not set yet)
         if: env.FTP_SERVER == ''

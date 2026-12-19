@@ -34,8 +34,14 @@ function changedUrls() {
   let old = new Map();
   if (OLD_SITEMAP && fs.existsSync(OLD_SITEMAP)) old = parseSitemap(fs.readFileSync(OLD_SITEMAP, "utf8"));
   if (old.size === 0) {
-    console.log("::warning::Live sitemap was not available, so no changed pages could be detected.");
-    return [];
+    // The host sometimes answers the CI runner with a bot-check page instead of the sitemap.
+    // Fall back to pages whose lastmod is within the last 2 days (lastmod comes from pageUpdated.ts).
+    console.log("::warning::Live sitemap was not usable; submitting pages with a lastmod in the last 2 days instead.");
+    const cutoff = Date.now() - 2 * 24 * 3600 * 1000;
+    return [...fresh]
+      .filter(([, lastmod]) => lastmod && Date.parse(lastmod) >= cutoff)
+      .map(([loc, lastmod]) => ({ loc, why: "recent lastmod", lastmod }))
+      .sort((a, b) => (b.lastmod || "").localeCompare(a.lastmod || ""));
   }
   const out = [];
   for (const [loc, lastmod] of fresh) {
