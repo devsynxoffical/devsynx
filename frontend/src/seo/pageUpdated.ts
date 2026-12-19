@@ -2,9 +2,10 @@
 // Used for sitemap lastmod. Add or update a line whenever a page's content changes.
 export const PAGE_UPDATED: Record<string, string> = {
   "about": "2026-12-09",
+  "ai-seo-agency": "2026-12-19",
   "app-development-company-austin": "2026-12-14",
   "app-development-company-kuwait": "2026-12-13",
-  "app-development-company-london": "2026-12-14",
+  "app-development-company-london": "2026-12-19",
   "app-development-company-pakistan": "2026-12-09",
   "careers": "2026-12-15",
   "clients": "2026-12-09",

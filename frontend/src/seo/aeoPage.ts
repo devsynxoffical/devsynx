@@ -87,6 +87,7 @@ export const aeoPage: LocalPage = {
   related: [
     { href: "/seo-agency-dubai/", label: "SEO Agency Dubai" },
     { href: "/seo-services-pakistan/", label: "SEO Services Pakistan" },
+    { href: "/seo-services-uk/", label: "SEO Services UK" },
     { href: "/blog/nextjs-seo-optimization-guide/", label: "Next.js SEO Guide" },
     { href: "/ai-automation-agency/", label: "AI Automation Agency" },
   ],
