@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/data/services";
 import { ORGANIZATION_SAME_AS } from "@/seo/metadata";
+import { OPEN_ROLES } from "@/seo/careers";
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -122,6 +123,9 @@ export const Footer: React.FC = () => {
               <li><Link href="/about/" className="footer__link">About Us</Link></li>
               <li><Link href="/team/" className="footer__link">Our Team</Link></li>
               <li><Link href="/careers/" className="footer__link">Careers</Link></li>
+              {OPEN_ROLES.map((r) => (
+                <li key={r.slug}><Link href={`/careers/${r.slug}/`} className="footer__link">Hiring: {r.title}</Link></li>
+              ))}
               <li><a href="https://search.google.com/local/writereview?placeid=ChIJq-63OuTr3zgRfZ8P9q-vAEI" target="_blank" rel="noopener noreferrer" className="footer__link">Review us on Google </a></li>
               <li><Link href="/clients/" className="footer__link">Case Studies</Link></li>
               <li><Link href="/portfolio/" className="footer__link">Portfolio</Link></li>

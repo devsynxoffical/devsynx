@@ -50,7 +50,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "software-house-rawalpindi": "2026-12-10",
   "software-house-sargodha": "2026-12-15",
   "software-house-sialkot": "2026-12-14",
-  "team": "2026-12-10",
+  "team": "2026-12-20",
   "tools": "2026-12-06",
   "web-design-company-abu-dhabi": "2026-12-12",
   "web-development-company-chicago": "2026-12-14",

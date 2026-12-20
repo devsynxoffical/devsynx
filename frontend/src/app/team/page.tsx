@@ -3,6 +3,7 @@ import "@/styles/team.css";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { PageHero } from "@/components/PageHero";
 import { teamMembers } from "@/data/team";
+import { OPEN_ROLES } from "@/seo/careers";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -238,6 +239,17 @@ export default function TeamPage() {
             <Link href="/careers/" className="btn btn--primary btn--lg">
               View Careers &amp; Open Roles
             </Link>
+            {OPEN_ROLES.length > 0 && (
+              <p style={{ marginTop: "20px" }}>
+                Open now:{" "}
+                {OPEN_ROLES.map((r, i) => (
+                  <React.Fragment key={r.slug}>
+                    {i > 0 && " · "}
+                    <Link href={`/careers/${r.slug}/`} style={{ color: "var(--color-primary)", fontWeight: 600, textDecoration: "underline" }}>{r.title}</Link>
+                  </React.Fragment>
+                ))}
+              </p>
+            )}
           </AnimatedSection>
         </div>
       </section>
