@@ -27,7 +27,8 @@ export function WhatsAppFloat() {
         }
         if (msg) e.currentTarget.href = `https://wa.me/923029462542?text=${encodeURIComponent(msg)}`;
         const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-        w.gtag?.("event", "generate_lead", { method: "whatsapp_float", page: pathname });
+        w.gtag?.("event", "whatsapp_click", { page: pathname, link_text: "floating button" });
+        w.gtag?.("event", "contact_click", { method: "whatsapp_float", page: pathname });
       }}
     >
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
