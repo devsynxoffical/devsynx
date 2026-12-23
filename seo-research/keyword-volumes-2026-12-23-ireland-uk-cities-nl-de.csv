@@ -1,0 +1,86 @@
+country,keyword,volume,trend,kd,cpc,competition,intent
+IE,seo dublin,720,—,32,9.57,0.24,informational
+IE,web design dublin,720,—,63,8.84,0.44,commercial
+IE,seo agency dublin,590,—,52,30.23,0.11,commercial
+IE,seo company dublin,590,—,37,30.23,0.11,commercial
+IE,web design ireland,480,—,71,8.21,0.60,commercial
+IE,web development ireland,390,—,61,20.82,0.53,commercial
+IE,web design company dublin,320,—,39,23.43,0.42,commercial
+IE,web development dublin,320,—,29,23.43,0.42,commercial
+IE,digital marketing agency dublin,260,—,35,13.61,0.56,commercial
+IE,web design cork,260,—,14,9.22,0.60,commercial
+IE,digital marketing agency ireland,140,—,26,23.88,0.49,commercial
+IE,seo agency ireland,140,—,15,36.29,0.19,commercial
+IE,seo company ireland,140,—,17,18.68,0.18,commercial
+IE,seo cork,140,—,1,—,0.11,navigational
+IE,seo services dublin,140,—,0,—,0.21,commercial
+IE,app development ireland,110,—,13,35.34,0.28,commercial
+IE,mobile app development ireland,110,—,13,35.34,0.28,commercial
+IE,seo services ireland,110,—,12,32.20,0.29,commercial
+IE,app developers ireland,90,—,13,66.30,0.57,commercial
+IE,ecommerce website design ireland,70,—,4,9.27,0.31,commercial
+IE,seo galway,70,—,0,—,0.11,navigational
+IE,app development dublin,30,—,52,14.23,0.35,commercial
+IE,app developers dublin,10,—,52,—,0.08,commercial
+IE,app development company ireland,10,—,—,—,—,navigational
+IE,custom software development ireland,10,—,—,—,0.30,commercial
+IE,software development company ireland,10,—,35,—,0.75,commercial
+IE,software development dublin,10,—,34,6.81,0.57,commercial
+IE,web development company ireland,10,—,61,—,0.71,commercial
+IE,ai automation agency ireland,—,—,—,—,—,navigational
+UK,web development manchester,880,—,15,12.46,0.44,commercial
+UK,web design edinburgh,720,—,16,10.36,0.45,commercial
+UK,web design manchester,720,—,88,14.90,0.52,commercial
+UK,seo liverpool,590,—,3,11.95,0.42,commercial
+UK,seo belfast,480,—,4,10.13,0.28,commercial
+UK,seo agency liverpool,320,—,0,13.26,0.33,commercial
+UK,seo edinburgh,320,—,9,11.80,0.28,informational
+UK,seo agency cardiff,260,—,7,7.78,0.13,commercial
+UK,seo agency edinburgh,260,—,3,9.84,0.34,commercial
+UK,seo agency newcastle,260,—,0,25.99,0.23,commercial
+UK,seo cardiff,260,—,29,—,0.32,commercial
+UK,seo agency belfast,210,—,3,88.31,0.68,commercial
+UK,seo agency nottingham,210,—,0,16.20,0.17,commercial
+UK,seo agency southampton,210,—,0,8.92,0.44,commercial
+UK,seo agency leicester,170,—,0,—,0.49,commercial
+UK,seo agency sheffield,170,—,0,—,0.47,commercial
+UK,app developers manchester,90,—,0,60.32,0.63,commercial
+UK,app development manchester,90,—,0,—,0.54,commercial
+UK,app development birmingham,50,—,0,—,0.21,commercial
+UK,web development birmingham,50,—,14,6.50,0.49,commercial
+NL,website laten maken,4400,—,29,13.84,0.65,commercial
+NL,seo bureau,880,—,42,26.80,0.25,commercial
+NL,app laten maken,260,—,11,25.30,0.65,transactional
+NL,seo bureau amsterdam,210,—,0,28.83,0.47,commercial
+NL,seo amsterdam,170,—,10,13.63,0.40,commercial
+NL,software ontwikkeling,170,—,10,10.45,0.10,informational
+NL,web design amsterdam,170,—,15,7.83,0.86,commercial
+NL,webdesign amsterdam,170,—,2,7.83,0.86,commercial
+NL,seo agency amsterdam,30,—,6,24.96,0.81,commercial
+NL,web development amsterdam,30,—,15,11.38,0.67,commercial
+NL,seo agency netherlands,20,—,—,154.12,0.43,commercial
+NL,app developers netherlands,10,—,—,—,—,navigational
+NL,app development amsterdam,10,—,50,—,1,commercial
+NL,offshore software development,10,—,—,—,—,commercial
+NL,outsourcing software development,10,—,50,—,—,commercial
+NL,software development amsterdam,10,—,—,—,0.71,commercial
+NL,software development company netherlands,10,—,—,2.48,0.71,commercial
+DE,softwareentwicklung,18100,—,0,14.17,0.03,informational
+DE,seo agentur,3600,—,39,24.74,0.68,commercial
+DE,seo agentur münchen,2900,—,33,7.62,0.17,commercial
+DE,webdesign agentur,2900,—,62,13.03,0.62,commercial
+DE,seo agentur berlin,2400,—,25,14.60,0.34,commercial
+DE,webentwicklung,1300,—,17,7.20,0.44,informational
+DE,app entwicklung,590,—,2,26.69,0.58,informational
+DE,app entwickler,390,—,13,36.93,0.64,navigational
+DE,app agentur,260,—,24,25.10,0.69,navigational
+DE,web development berlin,90,—,14,—,0.17,commercial
+DE,seo agency berlin,20,—,27,13.23,0.38,commercial
+DE,seo agency germany,20,—,0,—,0.10,commercial
+DE,software outsourcing,20,—,0,18.30,0.69,commercial
+DE,app development berlin,10,—,—,—,—,commercial
+DE,nearshore software development,10,—,—,—,—,commercial
+DE,offshore software development,10,—,62,—,—,commercial
+DE,software development berlin,10,—,—,—,0.18,commercial
+DE,software development company germany,10,—,—,0.60,0.86,commercial
+DE,web development company germany,10,—,—,—,—,commercial

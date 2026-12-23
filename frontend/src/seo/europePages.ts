@@ -133,6 +133,7 @@ export const europePages: LocalPage[] = [
       { href: "/web-design-company-london/", label: "Web Design London" },
       { href: "/app-development-company-london/", label: "App Development London" },
       { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-dublin/", label: "SEO Services Ireland" },
     ],
     faqs: [
       { question: "Which European countries do you work with?", answer: "We work with clients anywhere in Europe. Most of our European work so far has been for the UK, Ireland and Germany, and we also serve the Netherlands, Belgium, France, Switzerland, Austria, the Nordic countries, Spain, Portugal, Italy, Poland and others, all remotely." },
@@ -252,6 +253,10 @@ export const europePages: LocalPage[] = [
       { href: "/seo-agency-bristol/", label: "SEO Agency Bristol" },
       { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
       { href: "/seo-agency-glasgow/", label: "SEO Agency Glasgow" },
+      { href: "/seo-agency-edinburgh/", label: "SEO Agency Edinburgh" },
+      { href: "/seo-agency-liverpool/", label: "SEO Agency Liverpool" },
+      { href: "/seo-agency-belfast/", label: "SEO Agency Belfast" },
+      { href: "/seo-agency-dublin/", label: "SEO Agency Dublin" },
     ],
     faqs: [
       { question: "How much do SEO services cost in the UK?", answer: "We charge a fixed monthly fee in GBP that depends on the size of the site and how competitive your market is. You get the exact figure in writing after a free audit, before you commit. Because our team is in Pakistan, our fees are well below typical London agency retainers." },

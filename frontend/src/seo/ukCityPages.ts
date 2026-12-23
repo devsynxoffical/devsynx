@@ -534,4 +534,416 @@ export const ukCityPages: LocalPage[] = [
     ],
     ctaTitle: "Get a free check of your Google profile",
   },
+  /* ---------------- Liverpool ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-liverpool",
+    path: "/seo-agency-liverpool/",
+    navLabel: "SEO Agency Liverpool",
+    metaTitle: "SEO Agency Liverpool | Hospitality & Visitor SEO",
+    metaDescription:
+      "SEO for Liverpool hotels, restaurants, bars, tours, venues and retailers: Google Business Profile, booking-focused pages, reviews and technical fixes. Fixed GBP fee.",
+    keywords: ["seo agency liverpool", "seo liverpool", "seo company liverpool", "seo services liverpool", "local seo liverpool", "restaurant seo liverpool"],
+    placeLabel: "Liverpool",
+    areaServed: ["Liverpool", "Wirral", "Knowsley", "Sefton", "Merseyside"],
+    breadcrumbs: crumbs("SEO Agency Liverpool", "/seo-agency-liverpool/"),
+    badge: "SEO for Liverpool's visitor economy",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Liverpool",
+    h1After: "Hospitality & Retail",
+    quickAnswer:
+      "DEVSYNX helps Liverpool hotels, restaurants, bars, tour operators, venues and independent shops get found by the visitors and locals searching for them. We tidy up your Google Business Profile, build pages around how people plan a trip or a night out, set up a reviews routine and fix the technical side of your site, for a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, and keeps UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Liverpool business.",
+    introTag: "Liverpool",
+    introTitle: "A City Where Visitors Search Before They Arrive",
+    intro: [
+      "Liverpool draws people for football, music, the waterfront, concerts at its arenas and a busy calendar of events, alongside a large student population. Most of those visitors decide where to eat, stay and go before they arrive, and they decide on their phones: 'restaurants near Albert Dock', 'hotels near Anfield', 'things to do in Liverpool this weekend', 'bars on Bold Street'.",
+      "For a hospitality or leisure business, those searches are won mostly in Google's map results and in the first few organic listings. The deciding factors are a complete and active Business Profile, plenty of recent reviews, photos that show what the place is really like, and a website that loads fast on a phone and makes booking easy. Big booking platforms and listing sites take the rest, and they charge commission for every guest they send.",
+      "Our work is to win more of that demand directly. We look at what people actually search around your location and calendar, make your profile and pages answer those searches, and make sure a visitor can book, reserve or buy without friction.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Liverpool Businesses",
+      cards: [
+        { icon: "📍", title: "Map Results", text: "Business Profile categories, opening hours for event days, menus, attributes, photos and weekly posts." },
+        { icon: "📅", title: "Event & Season Pages", text: "Pages for match days, concerts, graduation weeks and peak weekends, published ahead of the searches." },
+        { icon: "⭐", title: "Reviews That Keep Coming", text: "A simple routine that asks every happy guest for a review, plus a reply to every review you receive." },
+        { icon: "🛒", title: "Direct Bookings", text: "Fast mobile pages, clear booking buttons and tracking so you can see which searches bring guests." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Liverpool Hospitality and Retail",
+    guide: [
+      {
+        heading: "Plan around the calendar, not just the keyword",
+        content:
+          "Searches in Liverpool rise and fall with the fixture list, concert dates, university terms and holidays. A hotel near the stadiums, a bar near the arena or a restaurant on the waterfront can predict most of its busiest weeks months ahead. We build a simple content calendar so the right page or Business Profile post is live a few weeks before each peak, when people start planning.",
+      },
+      {
+        heading: "Make the Business Profile do the selling",
+        content:
+          "For 'near me' and 'near [landmark]' searches, the map pack often decides the outcome before anyone visits a website. We choose the right primary and secondary categories, keep holiday and event-day hours accurate, add menus, services and booking links, and replace stock images with real photos of rooms, dishes and spaces. Small details such as wheelchair access, outdoor seating or group bookings appear as attributes that help you match more searches.",
+      },
+      {
+        heading: "Answer the questions visitors ask",
+        content:
+          "People planning a trip want practical answers: how far it is from Lime Street station, whether there is parking, if you take large groups, whether children or dogs are welcome, and what is nearby. Pages that answer these clearly rank better and convert better, and they are also the kind of content AI assistants quote when someone asks for a recommendation.",
+      },
+      {
+        heading: "Reduce reliance on booking platforms",
+        content:
+          "Third-party platforms are useful, but every booking they send costs commission. When your own site ranks for your name plus searches such as 'boutique hotel Liverpool city centre' or 'private dining Liverpool', more guests book directly. We make sure your brand searches lead to your own site, your booking engine is linked properly, and your rates and availability are easy to find.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Liverpool. We hold calls in UK hours, share a log of every change, and send a monthly report from your own Google accounts showing calls, direction requests, website visits and bookings where they can be tracked.",
+      },
+    ],
+    servicesTitle: "SEO Services for Liverpool",
+    services: [
+      { icon: "📍", title: "Google Business Profile", text: "Set-up, categories, posts, photos and review replies." },
+      { icon: "🍽", title: "Hospitality SEO", text: "Hotels, restaurants, bars, tours and venues." },
+      { icon: "🛍", title: "Retail & E-commerce SEO", text: "Independent shops and online stores." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, mobile, schema and indexing fixes." },
+      { icon: "🖥", title: "Booking-Ready Websites", text: "Fast sites with clear booking and enquiry paths.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear answers that AI assistants can recommend.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "SEO, Retail and Booking Projects",
+    caseStudyIds: ["doughi", "progenius-students-seo", "rankmora", "productboxeswholesale", "spicify-app", "acutepharmacy"],
+    pricingTitle: "SEO Plans for Liverpool Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free check of your profile and website. Three-month minimum, then month to month.",
+    pricing: [
+      ["Profile & Reviews", "3 – 6 months", "Small fixed monthly fee in GBP", "Business Profile set-up and posts, review routine and replies, photo plan"],
+      ["Hospitality & Retail SEO", "4 – 9 months", "Monthly fee in GBP", "Profile work plus event and service pages, technical fixes, booking tracking"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Liverpool and Merseyside",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely trade.",
+    areas: ["Liverpool City Centre", "Albert Dock", "Baltic Triangle", "Ropewalks", "Bold Street", "Anfield", "Allerton", "Woolton", "Crosby", "Southport", "Birkenhead", "Wirral", "St Helens", "Knowsley"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-manchester/", label: "SEO Agency Manchester" },
+      { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "How can a Liverpool restaurant or hotel get into the Google map results?", answer: "Choose the right categories, keep hours accurate including event days, add real photos, menus and booking links, post regularly and build a steady flow of recent reviews. Distance to the searcher also matters, so the profile has to be complete to win when you are not the closest." },
+      { question: "Can SEO reduce our booking platform commission?", answer: "It can reduce how much you rely on platforms. When your own site ranks for your name and for searches like 'boutique hotel Liverpool city centre', more guests book directly instead of through a third party." },
+      { question: "How much does SEO cost for a Liverpool business?", answer: "A fixed monthly fee in GBP, with a small plan for profile and reviews only. You get the figure in writing after a free check of your profile and site." },
+      { question: "Do you write content about local events?", answer: "Yes, where it helps your guests: match-day and concert pages, seasonal menus and offers, and guides to what is nearby. We only publish what is accurate and useful." },
+      { question: "Are you based in Liverpool?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Liverpool office." },
+    ],
+    ctaTitle: "Get a free check of your Google presence",
+  },
+
+  /* ---------------- Edinburgh ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-edinburgh",
+    path: "/seo-agency-edinburgh/",
+    navLabel: "SEO Agency Edinburgh",
+    metaTitle: "SEO Agency Edinburgh | SEO for Tech & Startups",
+    metaDescription:
+      "SEO for Edinburgh tech companies, startups and B2B firms: technical SEO, product and comparison pages, content that wins demos, and AI search visibility. GBP fee.",
+    keywords: ["seo agency edinburgh", "seo edinburgh", "seo company edinburgh", "seo services edinburgh", "saas seo edinburgh", "b2b seo scotland"],
+    placeLabel: "Edinburgh",
+    areaServed: ["Edinburgh", "Leith", "Livingston", "Midlothian", "Scotland"],
+    breadcrumbs: crumbs("SEO Agency Edinburgh", "/seo-agency-edinburgh/"),
+    badge: "SEO for Scottish tech firms",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Edinburgh",
+    h1After: "Tech & B2B Companies",
+    quickAnswer:
+      "DEVSYNX provides SEO for Edinburgh software companies, startups and B2B firms. We fix the technical issues common on product sites built with JavaScript frameworks, build the product, use-case and comparison pages that buyers search before booking a demo, and make your content clear enough to be cited in AI answers. You pay a fixed monthly fee in GBP. Our team is a software house in Rawalpindi, Pakistan, working UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like to talk about SEO for our Edinburgh company.",
+    introTag: "Edinburgh",
+    introTitle: "Selling Software to Buyers Who Research Alone",
+    intro: [
+      "Edinburgh has one of the UK's strongest tech scenes outside London, built on its universities, fintech and data companies, and a steady stream of startups. Many of these businesses sell to customers across the UK, Europe and North America, so their SEO is not local at all: it is about being found by a buyer in another country who is comparing tools.",
+      "B2B buyers now do most of their research before they speak to anyone. They search for the problem, then for categories of tool, then for comparisons and alternatives, and increasingly they ask AI assistants for a shortlist. A product site that only has a homepage, a features page and a pricing page misses almost all of those searches.",
+      "Because DEVSYNX is a software house as well as an SEO team, we understand how product sites are built. We can work directly in your Next.js, React or headless CMS codebase, or alongside your developers, to fix rendering, speed and indexing problems that marketing teams often cannot change on their own.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "SEO Built for Product Companies",
+      cards: [
+        { icon: "⚙", title: "Technical SEO for Modern Stacks", text: "Server rendering, routing, canonical tags, sitemaps and Core Web Vitals on React, Next.js and headless sites." },
+        { icon: "📄", title: "Use-Case & Industry Pages", text: "One page per job your product does and per industry you sell to, written around real buyer searches." },
+        { icon: "⚖", title: "Comparison & Alternative Pages", text: "Honest 'X vs Y' and 'alternatives to' pages that capture buyers late in their research." },
+        { icon: "🤖", title: "AI Answer Visibility", text: "Clear definitions, specs and FAQs so AI assistants can understand and cite your product." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Edinburgh Tech Companies",
+    guide: [
+      {
+        heading: "Fix what blocks Google from your product site",
+        content:
+          "Many startup sites are built as single-page apps or on frameworks where content appears only after JavaScript runs. Google can render JavaScript, but slowly and not always completely, so pages can go unindexed or show the wrong title. We check what Google actually sees, move important content to server-rendered or static pages, and clean up canonical tags, redirects and sitemaps. We can make the changes ourselves in your repository if you want us to.",
+      },
+      {
+        heading: "Map content to the buying journey",
+        content:
+          "We group searches by stage: the problem ('how to reconcile multi-currency payments'), the category ('expense management software for startups'), the comparison ('Tool A vs Tool B') and the brand. Each stage gets the right type of page, linked so a reader can move from learning to evaluating to booking a demo. That is how SEO turns into pipeline rather than just traffic.",
+      },
+      {
+        heading: "Write with your product experts",
+        content:
+          "Generic articles do not convince technical buyers. We interview your founders, engineers or product managers, use real screenshots and examples, and publish under their names. That gives the content the experience and expertise Google looks for and gives buyers a reason to trust it.",
+      },
+      {
+        heading: "Measure demos, not just visits",
+        content:
+          "We connect Search Console, analytics and your CRM or demo form so each month's report shows which pages and searches produced sign-ups, trials or demo requests. That tells you where to spend the next month's effort.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Edinburgh. We join your planning calls in UK hours, work in your tools such as GitHub, Notion or Jira, and keep a shared log of every change.",
+      },
+    ],
+    servicesTitle: "SEO Services for Edinburgh",
+    services: [
+      { icon: "⚙", title: "Technical SEO", text: "Rendering, speed, indexing and migrations on modern stacks." },
+      { icon: "📄", title: "SaaS & B2B Content", text: "Use-case, industry and comparison pages." },
+      { icon: "🌍", title: "International SEO", text: "Targeting UK, EU and US buyers from one site." },
+      { icon: "🔗", title: "Digital PR & Links", text: "Data stories and expert comment that earn links." },
+      { icon: "💻", title: "Product Site Builds", text: "Fast Next.js marketing sites and docs.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Structured content that AI assistants cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "SaaS, Product and SEO Work",
+    caseStudyIds: ["rankmora", "progenius-students-seo", "quickdoctor-ie", "mdt-control", "spicify-app", "doughi"],
+    pricingTitle: "SEO Plans for Edinburgh Companies",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Development work on your codebase can be included or quoted separately.",
+    pricing: [
+      ["Startup SEO", "4 – 9 months", "Monthly fee in GBP", "Technical fixes, use-case and comparison pages, monthly content, reporting"],
+      ["Scale-up SEO", "6 – 12 months", "Monthly fee in GBP", "Everything above plus international targeting, digital PR and CRM-linked reporting"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Rendering and indexing audit, prioritised fixes, walkthrough with your developers"],
+    ],
+    areasTitle: "Areas Across Edinburgh and the Lothians",
+    areasNote: "Remote SEO for companies in Edinburgh and across Scotland, selling locally or worldwide.",
+    areas: ["Edinburgh City Centre", "Old Town", "New Town", "Leith", "Haymarket", "Quartermile", "Fountainbridge", "Edinburgh Park", "South Gyle", "Musselburgh", "Livingston", "Dalkeith", "Dunfermline", "Glasgow"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-glasgow/", label: "SEO Agency Glasgow" },
+      { href: "/ai-seo-agency/", label: "AI SEO Agency" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Can Google index a React or Next.js website properly?", answer: "Yes, if it is set up correctly. Content that appears only after JavaScript runs can be indexed late or incompletely, so we make sure key pages are server-rendered or static, with correct titles, canonical tags and sitemaps." },
+      { question: "Should a startup write comparison pages about competitors?", answer: "Yes, if they are honest. Buyers search 'X vs Y' and 'alternatives to X' late in their research, so fair comparison pages often bring some of the highest-intent visits a product site gets." },
+      { question: "Can you work directly in our codebase?", answer: "Yes. DEVSYNX is a software house, so we can make SEO changes in your repository through pull requests, or work alongside your own developers." },
+      { question: "How much does SEO cost for an Edinburgh tech company?", answer: "A fixed monthly fee in GBP depending on the size of the site, the markets you target and how much content is needed. You get the figure in writing after a free audit." },
+      { question: "Are you based in Edinburgh?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim an Edinburgh office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your product site",
+  },
+
+  /* ---------------- Belfast ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-belfast",
+    path: "/seo-agency-belfast/",
+    navLabel: "SEO Agency Belfast",
+    metaTitle: "SEO Agency Belfast | SEO for UK & Ireland Markets",
+    metaDescription:
+      "SEO for Belfast and Northern Ireland businesses selling into both the UK and Ireland: one site, two markets, GBP and EUR, local SEO and technical fixes.",
+    keywords: ["seo agency belfast", "seo belfast", "seo company belfast", "seo services belfast", "seo northern ireland", "local seo belfast"],
+    placeLabel: "Belfast",
+    areaServed: ["Belfast", "Lisburn", "Newry", "Derry", "Northern Ireland"],
+    breadcrumbs: crumbs("SEO Agency Belfast", "/seo-agency-belfast/"),
+    badge: "SEO for UK and Irish customers",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Belfast",
+    h1After: "Businesses",
+    quickAnswer:
+      "DEVSYNX helps Belfast and Northern Ireland businesses rank with customers on both sides of the border and across Great Britain. We set up your site and Google profiles so they serve UK and Irish searchers correctly, with the right currency, delivery and contact details for each, and we handle local SEO, content and technical fixes for a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Belfast business.",
+    introTag: "Belfast",
+    introTitle: "One Business, Two Markets",
+    intro: [
+      "A Belfast business often sells to three audiences at once: customers in Northern Ireland, customers in the Republic of Ireland, and customers in Great Britain. They search on different versions of Google, pay in different currencies, expect different delivery terms and sometimes use different words for the same thing.",
+      "Many Northern Irish websites are set up for only one of those audiences, usually by accident. Prices appear only in sterling, delivery pages say nothing about the Republic, the Business Profile lists a single service area, and Google shows the site mainly to searchers in Northern Ireland. Customers in Dublin or Manchester who would happily buy never find it.",
+      "We look at where your customers actually are, then set the site, content and profiles up to reach each group properly. For local service businesses that means strong local SEO across Belfast and the surrounding towns. For e-commerce, B2B and professional firms it often means deliberately targeting Ireland and Great Britain as well.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Belfast Businesses",
+      cards: [
+        { icon: "🌍", title: "UK and Ireland Targeting", text: "Clear currency, delivery and contact details for each market, and the right technical signals so Google shows the right pages." },
+        { icon: "📍", title: "Local SEO in Northern Ireland", text: "Business Profile, reviews and pages for the towns and counties you really serve." },
+        { icon: "🛒", title: "Cross-Border E-commerce", text: "Product and delivery pages that answer the questions customers in both markets ask." },
+        { icon: "🔍", title: "Technical SEO", text: "Speed, indexing, schema and clean structure so every page can rank." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Belfast Businesses",
+    guide: [
+      {
+        heading: "Decide which markets each page is for",
+        content:
+          "Not every page needs to target every market. A plumber in Lisburn needs local searches; an online retailer in Belfast may sell more in Dublin and Glasgow than in Belfast itself. We start by checking where your sales and enquiries come from and where your Search Console impressions are, then agree which pages target Northern Ireland, which target the Republic, and which target the whole of the UK.",
+      },
+      {
+        heading: "Make prices, delivery and contact details clear",
+        content:
+          "Irish customers want to see euro prices, delivery times and costs to the Republic, and return terms that apply to them. Customers in Great Britain want to know delivery is UK-wide. Showing this clearly helps people buy and also helps Google understand who the page serves. Where it makes sense, we set up separate sections or pages for each market with correct hreflang tags, rather than duplicating the whole site.",
+      },
+      {
+        heading: "Local SEO across Belfast and the six counties",
+        content:
+          "For businesses that serve customers locally, the Google Business Profile does most of the work: correct categories, service areas such as Belfast, Lisburn, Newtownabbey and Bangor, photos of real work, regular posts and a steady flow of reviews. We set it up, manage it monthly and build website pages only for the places you genuinely cover.",
+      },
+      {
+        heading: "Content that reflects local terms",
+        content:
+          "Searchers in Northern Ireland, the Republic and Great Britain sometimes describe the same need differently, and regulations, grants and terms can differ too. We check the real search terms in each market and write content that uses the words your customers use, without pretending to be local where you are not.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Belfast. We keep UK hours for calls, share a log of every change, and send a monthly report from your own Google accounts showing results for each market you target.",
+      },
+    ],
+    servicesTitle: "SEO Services for Belfast",
+    services: [
+      { icon: "📍", title: "Local SEO", text: "Business Profile, reviews and town pages across Northern Ireland." },
+      { icon: "🌍", title: "UK & Ireland SEO", text: "Market targeting, hreflang and cross-border content." },
+      { icon: "🛒", title: "E-commerce SEO", text: "Shopify and WooCommerce stores selling into both markets." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, schema, indexing and migrations." },
+      { icon: "🖥", title: "Website Builds", text: "Fast sites with multi-currency checkout.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear answers that AI assistants can cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "SEO, E-commerce and Irish Projects",
+    caseStudyIds: ["quickdoctor-ie", "doughi", "productboxeswholesale", "progenius-students-seo", "rankmora", "acutepharmacy"],
+    pricingTitle: "SEO Plans for Belfast Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews, town pages, technical fixes"],
+      ["UK & Ireland SEO", "6 – 12 months", "Monthly fee in GBP", "Market targeting, hreflang, cross-border content and links"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Belfast and Northern Ireland",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely work.",
+    areas: ["Belfast City Centre", "Titanic Quarter", "Cathedral Quarter", "Lisburn", "Newtownabbey", "Bangor", "Holywood", "Carrickfergus", "Antrim", "Newry", "Armagh", "Derry", "Coleraine", "Dublin"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-dublin/", label: "SEO Agency Dublin" },
+      { href: "/seo-agency-glasgow/", label: "SEO Agency Glasgow" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Can one website rank in both Northern Ireland and the Republic of Ireland?", answer: "Yes. Show clear prices, delivery and contact details for each market, and where needed use separate sections with hreflang tags so Google shows the right version to each searcher." },
+      { question: "Should I show prices in euro as well as sterling?", answer: "If you sell to customers in the Republic, yes. Euro prices and clear delivery terms make buying easier and help Google understand the page serves Irish customers." },
+      { question: "How much does SEO cost for a Belfast business?", answer: "A fixed monthly fee in GBP depending on the number of markets and the size of your site. You get the figure in writing after a free audit." },
+      { question: "Do you work with service businesses as well as online shops?", answer: "Yes. Local service firms mostly need Business Profile work, reviews and town pages; online shops and B2B firms usually need wider UK and Ireland targeting." },
+      { question: "Are you based in Belfast?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Northern Ireland office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your business",
+  },
+
+  /* ---------------- Dublin ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-dublin",
+    path: "/seo-agency-dublin/",
+    navLabel: "SEO Agency Dublin",
+    metaTitle: "SEO Agency Dublin | SEO Services Ireland",
+    metaDescription:
+      "SEO for Dublin and Irish businesses: technical SEO, local SEO across Ireland, healthcare and professional services content, GDPR-aware tracking. Fixed EUR fee.",
+    keywords: ["seo agency dublin", "seo dublin", "seo company dublin", "seo services dublin", "seo services ireland", "seo company ireland", "seo agency ireland", "seo cork"],
+    placeLabel: "Dublin",
+    areaServed: ["Dublin", "Cork", "Galway", "Limerick", "Ireland"],
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Europe", path: "/europe/" },
+      { name: "SEO Agency Dublin", path: "/seo-agency-dublin/" },
+    ],
+    pricingColumns: ["Plan", "Typical Timeframe", "How It's Priced", "What's Included"],
+    badge: "SEO for Irish businesses",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Dublin",
+    h1After: "& Ireland",
+    quickAnswer:
+      "DEVSYNX provides SEO for businesses in Dublin and across Ireland, including Cork, Galway and Limerick. We fix technical problems, build pages around what Irish customers search on Google, handle local SEO and set up GDPR-aware tracking, for a fixed monthly fee in euro. We have built an Irish telehealth platform, QuickDoctor, so we know the trust and privacy standards Irish users expect. Our team works remotely from Rawalpindi, Pakistan, on Irish business hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my business in Ireland.",
+    introTag: "Dublin",
+    introTitle: "Ranking in Ireland Is Not the Same as Ranking in the UK",
+    intro: [
+      "Irish customers search on Google with Irish results: Irish businesses, .ie domains, Irish directories and Irish news sites. A site that ranks well in the UK can still be almost invisible in Ireland if it shows only sterling prices, has no Irish address or service areas, and is linked to mainly from British websites. The reverse is also true for Irish companies trying to sell into the UK.",
+      "Dublin itself is a competitive search market. Many large technology, pharmaceutical and financial companies have their European headquarters in the city, so agencies, recruiters, consultancies and B2B suppliers all compete for the same searches. Outside Dublin, competition in Cork, Galway and Limerick is usually lower, and a well-built local presence can win quickly.",
+      "We build SEO around the Irish market specifically: euro pricing, Irish terms and regulations, Irish directories and publications for links, and local SEO for the counties you serve. Because the Irish Data Protection Commission is the lead GDPR regulator for many large tech firms, Irish users and businesses are also more alert to privacy, so we set up analytics and consent properly from the start.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Irish Businesses",
+      cards: [
+        { icon: "🌍", title: "Irish Market Targeting", text: "Euro prices, Irish contact details and service areas, .ie or Irish-section set-up, and Irish search terms." },
+        { icon: "🩺", title: "Healthcare & Professional SEO", text: "Expert-reviewed content for clinics, telehealth, legal and financial firms, where Google is strictest." },
+        { icon: "📍", title: "Local SEO Across Ireland", text: "Business Profiles, reviews and pages for Dublin areas and towns across the country." },
+        { icon: "🔒", title: "GDPR-Aware Tracking", text: "Consent-respecting analytics and conversion tracking that still shows which searches bring enquiries." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Dublin and Irish Businesses",
+    guide: [
+      {
+        heading: "Make Google see you as an Irish business",
+        content:
+          "Google decides which country a site serves from many signals: the domain, the language and spelling, the currency, the address and phone details, the service areas on the Business Profile and the sites that link to it. We check each one and fix the gaps, whether that means moving content to a .ie domain, adding an Irish section with hreflang, or simply making euro pricing and Irish delivery terms visible.",
+      },
+      {
+        heading: "Target the searches Irish customers use",
+        content:
+          "Irish searchers often use different terms from British ones, and many services depend on Irish rules: tax, planning, health insurance, employment and grants all differ. Content written for the UK and lightly edited rarely ranks in Ireland. We research Irish search terms and write pages that reflect the Irish situation, checked by your team for accuracy.",
+      },
+      {
+        heading: "Healthcare and trust-sensitive sectors",
+        content:
+          "We built QuickDoctor, an Irish online doctor and prescription platform, so we understand the standard of clarity and trust that healthcare pages need. For clinics, pharmacies, telehealth services and professional firms, we publish content reviewed by qualified staff, show credentials and registrations clearly, and mark them up with structured data so Google can connect the content to real experts.",
+      },
+      {
+        heading: "Local SEO beyond Dublin",
+        content:
+          "Searches such as 'SEO Cork' or 'accountant Galway' are often far less competitive than their Dublin equivalents. If you serve customers around the country, we build a strong Business Profile for each real location, a steady review routine and pages for the counties and towns you genuinely cover. We do not create pages for places you do not serve.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "Our team is in Rawalpindi, Pakistan, 4 to 5 hours ahead of Dublin, so your morning is our afternoon. We hold calls in Irish business hours, share a log of every change, and send a monthly report from your own Google accounts. You own every account and every page we create.",
+      },
+    ],
+    servicesTitle: "SEO Services in Ireland",
+    services: [
+      { icon: "🔍", title: "Technical SEO", text: "Speed, indexing, schema, migrations and domain moves." },
+      { icon: "📍", title: "Local SEO", text: "Business Profiles and reviews in Dublin, Cork, Galway and beyond." },
+      { icon: "🩺", title: "Healthcare SEO", text: "Clinics, pharmacies and telehealth services." },
+      { icon: "🛒", title: "E-commerce SEO", text: "Irish online stores and cross-border sellers." },
+      { icon: "🖥", title: "Website Builds", text: "Fast, GDPR-ready websites.", href: "/europe/", linkLabel: "Services Across Europe" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Content AI assistants can understand and cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "Irish, Healthcare and SEO Projects",
+    caseStudyIds: ["quickdoctor-ie", "acutepharmacy", "progenius-students-seo", "rankmora", "doughi", "mdt-control"],
+    pricingTitle: "SEO Plans for Irish Businesses",
+    pricingNote: "Fixed monthly fees in EUR, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in EUR", "Business Profile, reviews, area pages, technical fixes"],
+      ["Growth SEO", "6 – 12 months", "Monthly fee in EUR", "Irish market targeting, content plan, links from Irish sites, conversion tracking"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price in EUR", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas We Cover in Ireland",
+    areasNote: "Remote SEO for businesses anywhere in Ireland; local pages only for areas you genuinely serve.",
+    areas: ["Dublin City Centre", "Docklands", "Sandyford", "Dún Laoghaire", "Swords", "Tallaght", "Blanchardstown", "Bray", "Cork", "Galway", "Limerick", "Waterford", "Kilkenny", "Athlone"],
+    related: [
+      { href: "/europe/", label: "Services Across Europe" },
+      { href: "/seo-agency-belfast/", label: "SEO Agency Belfast" },
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/ai-seo-agency/", label: "AI SEO Agency" },
+    ],
+    faqs: [
+      { question: "Do I need a .ie domain to rank in Ireland?", answer: "Not always, but it helps. A .ie domain is a strong signal that the site serves Irish customers. A .com can also rank in Ireland if it shows euro prices, Irish contact details and Irish service areas, and is linked to by Irish websites." },
+      { question: "How much does SEO cost in Ireland with DEVSYNX?", answer: "A fixed monthly fee in euro based on the size of your site and how competitive your sector is. You get the figure in writing after a free audit. Because our team is in Pakistan, it is usually well below Dublin agency retainers." },
+      { question: "Is it easier to rank in Cork or Galway than in Dublin?", answer: "Usually, yes. Local searches outside Dublin tend to have fewer strong competitors, so a complete Business Profile, good reviews and a clear local page can reach the top results faster." },
+      { question: "Is your tracking GDPR compliant?", answer: "We set up analytics and conversion tracking with a proper consent banner and only the data you need, so you can measure results without breaching GDPR." },
+      { question: "Are you based in Dublin?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in Irish business hours. We do not claim an Irish office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your Irish business",
+  },
 ];
