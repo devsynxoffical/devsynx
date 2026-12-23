@@ -946,4 +946,411 @@ export const ukCityPages: LocalPage[] = [
     ],
     ctaTitle: "Get a free SEO audit for your Irish business",
   },
+  /* ---------------- Newcastle ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-newcastle",
+    path: "/seo-agency-newcastle/",
+    navLabel: "SEO Agency Newcastle",
+    metaTitle: "SEO Agency Newcastle | B2B & Industrial SEO",
+    metaDescription:
+      "SEO for Newcastle and North East manufacturers, engineering firms and B2B suppliers: product and capability pages, technical SEO and enquiry tracking. Fixed GBP fee.",
+    keywords: ["seo agency newcastle", "seo newcastle", "seo company newcastle", "seo services newcastle", "b2b seo north east", "industrial seo uk"],
+    placeLabel: "Newcastle",
+    areaServed: ["Newcastle upon Tyne", "Gateshead", "Sunderland", "Tyne and Wear", "North East England"],
+    breadcrumbs: crumbs("SEO Agency Newcastle", "/seo-agency-newcastle/"),
+    badge: "SEO for North East industry",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Newcastle",
+    h1After: "B2B & Industrial Firms",
+    quickAnswer:
+      "DEVSYNX provides SEO for Newcastle and North East manufacturers, engineering companies, industrial suppliers and other B2B firms. We turn technical capabilities into pages that buyers and engineers search for, fix the technical problems common on older industrial websites, and track which searches lead to quote requests. You pay a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like to discuss SEO for our North East business.",
+    introTag: "Newcastle",
+    introTitle: "Buyers Search for Capabilities, Not Company Names",
+    intro: [
+      "The North East has a long industrial history and a strong base of manufacturers, fabricators, engineering consultancies, energy and offshore suppliers, and specialist service firms. Many of them sell to buyers across the UK and abroad, yet their websites were built years ago as online brochures, with a few pages about the company and a list of industries served.",
+      "Procurement teams and engineers rarely search for a supplier's name. They search for what they need: 'stainless steel fabrication North East', 'CNC machining 5-axis UK', 'control panel manufacturer', 'ATEX certified enclosures'. If the website has no page that describes that capability in detail, with materials, tolerances, certifications and examples, it will not appear, however good the company is.",
+      "We help industrial and B2B firms put that knowledge on the page. We interview your engineers or estimators, document each capability properly, and build the technical foundations so Google can crawl and understand the site. We have built software for industrial clients, including MDT Control Systems in Germany, so we are comfortable with technical subject matter.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "SEO Built for B2B and Industrial Buyers",
+      cards: [
+        { icon: "⚙", title: "Capability Pages", text: "One detailed page per process, product or service, with specifications, materials, standards and photos of real work." },
+        { icon: "📄", title: "Technical Documents", text: "Datasheets, case studies and certifications presented so Google indexes them and buyers can find them." },
+        { icon: "🔍", title: "Legacy Site Fixes", text: "Slow pages, missing titles, duplicate content and PDFs that hide your best information from search." },
+        { icon: "📈", title: "Quote Tracking", text: "Forms and calls tracked back to the searches and pages that produced them." },
+      ],
+    },
+    guideTitle: "How We Run SEO for North East B2B Firms",
+    guide: [
+      {
+        heading: "Turn what you do into searchable pages",
+        content:
+          "We start with a list of everything you make, machine, test, install or service, then check how buyers search for each one. Each important capability gets its own page covering what it is, the materials and sizes you handle, tolerances or standards you meet, industries that use it, typical lead times and photos of real jobs. These pages bring in buyers who are already looking for exactly what you do.",
+      },
+      {
+        heading: "Get your expertise out of PDFs",
+        content:
+          "Industrial websites often keep their most useful information in PDF brochures and datasheets. Google can read PDFs, but they rank poorly and give visitors no clear way to enquire. We move the key content into proper web pages, keep the PDFs as downloads, and add structured data so search engines understand your products and organisation.",
+      },
+      {
+        heading: "Fix the technical basics",
+        content:
+          "Older sites built on outdated platforms often have slow pages, broken links, missing or repeated titles, and no mobile layout. Buyers increasingly research on phones, even for industrial purchases. We audit the site, fix the problems in priority order, or recommend a rebuild if the platform cannot be fixed economically.",
+      },
+      {
+        heading: "Show the trust signals buyers check",
+        content:
+          "B2B buyers look for certifications such as ISO 9001, industry accreditations, health and safety records, years in business and examples of similar work. We make sure these are visible, accurate and consistent across your site and directory listings, so both buyers and Google see a credible supplier.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Newcastle. Interviews with your engineers take place by video call in UK hours, drafts are sent for technical review, and you receive a monthly report on enquiries, rankings and traffic from your own Google accounts.",
+      },
+    ],
+    servicesTitle: "SEO Services for Newcastle",
+    services: [
+      { icon: "⚙", title: "Industrial SEO", text: "Capability, product and sector pages for manufacturers." },
+      { icon: "🏢", title: "B2B SEO", text: "Professional and technical services firms." },
+      { icon: "🔍", title: "Technical SEO", text: "Audits, speed, indexing and migrations." },
+      { icon: "📍", title: "Local SEO", text: "Business Profile and reviews for North East customers." },
+      { icon: "🖥", title: "Website Rebuilds", text: "Modern sites for industrial firms.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Automation", text: "Automate quotes and order handling.", href: "/ai-automation-agency-uk/", linkLabel: "AI Automation UK" },
+    ],
+    caseStudiesTitle: "Industrial, B2B and SEO Work",
+    caseStudyIds: ["mdt-control", "productboxeswholesale", "contractor-leads", "progenius-students-seo", "rankmora", "qualified-leads-x"],
+    pricingTitle: "SEO Plans for North East Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["B2B SEO", "6 – 12 months", "Monthly fee in GBP", "Capability pages, technical fixes, trust signals, quote tracking, monthly content"],
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews and North East area pages"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across the North East",
+    areasNote: "Remote SEO for businesses across Tyne and Wear, Northumberland, Durham and Teesside.",
+    areas: ["Newcastle City Centre", "Quayside", "Gateshead", "Team Valley", "North Shields", "South Shields", "Sunderland", "Washington", "Cramlington", "Durham", "Hexham", "Middlesbrough", "Stockton-on-Tees", "Darlington"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
+      { href: "/seo-agency-edinburgh/", label: "SEO Agency Edinburgh" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Does SEO work for manufacturers and engineering firms?", answer: "Yes. Buyers and engineers search for specific capabilities, materials and standards. Detailed pages for each capability regularly bring in enquiries from buyers who were not aware of the company before." },
+      { question: "Our best information is in PDF brochures. Is that a problem?", answer: "Often, yes. PDFs rank poorly and have no clear enquiry path. We move the key content into web pages and keep the PDFs as downloads." },
+      { question: "How much does SEO cost for a Newcastle business?", answer: "A fixed monthly fee in GBP depending on the number of capabilities, the size of the site and how competitive your sector is. You get the figure in writing after a free audit." },
+      { question: "Will our engineers need to write content?", answer: "No. We interview them for 30 minutes per topic, write the drafts and ask them only to check technical accuracy." },
+      { question: "Are you based in Newcastle?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a North East office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your business",
+  },
+
+  /* ---------------- Cardiff ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-cardiff",
+    path: "/seo-agency-cardiff/",
+    navLabel: "SEO Agency Cardiff",
+    metaTitle: "SEO Agency Cardiff | Bilingual & Local SEO Wales",
+    metaDescription:
+      "SEO for Cardiff and Welsh businesses: bilingual Welsh and English websites set up correctly for Google, local SEO across South Wales and technical fixes. GBP fee.",
+    keywords: ["seo agency cardiff", "seo cardiff", "seo company cardiff", "seo services cardiff", "seo wales", "bilingual seo wales"],
+    placeLabel: "Cardiff",
+    areaServed: ["Cardiff", "Newport", "Swansea", "Vale of Glamorgan", "Wales"],
+    breadcrumbs: crumbs("SEO Agency Cardiff", "/seo-agency-cardiff/"),
+    badge: "SEO for Welsh businesses",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Cardiff",
+    h1After: "& South Wales",
+    quickAnswer:
+      "DEVSYNX provides SEO for Cardiff and South Wales businesses, including organisations that publish in both Welsh and English. We set bilingual sites up so Google shows the right language to each searcher, handle local SEO across Cardiff, Newport, Swansea and the Valleys, and fix the technical side, for a fixed monthly fee in GBP. Welsh-language text comes from you or your translator; we handle the structure and optimisation. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Cardiff business.",
+    introTag: "Cardiff",
+    introTitle: "Two Languages, One Website",
+    intro: [
+      "Cardiff is the capital of Wales and the centre of a busy South Wales economy: public bodies and their suppliers, universities, media and creative companies, professional firms, hospitality and a large number of small businesses across the Valleys and the coast. Many of these organisations publish in both Welsh and English, either because they are required to or because their customers expect it.",
+      "Bilingual websites are often built in ways that confuse search engines. Welsh and English versions sit on the same URL and switch with a button, or the Welsh pages are missing language tags, or each language links only to the homepage of the other. Google then shows the wrong language, treats the two versions as duplicates, or ignores the Welsh content altogether.",
+      "We fix that structure so each language can rank on its own. For businesses that publish only in English, we focus on local SEO across Cardiff and South Wales, with pages and profiles for the areas you really serve.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Welsh Businesses",
+      cards: [
+        { icon: "🌍", title: "Bilingual Site Structure", text: "Separate URLs for Welsh and English, correct language tags and hreflang, and language switchers that link page to page." },
+        { icon: "📍", title: "Local SEO in South Wales", text: "Business Profiles, reviews and area pages for Cardiff, Newport, Swansea and the Valleys." },
+        { icon: "🏢", title: "Public-Sector Suppliers", text: "Clear service, accreditation and case study pages that buyers and procurement teams look for." },
+        { icon: "🔍", title: "Technical SEO", text: "Speed, accessibility, indexing and schema fixes." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Cardiff and Welsh Businesses",
+    guide: [
+      {
+        heading: "Give each language its own address",
+        content:
+          "Google needs a separate URL for each language version of a page, for example /en/ and /cy/ sections or separate subdomains. Each page then declares its language and points to its translation with hreflang tags. Visitors who switch language should land on the same page in the other language, not the homepage. We audit how your site handles this now and restructure it if needed, with redirects so nothing is lost.",
+      },
+      {
+        heading: "Research search terms in both languages",
+        content:
+          "People do search in Welsh, but volumes and wording differ from English, and many Welsh speakers search in English too. We check what searchers actually type for your services in each language and adjust titles and headings to match. Welsh-language text is written or checked by you or your translator; we never machine-translate content and publish it as final.",
+      },
+      {
+        heading: "Local SEO across South Wales",
+        content:
+          "For businesses that serve local customers, the Google Business Profile is the most important page you have. We set the right categories and service areas, keep hours and services accurate, add photos of real work and set up a simple review routine. Where you have genuine work in several towns, such as Newport, Bridgend or Pontypridd, we build area pages with information specific to each.",
+      },
+      {
+        heading: "Content for buyers and procurement teams",
+        content:
+          "Many Cardiff firms supply public bodies, universities or larger companies. Their buyers look for clear service descriptions, accreditations, policies, case studies and social value commitments. We make sure this information is easy to find, accurate and marked up so search engines understand it.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Cardiff. We hold calls in UK hours, share a log of every change, and send a monthly report from your own Google accounts, with results for each language where your site has both.",
+      },
+    ],
+    servicesTitle: "SEO Services for Cardiff",
+    services: [
+      { icon: "🌍", title: "Bilingual SEO", text: "Welsh and English structure, hreflang and language tags." },
+      { icon: "📍", title: "Local SEO", text: "Profiles, reviews and South Wales area pages." },
+      { icon: "🔍", title: "Technical SEO", text: "Audits, speed, accessibility and schema." },
+      { icon: "📝", title: "Content", text: "Service and case study pages in English, with your Welsh translations." },
+      { icon: "🖥", title: "Website Builds", text: "Bilingual websites built correctly from day one.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear answers that AI assistants can cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "SEO and Website Projects",
+    caseStudyIds: ["progenius-students-seo", "rankmora", "quickdoctor-ie", "doughi", "saviored", "acutepharmacy"],
+    pricingTitle: "SEO Plans for Cardiff Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews, area pages, technical fixes"],
+      ["Bilingual SEO", "4 – 9 months", "Monthly fee in GBP", "Language structure, hreflang, keyword research in both languages, content plan"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, including bilingual set-up, with prioritised fixes"],
+    ],
+    areasTitle: "Areas Across Cardiff and South Wales",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely work.",
+    areas: ["Cardiff City Centre", "Cardiff Bay", "Canton", "Roath", "Llandaff", "Penarth", "Barry", "Newport", "Caerphilly", "Pontypridd", "Bridgend", "Swansea", "Merthyr Tydfil", "Cwmbran"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-bristol/", label: "SEO Agency Bristol" },
+      { href: "/seo-agency-birmingham/", label: "SEO Agency Birmingham" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "How should a bilingual Welsh and English website be set up for Google?", answer: "Each language needs its own URL, a language tag on every page and hreflang tags linking each page to its translation. The language switcher should go to the same page in the other language, not the homepage." },
+      { question: "Do you write content in Welsh?", answer: "No. Welsh text comes from you or your translator. We handle the structure, keyword research and optimisation, and we never publish machine translation as final content." },
+      { question: "How much does SEO cost for a Cardiff business?", answer: "A fixed monthly fee in GBP depending on the size of the site, the number of languages and how competitive your sector is. You get the figure in writing after a free audit." },
+      { question: "Can you help us win more public-sector work?", answer: "SEO can make it easier for buyers to find and check you. We make service, accreditation and case study pages clear and complete, but tenders themselves are outside our work." },
+      { question: "Are you based in Cardiff?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Welsh office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your business",
+  },
+
+  /* ---------------- Nottingham ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-nottingham",
+    path: "/seo-agency-nottingham/",
+    navLabel: "SEO Agency Nottingham",
+    metaTitle: "SEO Agency Nottingham | Healthcare & Clinic SEO",
+    metaDescription:
+      "SEO for Nottingham pharmacies, clinics, dentists and health businesses: expert-reviewed content, local SEO and booking tracking within advertising rules. GBP fee.",
+    keywords: ["seo agency nottingham", "seo nottingham", "seo company nottingham", "seo services nottingham", "pharmacy seo uk", "clinic seo nottingham"],
+    placeLabel: "Nottingham",
+    areaServed: ["Nottingham", "Beeston", "West Bridgford", "Derby", "East Midlands"],
+    breadcrumbs: crumbs("SEO Agency Nottingham", "/seo-agency-nottingham/"),
+    badge: "SEO for health businesses",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Nottingham",
+    h1After: "Healthcare Businesses",
+    quickAnswer:
+      "DEVSYNX provides SEO for Nottingham and East Midlands pharmacies, clinics, dentists, physiotherapists, aesthetics practices and other health businesses. We build treatment and service pages reviewed by your clinicians, handle local SEO for each location, track bookings, and keep content within healthcare advertising rules. You pay a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for our clinic or pharmacy.",
+    introTag: "Nottingham",
+    introTitle: "Health Searches Need Trustworthy Answers",
+    intro: [
+      "The East Midlands has a large healthcare and life sciences sector, and Nottingham has a big community of independent pharmacies, dental practices, physiotherapy and sports clinics, private GPs, opticians and aesthetics clinics. Patients find most of them the same way: by searching for a symptom, a treatment or a service near them.",
+      "Google is particularly careful with health searches. Its guidelines treat medical topics as areas where poor information can cause real harm, so it favours pages written or reviewed by qualified people, from businesses with clear credentials and good reputations. Generic, unattributed treatment pages copied from suppliers rarely rank, and health businesses also have to keep their content within advertising rules for medicines and treatments.",
+      "We have built health platforms ourselves. We developed QuickDoctor, an Irish online doctor and prescription service, and ran healthcare SEO for Acute Pharmacy, a licensed US online pharmacy. We bring that understanding to SEO: accurate, clinician-reviewed pages, clear credentials, and local SEO that brings patients to each location.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "SEO Built for Health Businesses",
+      cards: [
+        { icon: "🩺", title: "Treatment & Service Pages", text: "One page per treatment or service, written in plain English and reviewed by your clinicians before publishing." },
+        { icon: "🏥", title: "Credentials on Show", text: "Clinician profiles, registrations with bodies such as the GPhC, GDC or HCPC, and Person schema." },
+        { icon: "📍", title: "Local SEO per Location", text: "Business Profiles, reviews and accurate services for each pharmacy or clinic." },
+        { icon: "📅", title: "Booking Tracking", text: "Online bookings and calls tracked back to the pages and searches that brought them." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Nottingham Health Businesses",
+    guide: [
+      {
+        heading: "Pages patients actually search for",
+        content:
+          "Patients search for their situation: 'travel vaccinations Nottingham', 'emergency dentist West Bridgford', 'sports massage Beeston', 'private blood test Nottingham'. We map your services to these searches and give each important one a page explaining what it involves, who it suits, how long it takes, what to expect afterwards and how to book.",
+      },
+      {
+        heading: "Reviewed by your clinicians",
+        content:
+          "Every treatment page is checked by a qualified member of your team before it goes live and shows who reviewed it and when. This protects patients, meets the standard Google expects for health content, and gives patients more confidence to book. We schedule reviews so pages stay accurate when guidance changes.",
+      },
+      {
+        heading: "Stay within advertising rules",
+        content:
+          "Prescription-only medicines cannot be promoted to the public in the UK, and claims about treatments must be accurate. We keep pages factual, focus on services and consultations rather than named prescription products, and send every page to you for sign-off, so your team can check it against the rules that apply to you.",
+      },
+      {
+        heading: "Local SEO for every location",
+        content:
+          "For multi-site pharmacies and clinic groups, each location needs its own accurate Business Profile with the right services, opening hours and photos, plus reviews from its own patients. We set these up, manage them monthly and give your staff a simple way to ask happy patients for reviews within professional guidelines.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Nottingham. We hold calls in UK hours, send drafts for clinical review, and provide a monthly report on bookings, calls and rankings from your own Google accounts. We do not need access to patient records.",
+      },
+    ],
+    servicesTitle: "SEO Services for Nottingham",
+    services: [
+      { icon: "💊", title: "Pharmacy SEO", text: "Service pages, travel clinics and local profiles." },
+      { icon: "🩺", title: "Clinic & Dental SEO", text: "Treatment pages reviewed by clinicians." },
+      { icon: "📍", title: "Local SEO", text: "Profiles and reviews for each location." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, accessibility, schema and indexing." },
+      { icon: "🖥", title: "Healthcare Websites", text: "Booking-ready, accessible sites.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear health answers AI assistants can cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "Healthcare and SEO Projects",
+    caseStudyIds: ["quickdoctor-ie", "acutepharmacy", "progenius-students-seo", "rankmora", "saviored", "doughi"],
+    pricingTitle: "SEO Plans for Health Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Clinical review time from your team is the only input we need beyond sign-off.",
+    pricing: [
+      ["Single Location", "4 – 9 months", "Monthly fee in GBP", "Treatment pages, Business Profile, reviews, technical fixes, booking tracking"],
+      ["Multi-Location Group", "6 – 12 months", "Monthly fee in GBP, by number of sites", "Everything above for each location, plus content plan and links"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Nottingham and the East Midlands",
+    areasNote: "Remote SEO for health businesses in these areas; location pages only for sites you operate.",
+    areas: ["Nottingham City Centre", "West Bridgford", "Beeston", "Arnold", "Carlton", "Hucknall", "Bulwell", "Clifton", "Long Eaton", "Mansfield", "Newark", "Derby", "Loughborough", "Leicester"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-birmingham/", label: "SEO Agency Birmingham" },
+      { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Why is SEO different for pharmacies and clinics?", answer: "Google applies stricter standards to health topics, so pages need clinician review, clear credentials and accurate information. Health businesses also have to follow advertising rules, so content must stay factual." },
+      { question: "Can you promote prescription medicines on our website?", answer: "No. Prescription-only medicines cannot be advertised to the public in the UK. We focus on services and consultations and send every page to you for sign-off." },
+      { question: "How much does SEO cost for a Nottingham clinic or pharmacy?", answer: "A fixed monthly fee in GBP depending on the number of services and locations. You get the figure in writing after a free audit." },
+      { question: "Do you need access to patient data?", answer: "No. We work on the website, Business Profiles and analytics only. We never need patient records." },
+      { question: "Are you based in Nottingham?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim an East Midlands office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your practice",
+  },
+
+  /* ---------------- Southampton ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-southampton",
+    path: "/seo-agency-southampton/",
+    navLabel: "SEO Agency Southampton",
+    metaTitle: "SEO Agency Southampton | Logistics & Marine SEO",
+    metaDescription:
+      "SEO for Southampton and Solent logistics, marine, freight and trade businesses: service and route pages, technical SEO and quote tracking. Fixed monthly GBP fee.",
+    keywords: ["seo agency southampton", "seo southampton", "seo company southampton", "seo services southampton", "logistics seo uk", "marine business seo"],
+    placeLabel: "Southampton",
+    areaServed: ["Southampton", "Portsmouth", "Eastleigh", "Winchester", "Hampshire"],
+    breadcrumbs: crumbs("SEO Agency Southampton", "/seo-agency-southampton/"),
+    badge: "SEO for Solent businesses",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Southampton",
+    h1After: "& the Solent",
+    quickAnswer:
+      "DEVSYNX provides SEO for Southampton and Solent businesses, with a focus on logistics, freight, marine and trade services as well as local firms across Hampshire. We build service and route pages that match how shippers and boat owners search, fix technical problems and track which searches lead to quote requests, for a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Southampton business.",
+    introTag: "Southampton",
+    introTitle: "A Port Economy Searches Differently",
+    intro: [
+      "Southampton is one of the UK's major ports, with a busy container terminal, cruise terminals and a large cluster of marine and maritime businesses around the Solent. Around them sit freight forwarders, customs agents, hauliers, warehouses, boatyards, marine engineers, chandleries and yacht services, alongside the usual mix of local trades, retailers and professional firms across Hampshire.",
+      "Customers of these businesses search in very specific ways. A shipper looks for 'freight forwarder Southampton to Jeddah', 'customs clearance Southampton port' or 'container haulage Hampshire'. A boat owner looks for 'outboard engine servicing Hamble', 'antifouling Southampton' or 'boat storage Solent'. Generic pages that simply say 'we offer logistics solutions' or 'marine services' do not match any of these searches.",
+      "We build the specific pages these customers are looking for: one per service, route, vessel type or location you genuinely cover. We have built logistics and supply chain software, including a produce logistics platform for Egg Produce, so we understand how these businesses work and what their customers need to know before they ask for a quote.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Solent Businesses",
+      cards: [
+        { icon: "🚚", title: "Logistics & Freight", text: "Service, route, cargo type and customs pages that match how shippers search." },
+        { icon: "🚢", title: "Marine Services", text: "Pages for repairs, servicing, storage and refits, by vessel type and marina." },
+        { icon: "📍", title: "Local SEO in Hampshire", text: "Business Profiles, reviews and area pages for Southampton, Portsmouth and the Solent." },
+        { icon: "📈", title: "Quote Tracking", text: "Forms and calls tracked back to the searches that produced them." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Southampton Businesses",
+    guide: [
+      {
+        heading: "Match pages to specific services and routes",
+        content:
+          "We list every service you provide and, for logistics firms, the routes, cargo types and modes you handle. Then we check what customers search for and build pages for the combinations that have real demand and that you genuinely offer, such as a page for sea freight to the Gulf or for refrigerated haulage. Each page explains how the service works, typical transit or turnaround times, documents needed and how to get a quote.",
+      },
+      {
+        heading: "Answer the questions that come before a quote",
+        content:
+          "Shippers want to know about customs, duties, insurance and transit times. Boat owners want to know about lift-out, storage, winter servicing and lead times in the busy season. Pages that answer these questions clearly rank better and bring in enquiries that are ready to proceed. We write these answers with your team so they reflect how you actually work.",
+      },
+      {
+        heading: "Plan around seasons and peaks",
+        content:
+          "Marine businesses have a clear season: lift-outs and winter work in the autumn, antifouling and launches in spring. Logistics has its own peaks before holidays and year-end. We publish and update the relevant pages and Business Profile posts a few weeks before each peak, when customers start searching.",
+      },
+      {
+        heading: "Local SEO across the Solent",
+        content:
+          "Many Solent businesses serve customers at several marinas, ports or towns. We set up the Business Profile with accurate service areas, keep services and hours current, add photos of real work and set up a review routine. Separate profiles are created only for genuine separate locations.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Southampton. We hold calls in UK hours, share a log of every change, and send a monthly report on enquiries, rankings and traffic from your own Google accounts.",
+      },
+    ],
+    servicesTitle: "SEO Services for Southampton",
+    services: [
+      { icon: "🚚", title: "Logistics SEO", text: "Freight, haulage, customs and warehousing." },
+      { icon: "🚢", title: "Marine SEO", text: "Boatyards, engineers, chandleries and yacht services." },
+      { icon: "📍", title: "Local SEO", text: "Profiles, reviews and Hampshire area pages." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, indexing, schema and migrations." },
+      { icon: "🖥", title: "Website Builds", text: "Quote-ready sites for trade and logistics firms.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Automation", text: "Automate quotes, bookings and tracking updates.", href: "/ai-automation-agency-uk/", linkLabel: "AI Automation UK" },
+    ],
+    caseStudiesTitle: "Logistics, Lead-Generation and SEO Work",
+    caseStudyIds: ["egg-produce", "contractor-leads", "productboxeswholesale", "progenius-students-seo", "rankmora", "mdt-control"],
+    pricingTitle: "SEO Plans for Southampton Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews, area pages, technical fixes"],
+      ["Logistics & Marine SEO", "6 – 12 months", "Monthly fee in GBP", "Service and route pages, seasonal content, quote tracking, links"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Southampton and the Solent",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely work.",
+    areas: ["Southampton City Centre", "Ocean Village", "Woolston", "Shirley", "Totton", "Eastleigh", "Hamble", "Hythe", "Lymington", "Portsmouth", "Gosport", "Fareham", "Winchester", "Isle of Wight"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-bristol/", label: "SEO Agency Bristol" },
+      { href: "/seo-agency-cardiff/", label: "SEO Agency Cardiff" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Does SEO work for freight forwarders and logistics firms?", answer: "Yes. Shippers search for specific routes, cargo types and services. Pages that match those searches and answer customs and transit questions bring in enquiries that are ready to quote." },
+      { question: "Should we create a page for every route we serve?", answer: "Only for routes and services with real search demand that you genuinely handle. A smaller number of detailed pages works better than many thin ones." },
+      { question: "How much does SEO cost for a Southampton business?", answer: "A fixed monthly fee in GBP depending on the size of the site and the number of services. You get the figure in writing after a free audit." },
+      { question: "Can you help marine businesses with seasonal demand?", answer: "Yes. We plan content and Business Profile posts around lift-out, winter servicing and spring launch periods, so pages are ready before customers start searching." },
+      { question: "Are you based in Southampton?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Hampshire office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your business",
+  },
 ];
