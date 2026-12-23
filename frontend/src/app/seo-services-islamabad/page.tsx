@@ -7,7 +7,7 @@ import { SeoProof } from "@/components/seo-portfolio/SeoProof";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "SEO Services in Islamabad from PKR 25,000/mo",
+  title: "SEO Services in Islamabad | Free Audit, PKR 25k",
   description: "SEO services in Islamabad from PKR 25,000 a month: Google Maps rankings, technical fixes and content that brings enquiries. Free SEO audit on WhatsApp.",
   path: "/seo-services-islamabad/",
   keywords: [
@@ -44,6 +44,22 @@ export default function SeoServicesIslamabadPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      {
+        "@type": "Question",
+        name: "How much does SEO cost in Pakistan?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "It ranges widely, from low-cost freelancer packages to agencies charging several hundred thousand rupees a month. Our Islamabad plans are fixed at PKR 25,000, 45,000 or 75,000 a month depending on the number of locations, keywords and pages, with the monthly work list written in the proposal.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can ChatGPT do SEO for my business?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Only part of it. AI tools help with ideas and first drafts, but they cannot fix your website, manage your Google Business Profile, earn genuine reviews and links, or check real rankings. We use AI to work faster, with people checking every page.",
+        },
+      },
       {
         "@type": "Question",
         name: "Is SEO or Google Ads better for a business in Islamabad?",
@@ -325,6 +341,48 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
+      <section className="city-section city-section--alt">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Questions Before You Hire</span>
+            <h2 className="city-section__title">SEO Costs, AI Search and Free Audits in Islamabad</h2>
+            <p className="city-section__desc">
+              The questions Islamabad business owners ask us most before starting SEO.
+            </p>
+          </div>
+
+          <div className="city-grid">
+            <div className="city-card">
+              <h3 className="city-card__title">What SEO Costs in Pakistan</h3>
+              <p className="city-card__text">
+                Prices range from cheap freelancer link packages to agencies charging several hundred thousand rupees a month. Compare what is done each month, not only the fee. Our Islamabad plans are PKR 25,000 a month for one local branch, PKR 45,000 for growth SEO and PKR 75,000 for e-commerce, with the work list written in the proposal.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">What the Free SEO Audit Covers</h3>
+              <p className="city-card__text">
+                We check which of your pages Google has indexed, which searches you already appear for, your speed on mobile, your Google Business Profile, and how your nearest competitors in Islamabad and Rawalpindi compare. You get a short written list of the fixes that matter most, on WhatsApp or email, whether or not you hire us.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Can ChatGPT Do Your SEO?</h3>
+              <p className="city-card__text">
+                AI tools help with keyword ideas and first drafts, and we use them. They cannot fix your website's code, set up your Google profile, earn real reviews and links, or check what is ranking in the twin cities today. We use AI to save time and people who know your business to check every page.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Showing Up in AI Answers</h3>
+              <p className="city-card__text">
+                Google AI Overviews and ChatGPT increasingly answer 'best SEO company' and service questions directly. Clear answers on your pages, structured data, and the same business details everywhere online make your business easier for these tools to name.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Who Works on Your Islamabad SEO */}
       <section className="city-section">
         <div className="container">
@@ -336,6 +394,20 @@ export default function SeoServicesIslamabadPage() {
             </p>
           </div>
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How much does SEO cost in Pakistan?</h3>
+              <p className="city-faq-answer">
+                It ranges widely, from low-cost freelancer packages to agencies charging several hundred thousand rupees a month. Our Islamabad plans are fixed at PKR 25,000, 45,000 or 75,000 a month depending on the number of locations, keywords and pages, with the monthly work list written in the proposal.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Can ChatGPT do SEO for my business?</h3>
+              <p className="city-faq-answer">
+                Only part of it. AI tools help with ideas and first drafts, but they cannot fix your website, manage your Google Business Profile, earn genuine reviews and links, or check real rankings. We use AI to work faster, with people checking every page.
+              </p>
+            </div>
+
             <div className="city-faq-item">
               <h3 className="city-faq-question">An SEO lead who owns your results</h3>
               <p className="city-faq-answer">

@@ -6,7 +6,7 @@ import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Digital Marketing Agency Islamabad: Ads & SEO | DEVSYNX",
+  title: "Digital Marketing Agency in Islamabad | Ads & SEO",
   description: "Digital marketing agency in Islamabad and Rawalpindi: Meta, TikTok and Google ads, SEO and sales tracking run by engineers. See packages. WhatsApp us.",
   path: "/digital-marketing-agency-islamabad/",
   keywords: [
@@ -43,6 +43,22 @@ export default function DigitalMarketingAgencyIslamabadPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      {
+        "@type": "Question",
+        name: "Which is the best digital marketing agency in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The best one for you is the agency that can show results for businesses like yours inside real ad accounts, keeps the accounts in your name, separates its fee from ad spend and reports cost per enquiry or sale. Ask two or three agencies the same questions and compare their answers.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What are the main types of digital marketing?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SEO, Google Search ads, social media ads, social media content, email and WhatsApp marketing, content marketing and analytics tracking. Most Islamabad businesses start with two or three of these and add more once the first ones are profitable.",
+        },
+      },
       {
         "@type": "Question",
         name: "Do you do SEO for Islamabad businesses as well as ads?",
@@ -331,6 +347,62 @@ export default function DigitalMarketingAgencyIslamabadPage() {
         </div>
       </section>
 
+      <section className="city-section city-section--alt">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Choosing a Plan</span>
+            <h2 className="city-section__title">Which Digital Marketing Does an Islamabad Business Need?</h2>
+            <p className="city-section__desc">
+              Digital marketing covers several channels. Most twin-city businesses need two or three of them, not all at once.
+            </p>
+          </div>
+
+          <div className="city-grid">
+            <div className="city-card">
+              <h3 className="city-card__title">The Main Types of Digital Marketing</h3>
+              <p className="city-card__text">
+                SEO, Google Search ads, social media ads on Meta and TikTok, social media content, email and WhatsApp marketing, content such as articles and videos, and tracking. We recommend a starting mix after looking at your customers, margins and website, then add channels once the first ones pay for themselves.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Clinics, Schools and Service Businesses</h3>
+              <p className="city-card__text">
+                People search when they need you, so Google Search ads, a well-run Google Business Profile and call tracking usually come first. Ads can target the F, G and E sectors, DHA, Bahria Town or Saddar separately, so the budget goes where you actually serve.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Online Stores and Brands</h3>
+              <p className="city-card__text">
+                Meta and TikTok ads with short product videos, a fast product page and WhatsApp follow-up bring most sales. Tracking returns and cash-on-delivery refusals matters as much as cost per order, so we measure orders that were actually delivered.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Software, B2B and Exporters</h3>
+              <p className="city-card__text">
+                Islamabad has many IT and service companies selling to clients abroad. For them, SEO for service pages, LinkedIn and Google ads in the target country, and case studies usually work better than local social media ads.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">How to Judge an Agency in Islamabad</h3>
+              <p className="city-card__text">
+                Ask for results from businesses like yours shown inside real ad or analytics accounts, confirm the ad accounts will be in your company's name, and check that the fee is separate from ad spend. The monthly report should show cost per enquiry or sale, not only reach and likes.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Working With Us From Rawalpindi</h3>
+              <p className="city-card__text">
+                Our office is on Old Airport Road in Chaklala Cantt, Rawalpindi, so twin-city clients can meet us in person. Day-to-day updates run on WhatsApp, with a monthly review call or meeting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Packages Table */}
       <section className="city-section city-section--alt">
         <div className="container">
@@ -399,6 +471,20 @@ export default function DigitalMarketingAgencyIslamabadPage() {
           </div>
 
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Which is the best digital marketing agency in Islamabad?</h3>
+              <p className="city-faq-answer">
+                The best one for you is the agency that can show results for businesses like yours inside real ad accounts, keeps the accounts in your name, separates its fee from ad spend and reports cost per enquiry or sale. Ask two or three agencies the same questions and compare their answers.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">What are the main types of digital marketing?</h3>
+              <p className="city-faq-answer">
+                SEO, Google Search ads, social media ads, social media content, email and WhatsApp marketing, content marketing and analytics tracking. Most Islamabad businesses start with two or three of these and add more once the first ones are profitable.
+              </p>
+            </div>
+
             <div className="city-faq-item">
               <h3 className="city-faq-question">How much should I spend on ads in Islamabad?</h3>
               <p className="city-faq-answer">
