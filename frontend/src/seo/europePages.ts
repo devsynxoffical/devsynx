@@ -134,6 +134,8 @@ export const europePages: LocalPage[] = [
       { href: "/app-development-company-london/", label: "App Development London" },
       { href: "/seo-services-uk/", label: "SEO Services UK" },
       { href: "/seo-agency-dublin/", label: "SEO Services Ireland" },
+      { href: "/web-development-dublin/", label: "Web Development Ireland" },
+      { href: "/app-development-ireland/", label: "App Development Ireland" },
     ],
     faqs: [
       { question: "Which European countries do you work with?", answer: "We work with clients anywhere in Europe. Most of our European work so far has been for the UK, Ireland and Germany, and we also serve the Netherlands, Belgium, France, Switzerland, Austria, the Nordic countries, Spain, Portugal, Italy, Poland and others, all remotely." },

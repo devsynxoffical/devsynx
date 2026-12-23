@@ -114,7 +114,7 @@ export const ukCityPages: LocalPage[] = [
     areas: ["Manchester City Centre", "Northern Quarter", "Spinningfields", "Ancoats", "Didsbury", "Chorlton", "Salford", "MediaCityUK", "Trafford", "Stockport", "Bolton", "Oldham", "Rochdale", "Wigan", "Bury", "Altrincham"],
     related: [
       { href: "/seo-services-uk/", label: "SEO Services UK" },
-      { href: "/seo-agency-birmingham/", label: "SEO Agency Birmingham" },
+      { href: "/web-development-manchester/", label: "Web Development Manchester" },
       { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
       { href: "/europe/", label: "Services Across Europe" },
     ],
@@ -725,7 +725,7 @@ export const ukCityPages: LocalPage[] = [
     related: [
       { href: "/seo-services-uk/", label: "SEO Services UK" },
       { href: "/seo-agency-glasgow/", label: "SEO Agency Glasgow" },
-      { href: "/ai-seo-agency/", label: "AI SEO Agency" },
+      { href: "/web-design-edinburgh/", label: "Web Design Edinburgh" },
       { href: "/europe/", label: "Services Across Europe" },
     ],
     faqs: [
@@ -934,8 +934,8 @@ export const ukCityPages: LocalPage[] = [
     related: [
       { href: "/europe/", label: "Services Across Europe" },
       { href: "/seo-agency-belfast/", label: "SEO Agency Belfast" },
-      { href: "/seo-services-uk/", label: "SEO Services UK" },
-      { href: "/ai-seo-agency/", label: "AI SEO Agency" },
+      { href: "/web-development-dublin/", label: "Web Development Dublin" },
+      { href: "/app-development-ireland/", label: "App Development Ireland" },
     ],
     faqs: [
       { question: "Do I need a .ie domain to rank in Ireland?", answer: "Not always, but it helps. A .ie domain is a strong signal that the site serves Irish customers. A .com can also rank in Ireland if it shows euro prices, Irish contact details and Irish service areas, and is linked to by Irish websites." },
