@@ -1,6 +1,7 @@
 # Company listing texts (ready to paste)
 
-Prepared 11 Nov 2026. These directories rank on Google's first page for searches like
+Prepared 11 Nov 2026; location and examples updated 23 Dec 2026 (Phase 2 week 2). The interactive
+version with Copy buttons and a checklist is the "DevSynx listing kit" page shared with the owner. These directories rank on Google's first page for searches like
 "top software companies in Pakistan" and "best web design company Dubai", and buyers
 use them to shortlist agencies. Each profile also links back to devsynx.com.
 
@@ -30,17 +31,17 @@ same company name, phone and address everywhere (Google compares them).
 
 ## 2. Tagline (max ~100 characters)
 
-Software, apps and AI automation for growing businesses, built in Islamabad, delivered worldwide.
+Software, apps and AI automation for growing businesses, built in Rawalpindi–Islamabad, delivered worldwide.
 
 ## 3. Short description (max ~300 characters)
 
-DEVSYNX is a software development and AI engineering company in Islamabad, Pakistan. We build
+DEVSYNX is a software development and AI company in Rawalpindi–Islamabad, Pakistan. We build
 custom web apps, iOS and Android apps, e-commerce stores and AI automation for clients in
-Pakistan, the Gulf, the US, the UK and Europe, on fixed prices with full source code ownership.
+Pakistan, the Gulf, the US, the UK and Europe, with fixed prices and full code ownership.
 
 ## 4. Long description (about 230 words)
 
-DEVSYNX is a software development and AI engineering company based in Islamabad, Pakistan,
+DEVSYNX is a software development and AI engineering company based in Rawalpindi–Islamabad, Pakistan,
 serving clients across Pakistan, the Middle East, North America, the UK and Europe.
 
 We design and build custom software that businesses rely on every day: SaaS platforms, customer
@@ -49,10 +50,9 @@ and Shopify or custom e-commerce stores. Our AI team builds voice agents that an
 calls, WhatsApp automation and workflow automation that removes manual work. We also run
 technical SEO and AI search optimisation (AEO/GEO) so new products get found.
 
-Recent work includes an AI calling agent for a US service business, SEO for US e-commerce
-brands such as ProductBoxesWholesale and TopCustomBoxes, an export catalogue and RFQ system for
-NW Canvas, the Rankmora SEO SaaS platform, and stores and websites for brands in the UAE, Qatar,
-the UK and the US. More than 70 case studies are published at devsynx.com/clients/.
+Recent work includes a telehealth platform for QuickDoctor in Ireland, industrial monitoring
+software for MDT Control Systems in Germany, a lead generation platform and CRM for Contractor
+Leads in the US, the RankMora SEO SaaS platform, and the Spicify recipe app. More than 70 case studies are published at devsynx.com/clients/.
 
 Every project starts with a written, fixed-price proposal. Clients own their code, designs and
 data from the first paid milestone. We work in your time zone with daily updates over Slack,
