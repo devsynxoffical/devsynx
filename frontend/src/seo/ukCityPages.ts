@@ -1353,4 +1353,207 @@ export const ukCityPages: LocalPage[] = [
     ],
     ctaTitle: "Get a free SEO audit for your business",
   },
+  /* ---------------- Leicester ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-leicester",
+    path: "/seo-agency-leicester/",
+    navLabel: "SEO Agency Leicester",
+    metaTitle: "SEO Agency Leicester | Retail, Food & Fashion SEO",
+    metaDescription:
+      "SEO for Leicester retailers, food brands, fashion stores and wholesalers: product and collection pages, local SEO and online sales tracking. Fixed monthly GBP fee.",
+    keywords: ["seo agency leicester", "seo leicester", "seo company leicester", "seo services leicester", "ecommerce seo leicester", "local seo leicester"],
+    placeLabel: "Leicester",
+    areaServed: ["Leicester", "Leicestershire", "Loughborough", "Hinckley", "East Midlands"],
+    breadcrumbs: crumbs("SEO Agency Leicester", "/seo-agency-leicester/"),
+    badge: "SEO for Leicester retail",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Leicester",
+    h1After: "Retailers & Online Stores",
+    quickAnswer:
+      "DEVSYNX provides SEO for Leicester retailers, food producers, fashion and textile brands and wholesalers. We build category and product pages that match what shoppers and trade buyers search for, fix the technical problems that hold online stores back, run local SEO for shops on busy high streets, and track which searches turn into orders. You pay a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Leicester business.",
+    introTag: "Leicester",
+    introTitle: "From the Golden Mile to Online Orders",
+    intro: [
+      "Leicester has one of the most varied retail economies in the UK. Jewellers, sari and fashion shops, sweet centres and restaurants line Belgrave Road and the Golden Mile; the city still has textile and clothing makers; food manufacturers and wholesalers supply shops across the country; and many family businesses that started as one shop now sell online as well.",
+      "These businesses often face the same search problems. Their online store has hundreds of products but only a handful of category pages, so Google has little to rank for searches like 'bridal lehenga UK' or 'Indian sweets delivery'. Product descriptions are copied from suppliers, so they look the same as every competitor's. And the shop's Google Business Profile has the wrong category or old opening hours, so it does not appear when people nearby search.",
+      "We work with exactly this kind of business. We have built online stores for South Asian fashion brands such as Silayi Pret, for UK food brands such as Doughi Cookies, and for packaging wholesalers such as Top Custom Boxes and Product Boxes Wholesale. We bring the same mix of store development and SEO to Leicester businesses.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Leicester Businesses",
+      cards: [
+        { icon: "🛍", title: "Online Store SEO", text: "Collection and product pages built around what shoppers search for, with product schema and fast mobile pages." },
+        { icon: "🍽", title: "Food & Sweet Brands", text: "Pages for products, gift boxes, occasions and delivery areas, timed for Diwali, Eid, Christmas and wedding season." },
+        { icon: "📦", title: "Wholesale & Trade", text: "Trade pages, minimum order details and product ranges that B2B buyers search for." },
+        { icon: "📍", title: "High Street Local SEO", text: "Business Profiles, reviews and photos for shops on Belgrave Road, the city centre and across Leicestershire." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Leicester Businesses",
+    guide: [
+      {
+        heading: "Build the categories shoppers search for",
+        content:
+          "Shoppers search for types of product, not product codes. We research how people search for what you sell, for example by occasion, style, fabric, size or dietary need, and build category pages to match: 'Eid outfits for women', 'party wear sarees', 'eggless sweets', 'wedding favour boxes'. Each category page gets a short helpful introduction, clear filters and links to related ranges, so it can rank on its own.",
+      },
+      {
+        heading: "Write product pages that are your own",
+        content:
+          "Supplier descriptions appear on dozens of other stores, so Google has no reason to rank yours. We rewrite descriptions for your best-selling and most profitable products with the details buyers care about: fabric and care, sizes and fit, ingredients and allergens, delivery times and gift options. We add product schema so prices, stock and reviews can show in search results.",
+      },
+      {
+        heading: "Plan around festivals and seasons",
+        content:
+          "For many Leicester businesses, a few weeks around Diwali, Eid, Christmas and the wedding season bring a large share of the year's sales. Searches for these occasions start rising weeks before. We prepare and update the relevant collection pages and Business Profile posts in advance, so they are already ranking when demand arrives, and keep them live between seasons so they build strength each year.",
+      },
+      {
+        heading: "Fix the technical side of the store",
+        content:
+          "Large stores on Shopify or WooCommerce often have duplicate pages from filters and variants, slow image-heavy pages and broken links from old products. Our developers fix these directly: tidy URLs and canonical tags, compressed images, and redirects for discontinued products. Faster pages also convert better on phones, where most shoppers browse.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Leicester. Calls are held in UK hours, product and page changes are logged, and you receive a monthly report from your own Google Search Console and Analytics showing traffic, orders and enquiries from search.",
+      },
+    ],
+    servicesTitle: "SEO Services for Leicester",
+    services: [
+      { icon: "🛍", title: "E-commerce SEO", text: "Shopify and WooCommerce stores, collections and products." },
+      { icon: "📍", title: "Local SEO", text: "Profiles and reviews for shops and restaurants." },
+      { icon: "📦", title: "B2B & Wholesale SEO", text: "Trade buyers searching for suppliers and ranges." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, duplicate pages, schema and migrations." },
+      { icon: "🖥", title: "Store Builds", text: "Fast online stores built for search.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear product answers AI assistants can cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "Fashion, Food and Wholesale Stores",
+    caseStudyIds: ["silayi-pret", "doughi", "topcustomboxes", "productboxeswholesale", "progenius-students-seo", "rankmora"],
+    pricingTitle: "SEO Plans for Leicester Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews, photos, local pages, technical fixes"],
+      ["E-commerce SEO", "6 – 12 months", "Monthly fee in GBP", "Collection and product pages, schema, seasonal content, speed and technical fixes"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written store audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Leicester and Leicestershire",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely trade.",
+    areas: ["Leicester City Centre", "Belgrave", "Rushey Mead", "Highfields", "Evington", "Oadby", "Wigston", "Braunstone", "Beaumont Leys", "Birstall", "Loughborough", "Hinckley", "Market Harborough", "Melton Mowbray"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-nottingham/", label: "SEO Agency Nottingham" },
+      { href: "/seo-agency-birmingham/", label: "SEO Agency Birmingham" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "Can SEO help a Leicester shop that already sells on Instagram?", answer: "Yes. Social media brings people who already follow you; search brings new customers who are looking for what you sell. A store with strong category pages gets orders from both." },
+      { question: "Should we rewrite all our product descriptions?", answer: "Not at once. We start with best-sellers and the products with the best margins, then work through the rest each month." },
+      { question: "How much does SEO cost for a Leicester business?", answer: "A fixed monthly fee in GBP depending on the size of the store and how competitive your products are. You get the figure in writing after a free audit." },
+      { question: "Can you help with festival and wedding season sales?", answer: "Yes. We prepare occasion pages and Business Profile posts weeks before each season, when searches start rising." },
+      { question: "Are you based in Leicester?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Leicester office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your store",
+  },
+
+  /* ---------------- Sheffield ---------------- */
+  {
+    ...base,
+    slug: "seo-agency-sheffield",
+    path: "/seo-agency-sheffield/",
+    navLabel: "SEO Agency Sheffield",
+    metaTitle: "SEO Agency Sheffield | Education & Lettings SEO",
+    metaDescription:
+      "SEO for Sheffield training providers, tutors, student lettings and hospitality: course and property pages, local SEO and enquiry tracking. Fixed monthly GBP fee.",
+    keywords: ["seo agency sheffield", "seo sheffield", "seo company sheffield", "seo services sheffield", "education seo uk", "student lettings seo"],
+    placeLabel: "Sheffield",
+    areaServed: ["Sheffield", "Rotherham", "Barnsley", "Doncaster", "South Yorkshire"],
+    breadcrumbs: crumbs("SEO Agency Sheffield", "/seo-agency-sheffield/"),
+    badge: "SEO for Sheffield businesses",
+    h1Before: "SEO Agency for",
+    h1Highlight: "Sheffield",
+    h1After: "Education & Student Markets",
+    quickAnswer:
+      "DEVSYNX provides SEO for Sheffield businesses that serve students and learners: training providers, tutoring companies, language schools, student lettings agents and landlords, and the cafés, gyms and services around the universities. We build course and property pages that match how people search, plan content around the academic year, handle local SEO and track enquiries and bookings, for a fixed monthly fee in GBP. Our team works remotely from Rawalpindi, Pakistan, on UK hours for calls.",
+    whatsappText: "Hi DEVSYNX, I'd like help with SEO for my Sheffield business.",
+    introTag: "Sheffield",
+    introTitle: "A City That Runs on the Academic Year",
+    intro: [
+      "Sheffield is home to two large universities and tens of thousands of students, plus colleges, apprenticeship providers and private training companies. A large part of the local economy follows the academic calendar: lettings agents fill houses for September, tutors are busiest before exams, training providers recruit for new intakes, and cafés, gyms and takeaways around Broomhill, Crookes and the city centre depend on term time.",
+      "Search follows the same rhythm. Students start looking for next year's house months in advance, parents search for tutors in the spring, and adults look for courses and qualifications in January and September. Businesses whose pages are ready before each peak get the enquiries; those that update their website when the rush has already started usually miss it.",
+      "We have run SEO and built platforms for education businesses, including a technical SEO overhaul for the education site ProGenius Students and the Saviored Learning e-learning platform. We bring that experience to Sheffield training providers and the businesses that serve the student market.",
+    ],
+    highlights: {
+      tag: "Focus Areas",
+      title: "Where We Help Sheffield Businesses",
+      cards: [
+        { icon: "🎓", title: "Courses & Training", text: "One page per course or qualification, with entry requirements, dates, fees policy and outcomes." },
+        { icon: "🏠", title: "Student Lettings", text: "Property, area and house-share pages for the streets students actually search for." },
+        { icon: "📅", title: "Academic-Year Planning", text: "Content and Business Profile posts published ahead of each intake, exam season and house-hunting peak." },
+        { icon: "📍", title: "Local SEO", text: "Business Profiles and reviews for venues and services around the universities and city centre." },
+      ],
+    },
+    guideTitle: "How We Run SEO for Sheffield Businesses",
+    guide: [
+      {
+        heading: "Give every course its own page",
+        content:
+          "People search for a specific qualification or skill: 'AAT level 3 Sheffield', 'IELTS preparation course', 'forklift training South Yorkshire', 'GCSE maths tutor S10'. If all your courses sit on one long page, none of them ranks well. We create a page for each course with who it is for, entry requirements, format, dates, how assessment works, what learners go on to do and how to enrol, and add Course schema so search engines understand it.",
+      },
+      {
+        heading: "Help students find the right house",
+        content:
+          "Students search by area, house size and university: 'student houses Crookes', '5 bed student house Sheffield', 'student flats near Sheffield Hallam'. We build area and property-type pages with real information about each street area, walking times to campus, bills policies and viewing arrangements, and make sure available properties are crawlable rather than hidden behind a search box.",
+      },
+      {
+        heading: "Publish ahead of each peak",
+        content:
+          "We plan a calendar around your busiest periods: house hunting from late autumn, course intakes in September and January, exam preparation in spring, and freshers' week for venues and services. Pages and posts are updated a few weeks before each peak, so they are already ranking when people start searching.",
+      },
+      {
+        heading: "Reviews and trust",
+        content:
+          "Parents, students and adult learners read reviews before they book or sign. We set up a simple routine to ask happy learners and tenants for reviews on Google, make accreditations and memberships visible on your site, and answer common questions clearly, which helps both conversions and rankings.",
+      },
+      {
+        heading: "Working with a remote team",
+        content:
+          "We are based in Rawalpindi, Pakistan, 4 to 5 hours ahead of Sheffield. Calls are held in UK hours, changes are logged, and a monthly report from your own Google accounts shows enquiries, bookings and rankings, with comparisons to the same period last year so seasonal patterns are clear.",
+      },
+    ],
+    servicesTitle: "SEO Services for Sheffield",
+    services: [
+      { icon: "🎓", title: "Education SEO", text: "Training providers, tutors and language schools." },
+      { icon: "🏠", title: "Lettings SEO", text: "Student and residential lettings agents and landlords." },
+      { icon: "📍", title: "Local SEO", text: "Profiles and reviews for venues and services." },
+      { icon: "🔍", title: "Technical SEO", text: "Speed, schema, indexing and site migrations." },
+      { icon: "🖥", title: "Website Builds", text: "Course and booking sites built for search.", href: "/web-development-company-uk/", linkLabel: "Web Development UK" },
+      { icon: "🤖", title: "AI Search Visibility", text: "Clear answers AI assistants can cite.", href: "/ai-seo-agency/", linkLabel: "AI SEO Agency" },
+    ],
+    caseStudiesTitle: "Education and SEO Projects",
+    caseStudyIds: ["progenius-students-seo", "saviored", "rankmora", "contractor-leads", "doughi", "quickdoctor-ie"],
+    pricingTitle: "SEO Plans for Sheffield Businesses",
+    pricingNote: "Fixed monthly fees in GBP, quoted after a free audit. Three-month minimum, then month to month.",
+    pricing: [
+      ["Local SEO", "3 – 6 months", "Monthly fee in GBP", "Business Profile, reviews, local pages, technical fixes"],
+      ["Education or Lettings SEO", "6 – 12 months", "Monthly fee in GBP", "Course or property pages, schema, seasonal calendar, enquiry tracking"],
+      ["Technical Audit Only", "1 – 2 weeks", "One-off fixed price", "Written audit, prioritised fixes and a walkthrough call"],
+    ],
+    areasTitle: "Areas Across Sheffield and South Yorkshire",
+    areasNote: "Remote SEO for businesses in these areas; area pages only where you genuinely work.",
+    areas: ["Sheffield City Centre", "Broomhill", "Crookes", "Ecclesall Road", "Kelham Island", "Walkley", "Sharrow", "Hillsborough", "Meadowhall", "Crystal Peaks", "Rotherham", "Barnsley", "Doncaster", "Chesterfield"],
+    related: [
+      { href: "/seo-services-uk/", label: "SEO Services UK" },
+      { href: "/seo-agency-leeds/", label: "SEO Agency Leeds" },
+      { href: "/seo-agency-manchester/", label: "SEO Agency Manchester" },
+      { href: "/europe/", label: "Services Across Europe" },
+    ],
+    faqs: [
+      { question: "When should a student lettings agent start SEO?", answer: "Ideally several months before house hunting begins in late autumn, so property and area pages are indexed and ranking when students start searching." },
+      { question: "Can you add Course schema to our course pages?", answer: "Yes. We add Course and Organization structured data where it fits, so search engines understand your courses and provider details." },
+      { question: "How much does SEO cost for a Sheffield business?", answer: "A fixed monthly fee in GBP depending on the number of courses or properties and how competitive your market is. You get the figure in writing after a free audit." },
+      { question: "Do you work with tutoring companies?", answer: "Yes. We build subject and area pages, set up review routines and plan content around exam seasons." },
+      { question: "Are you based in Sheffield?", answer: "No. We are a remote team in Rawalpindi, Pakistan, holding calls in UK business hours. We do not claim a Sheffield office." },
+    ],
+    ctaTitle: "Get a free SEO audit for your business",
+  },
 ];

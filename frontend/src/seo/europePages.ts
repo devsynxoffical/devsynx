@@ -263,6 +263,8 @@ export const europePages: LocalPage[] = [
       { href: "/seo-agency-cardiff/", label: "SEO Agency Cardiff" },
       { href: "/seo-agency-nottingham/", label: "SEO Agency Nottingham" },
       { href: "/seo-agency-southampton/", label: "SEO Agency Southampton" },
+      { href: "/seo-agency-leicester/", label: "SEO Agency Leicester" },
+      { href: "/seo-agency-sheffield/", label: "SEO Agency Sheffield" },
     ],
     faqs: [
       { question: "How much do SEO services cost in the UK?", answer: "We charge a fixed monthly fee in GBP that depends on the size of the site and how competitive your market is. You get the exact figure in writing after a free audit, before you commit. Because our team is in Pakistan, our fees are well below typical London agency retainers." },

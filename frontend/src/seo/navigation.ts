@@ -177,6 +177,8 @@ export const navMenus: NavMenu[] = [
           { label: "SEO, Cardiff", href: "/seo-agency-cardiff/" },
           { label: "SEO, Nottingham", href: "/seo-agency-nottingham/" },
           { label: "SEO, Southampton", href: "/seo-agency-southampton/" },
+          { label: "SEO, Leicester", href: "/seo-agency-leicester/" },
+          { label: "SEO, Sheffield", href: "/seo-agency-sheffield/" },
           { label: "SEO, Dublin & Ireland", href: "/seo-agency-dublin/" },
           { label: "Web Development, UK", href: "/web-development-company-uk/" },
           { label: "Web Development, Manchester", href: "/web-development-manchester/" },

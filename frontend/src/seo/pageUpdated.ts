@@ -73,6 +73,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   "seo-agency-cardiff": "2026-12-23",
   "seo-agency-nottingham": "2026-12-23",
   "seo-agency-southampton": "2026-12-23",
+  "seo-agency-leicester": "2026-12-24",
+  "seo-agency-sheffield": "2026-12-24",
   "web-development-manchester": "2026-12-23",
   "web-design-edinburgh": "2026-12-23",
   "web-development-dublin": "2026-12-23",
