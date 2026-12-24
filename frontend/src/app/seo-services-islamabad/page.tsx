@@ -7,8 +7,8 @@ import { SeoProof } from "@/components/seo-portfolio/SeoProof";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "SEO Services in Islamabad | Free Audit, PKR 25k",
-  description: "SEO services in Islamabad from PKR 25,000 a month: Google Maps rankings, technical fixes and content that brings enquiries. Free SEO audit on WhatsApp.",
+  title: "SEO Services in Islamabad | SEO Company & Expert",
+  description: "SEO company in Islamabad and Rawalpindi: Google Maps rankings, technical SEO and content by in-house SEO experts and developers. Free SEO audit, plans from PKR 25,000/mo.",
   path: "/seo-services-islamabad/",
   keywords: [
     "seo services in islamabad",
@@ -40,10 +40,55 @@ export default function SeoServicesIslamabadPage() {
     ],
   };
 
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://devsynx.com/seo-services-islamabad/#service",
+    name: "DEVSYNX: SEO Company in Islamabad and Rawalpindi",
+    url: "https://devsynx.com/seo-services-islamabad/",
+    logo: "https://devsynx.com/icon.png",
+    image: "https://devsynx.com/icon.png",
+    description: "SEO company serving Islamabad and Rawalpindi: Google Maps rankings, technical SEO, content and link building by in-house SEO specialists and developers.",
+    telephone: "+92-302-946-2542",
+    email: "info@devsynx.com",
+    priceRange: "PKR 25,000 - 75,000 per month",
+    parentOrganization: { "@id": "https://devsynx.com/#organization" },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Old Airport Road, Chaklala Cantt.",
+      addressLocality: "Rawalpindi",
+      addressRegion: "Punjab",
+      postalCode: "46000",
+      addressCountry: "PK",
+    },
+    hasMap: "https://maps.google.com/maps?cid=4755994376785600381",
+    areaServed: [
+      { "@type": "City", name: "Islamabad" },
+      { "@type": "City", name: "Rawalpindi" },
+    ],
+    serviceType: "Search Engine Optimization",
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      {
+        "@type": "Question",
+        name: "Can I meet your SEO team in person?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi, a short drive from Islamabad. Twin-city clients can meet the SEO specialist and developers on their account; day-to-day updates run on WhatsApp.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What happens in the first three months of SEO?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Weeks 1\u20132: audit and quick technical fixes. Month 1: Google Business Profile and keyword map. Month 2: new service and area pages and a reviews routine. Month 3: directory listings, genuine mentions and your first full report.",
+        },
+      },
       {
         "@type": "Question",
         name: "How much does SEO cost in Pakistan?",
@@ -163,6 +208,10 @@ export default function SeoServicesIslamabadPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
@@ -170,7 +219,7 @@ export default function SeoServicesIslamabadPage() {
       <ImageHero
         image={heroImageFor("seo-services-islamabad")}
         badge={<>Google Maps 3-Pack · Technical SEO · Islamabad &amp; Rawalpindi</>}
-        title={<>SEO Services in <span>Islamabad</span> That Bring Calls, Not Just Traffic</>}
+        title={<>SEO Company &amp; SEO Services in <span>Islamabad</span> That Bring Calls</>}
         subtitle={<><strong>DEVSYNX</strong> provides SEO services in Islamabad and Rawalpindi: Google Business Profile and map pack ranking, technical SEO, localized content, and high-DA backlinks. We start with a free audit, agree on target commercial keywords, and report rankings, phone calls, and qualified leads from Search Console and GA4 every month.</>}
         actions={
           <>
@@ -383,6 +432,63 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Your First 90 Days</span>
+            <h2 className="city-section__title">What Our SEO Agency in Islamabad Does in the First Three Months</h2>
+            <p className="city-section__desc">
+              A clear plan, written into your proposal, so you know what is being done every month and what it should change.
+            </p>
+          </div>
+
+          <div className="city-grid">
+            <div className="city-card">
+              <h3 className="city-card__title">Week 1–2: Audit and Quick Fixes</h3>
+              <p className="city-card__text">
+                We check indexing, speed, titles and your Google Business Profile, then fix the problems that block rankings, such as missing pages in Google, slow mobile pages or the wrong profile category.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Month 1: Profile and Keyword Map</h3>
+              <p className="city-card__text">
+                Your Business Profile is completed with services, photos and posts, and every important search, such as your service plus Islamabad, Rawalpindi or a sector like F-7 or G-11, is mapped to one page.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Month 2: Pages and Reviews</h3>
+              <p className="city-card__text">
+                New or improved service and area pages go live, and your staff start a simple WhatsApp routine for asking customers for reviews. We reply to every review on your behalf if you wish.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Month 3: Links and First Report</h3>
+              <p className="city-card__text">
+                We list you on relevant twin-city and Pakistani directories and look for genuine mentions. Your report shows calls, WhatsApp messages and rankings against the starting point from week 1.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Meet Us in Person</h3>
+              <p className="city-card__text">
+                Our office is on Old Airport Road in Chaklala Cantt, Rawalpindi, a short drive from Islamabad. Twin-city clients can meet the SEO specialist and developers working on their account.
+              </p>
+            </div>
+
+            <div className="city-card">
+              <h3 className="city-card__title">Your SEO Expert on WhatsApp</h3>
+              <p className="city-card__text">
+                One SEO specialist owns your account and answers you directly, with developers and writers on the same team, so you are not passed between freelancers.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Who Works on Your Islamabad SEO */}
       <section className="city-section">
         <div className="container">
@@ -394,6 +500,20 @@ export default function SeoServicesIslamabadPage() {
             </p>
           </div>
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Can I meet your SEO team in person?</h3>
+              <p className="city-faq-answer">
+                Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi, a short drive from Islamabad. Twin-city clients can meet the SEO specialist and developers on their account; day-to-day updates run on WhatsApp.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">What happens in the first three months of SEO?</h3>
+              <p className="city-faq-answer">
+                Weeks 1–2: audit and quick technical fixes. Month 1: Google Business Profile and keyword map. Month 2: new service and area pages and a reviews routine. Month 3: directory listings, genuine mentions and your first full report.
+              </p>
+            </div>
+
             <div className="city-faq-item">
               <h3 className="city-faq-question">How much does SEO cost in Pakistan?</h3>
               <p className="city-faq-answer">
@@ -591,7 +711,7 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
-      <LeadForm context="/seo-services-islamabad/" />
+      <LeadForm context="/seo-services-islamabad/" variant="seo" place="Islamabad" />
 
 
       {/* Mobile Sticky Bar */}

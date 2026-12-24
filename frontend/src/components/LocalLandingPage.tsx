@@ -272,7 +272,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
         </div>
       </section>
 
-      <LeadForm context={page.path} />
+      <LeadForm context={page.path} variant={page.serviceName === "SEO Services" ? "seo" : "default"} place={page.areaType === "City" ? page.placeLabel : undefined} />
 
       <div className="city-sticky-bar">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={{ background: "#25d366", color: "#000" }}>
