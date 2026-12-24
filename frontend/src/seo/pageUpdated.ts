@@ -31,7 +31,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "seo-services-rawalpindi": "2026-12-10",
   "services": "2026-12-09",
   "software-development-company-bahrain": "2026-12-13",
-  "software-development-company-doha": "2026-12-07",
+  "software-development-company-doha": "2026-12-24",
   "software-development-company-dubai": "2026-12-15",
   "software-development-company-london": "2026-12-15",
   "software-development-company-riyadh": "2026-12-07",
