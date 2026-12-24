@@ -18,6 +18,7 @@ import { gulfPages4 } from "./gulfPages4";
 import { europePages } from "./europePages";
 import { ukCityPages } from "./ukCityPages";
 import { ukIrelandWebPages } from "./ukIrelandWebPages";
+import { pakistanSeoCityPages } from "./pakistanSeoCityPages";
 import { aeoPage } from "./aeoPage";
 import { servicePageConfigs } from "./servicePages";
 
@@ -620,6 +621,9 @@ const seoServicesPakistan: LocalPage = {
     { href: "/seo-services-islamabad/", label: "SEO Services Islamabad" },
     { href: "/seo-services-lahore/", label: "SEO Services Lahore" },
     { href: "/seo-services-karachi/", label: "SEO Services Karachi" },
+    { href: "/seo-services-faisalabad/", label: "SEO Services Faisalabad" },
+    { href: "/seo-services-multan/", label: "SEO Services Multan" },
+    { href: "/seo-services-sialkot/", label: "SEO Services Sialkot" },
     { href: "/software-house-pakistan/", label: "Software House Pakistan" },
   ],
   faqs: [
@@ -1522,6 +1526,7 @@ const rawLocalPages: LocalPage[] = [
   ...europePages,
   ...ukCityPages,
   ...ukIrelandWebPages,
+  ...pakistanSeoCityPages,
   aeoPage,
   ...globalPages,
   ...servicePageConfigs.map(globalPage),
