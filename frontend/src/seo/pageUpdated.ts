@@ -20,7 +20,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "it-company-abu-dhabi": "2026-12-09",
   "it-company-kuwait": "2026-12-13",
   "it-company-oman": "2026-12-13",
-  "it-company-sharjah": "2026-12-10",
+  "it-company-sharjah": "2026-12-25",
   "middle-east": "2026-12-06",
   "portfolio": "2026-12-09",
   "seo-agency-dubai": "2026-12-11",
