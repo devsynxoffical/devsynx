@@ -280,9 +280,9 @@ const baseBlogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-choose-a-software-development-company",
-    title: "How to Choose a Software Development Company (2027 Guide)",
+    title: "How to Choose a Software Development Company: 10 Checks",
     description:
-      "Choose the right software development company with our 10-point checklist, 7 red flags, pricing benchmarks and contract must-haves. Free vetting guide.",
+      "10 checks, 7 red flags and a free 100-point scoring sheet to compare software development companies before you sign, plus the contract clauses that protect you.",
     keywords: [
       "how to choose a software development company",
       "how to choose software development partner",
@@ -836,7 +836,7 @@ const baseBlogPosts: BlogPost[] = [
   },
   {
     slug: "mobile-app-development-cost",
-    title: "Mobile App Development Cost in 2027: Real Price Breakdown",
+    title: "Mobile App Development Cost & Pricing (2027 Breakdown)",
     description: "Mobile app development cost in 2027 by app type (MVP, standard, complex), features, region and post-launch running costs, plus our free calculator.",
     keywords: [
       "mobile app development cost",

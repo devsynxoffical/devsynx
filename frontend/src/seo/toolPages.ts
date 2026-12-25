@@ -175,7 +175,7 @@ export const toolPages: ToolPage[] = [
     slug: "website-cost-calculator",
     path: "/tools/website-cost-calculator/",
     navLabel: "Website Cost Calculator",
-    metaTitle: "Website Cost Calculator: Instant Free Estimate (2027)",
+    metaTitle: "Website Cost & Price Calculator: Free Estimate",
     metaDescription:
       "Calculate your website cost in 60 seconds: pick site type, design & e-commerce features for an instant fixed-price estimate in USD & PKR (from $100).",
     keywords: ["website cost calculator", "web development cost calculator", "website development cost", "website development cost in pakistan", "ecommerce website development cost", "ecommerce website price", "how much does a website cost", "web design cost calculator", "ecommerce website cost"],
