@@ -16,7 +16,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "digital-marketing-agency-lahore": "2026-12-01",
   "digital-marketing-agency-oman": "2026-12-13",
   "digital-marketing-agency-qatar": "2026-12-13",
-  "digital-marketing-agency-rawalpindi": "2026-12-09",
+  "digital-marketing-agency-rawalpindi": "2026-12-26",
   "it-company-abu-dhabi": "2026-12-25",
   "it-company-kuwait": "2026-12-13",
   "it-company-oman": "2026-12-13",
