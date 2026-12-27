@@ -57,7 +57,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "web-development-islamabad": "2026-12-14",
   "web-development-karachi": "2026-12-09",
   "web-development-lahore": "2026-12-25",
-  "web-development-rawalpindi": "2026-12-07",
+  "web-development-rawalpindi": "2026-12-27",
   "app-development-company-uk": "2026-12-18",
   "europe": "2026-12-18",
   "seo-services-uk": "2026-12-18",
