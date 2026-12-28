@@ -22,10 +22,10 @@ export const toolPages: ToolPage[] = [
     slug: "app-development-cost-calculator",
     path: "/tools/app-development-cost-calculator/",
     navLabel: "App Development Cost Calculator",
-    metaTitle: "App Development Cost Calculator (Free, 2026)",
+    metaTitle: "App Development Cost & Price Calculator (USD, PKR)",
     metaDescription:
-      "Free app cost calculator: pick platforms, size and features for a fixed-price estimate in USD and PKR plus a timeline. Most apps cost $600–2,500.",
-    keywords: ["app development cost calculator", "app development cost", "how much does it cost to build an app", "mobile app cost estimator", "app cost calculator"],
+      "Free app development cost calculator: choose platforms, screens and features to see the price in USD and PKR and a timeline. Most apps cost $700–2,500.",
+    keywords: ["app development cost calculator", "app development cost", "app development charges", "price of app development", "app development cost in pakistan", "mobile app development cost calculator", "how much does it cost to build an app", "app cost calculator"],
     h1: "App Development Cost Calculator",
     quickAnswer:
       "At DEVSYNX, most mobile apps cost between about $700 and $2,500 (PKR 200,000–700,000). A simple app with login and a few screens costs about $700–850, a medium app with payments, notifications and an admin panel about $850–1,300, and a complex marketplace or on-demand app about $1,450–2,500. US and UK agencies often quote $10,000–250,000+ for similar apps because their hourly rates are $80–160. Use the calculator below for an estimate based on your features.",
