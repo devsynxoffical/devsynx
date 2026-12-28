@@ -296,7 +296,7 @@ const faisalabad: PkCity = {
   economy: "Faisalabad is the centre of Pakistan's textile industry, and its mills, exporters and garment units run on tight margins and complex supply chains. The software they need is practical: production and inventory tracking, order management for export buyers, costing sheets turned into real systems, and websites that win international RFQs.",
   extra: "We have built export catalogues and RFQ portals for Pakistani manufacturers and ERP modules for stock, production and accounts. We can digitise a paper or Excel process step by step instead of forcing a big-bang ERP switch.",
   localFaq: { question: "Can you build software for a textile mill or export house?", answer: "Yes. Typical projects are production and inventory tracking, export order management, buyer-facing catalogue and RFQ websites, and Odoo ERP setups with manufacturing and accounting modules." },
-  links: {},
+  links: { seo: "/seo-services-faisalabad/" },
   keywords: ["software house in faisalabad", "software house faisalabad", "software company in faisalabad", "software companies in faisalabad", "it company faisalabad"],
 };
 
@@ -308,7 +308,7 @@ const multan: PkCity = {
   economy: "Multan's economy runs on agriculture, agri-trading, textiles, education and healthcare. Businesses here are moving from registers and Excel to proper systems: dealer and distributor management, school and clinic management software, and online stores that sell beyond south Punjab.",
   extra: "We build these systems remotely with weekly video demos, so a Multan business gets the same engineering team as our international clients without paying Lahore or Karachi office overheads.",
   localFaq: { question: "Do you build school, clinic or distributor management systems?", answer: "Yes. We build custom management systems with role-based access, SMS and WhatsApp notifications, fee or invoice tracking and reporting dashboards. We start with the workflows you already use and digitise them in stages." },
-  links: {},
+  links: { seo: "/seo-services-multan/" },
   keywords: ["software house in multan", "software house multan", "software company in multan", "software companies in multan", "it company multan"],
 };
 
