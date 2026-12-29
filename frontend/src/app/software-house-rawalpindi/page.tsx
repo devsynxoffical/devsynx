@@ -45,6 +45,22 @@ export default function SoftwareHouseRawalpindiPage() {
     mainEntity: [
       {
         "@type": "Question",
+        name: "Do I get the source code and logins?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. At handover you receive the source code, the domain and hosting logins, and the app store accounts in your own name.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is a software house better than a freelancer in Rawalpindi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "For a small website a freelancer can be fine. For systems your business uses every day, such as billing, stock or bookings, a software house gives you a team for design, development, testing and support, so work does not stop when one person is unavailable.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "How long does it take to get a quote?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -439,6 +455,45 @@ export default function SoftwareHouseRawalpindiPage() {
         </div>
       </section>
 
+      {/* Choosing a Software House in Rawalpindi */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Before You Hire</span>
+            <h2 className="city-section__title">How to Choose a Software House in Rawalpindi</h2>
+            <p className="city-section__desc">
+              Rawalpindi and Islamabad have hundreds of software houses and freelancers. These checks help you compare them before you pay anything.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Ask for work you can open and use</h3>
+              <p className="city-faq-answer">
+                A portfolio slideshow is easy to make. Ask for two live websites or apps similar to yours that you can open on your phone, and ask what the software house built in each one.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Get a written scope and fixed price</h3>
+              <p className="city-faq-answer">
+                The quote should list every page, screen, report and integration, with a price for each phase and a timeline. If something is not written down, assume it is not included.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Make sure you own the code and logins</h3>
+              <p className="city-faq-answer">
+                Your domain, hosting, app store accounts and source code should be in your name. If the domain is registered in a developerMany Rawalpindi businesses lose their website when a developer disappears because the domain was registered in the developer&apos;s name.apos;s name, you can lose your website when that developer stops responding.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Software house or freelancer?</h3>
+              <p className="city-faq-answer">
+                A freelancer can be cheaper for a small website. A software house gives you a team for design, development, testing and support, so the project does not stop when one person is busy or unavailable. For systems your business depends on every day, such as billing, stock or bookings, a team is usually the safer choice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <EngagementModels />
 
       <InsightsCards seed="software-house-rawalpindi" />
@@ -452,6 +507,18 @@ export default function SoftwareHouseRawalpindiPage() {
           </div>
 
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Do I get the source code and logins?</h3>
+              <p className="city-faq-answer">
+                Yes. At handover you receive the source code, the domain and hosting logins, and the app store accounts in your own name.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">Is a software house better than a freelancer in Rawalpindi?</h3>
+              <p className="city-faq-answer">
+                For a small website a freelancer can be fine. For systems your business uses every day, such as billing, stock or bookings, a software house gives you a team for design, development, testing and support, so work does not stop when one person is unavailable.
+              </p>
+            </div>
             <div className="city-faq-item">
               <h3 className="city-faq-question">How long does it take to get a quote?</h3>
               <p className="city-faq-answer">
