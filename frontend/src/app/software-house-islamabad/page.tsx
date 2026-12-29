@@ -72,6 +72,14 @@ export default function SoftwareHouseIslamabadPage() {
     mainEntity: [
       {
         "@type": "Question",
+        name: "How long does it take to build software in Islamabad?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A business website usually takes 2 to 4 weeks, a mobile app or web portal 6 to 12 weeks, and an ERP or larger system is delivered in phases over several months. The written scope gives the timeline for your project before work starts.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "Where is DEVSYNX located in Islamabad?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -148,7 +156,7 @@ export default function SoftwareHouseIslamabadPage() {
       <ImageHero
         image={heroImageFor("software-house-islamabad")}
         badge={<>Islamabad Headquarters · Serving Twin Cities &amp; Global Export</>}
-        title={<>Software House in <span>Islamabad</span> Building Custom Software &amp; AI</>}
+        title={<>Software House in <span>Islamabad</span> for Websites, Apps, ERP &amp; AI</>}
         subtitle={<><strong>DEVSYNX</strong> is a full-service software house in Islamabad. We engineer custom web applications, cross-platform mobile apps, ERP and HR systems, and AI automation for businesses across Islamabad and Rawalpindi. Founded by senior engineers, we deliver 100% in-house with guaranteed source code ownership. Visit our office on Old Airport Road, Chaklala Cantt., Rawalpindi (minutes from Islamabad) or WhatsApp us directly at +92 302 946 2542.</>}
         actions={
           <>
@@ -500,6 +508,45 @@ export default function SoftwareHouseIslamabadPage() {
         </div>
       </section>
 
+      {/* How a project runs */}
+      <section className="city-section">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Project Steps</span>
+            <h2 className="city-section__title">How a Project With Our Islamabad Software House Runs</h2>
+            <p className="city-section__desc">
+              Every project follows the same steps, so you always know what is happening, what it costs and when you will see working software.
+            </p>
+          </div>
+          <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">1. Discovery call or meeting</h3>
+              <p className="city-faq-answer">
+                We talk through the problem, the people who will use the software and the systems it must connect to. Islamabad clients can meet us at our Rawalpindi office or on a video call.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">2. Written scope and fixed price</h3>
+              <p className="city-faq-answer">
+                You receive a document listing every screen, report and integration, split into phases with a fixed PKR price and a timeline for each. Work starts only when you approve it.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">3. Design and weekly demos</h3>
+              <p className="city-faq-answer">
+                We design the main screens first, then build in short cycles. Every week you get a test link to try the latest version and send feedback on WhatsApp.
+              </p>
+            </div>
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">4. Testing, launch and handover</h3>
+              <p className="city-faq-answer">
+                Before launch we test on real phones and browsers with your data. At handover you get the source code, server, domain and app store logins in your name, plus a support period for fixes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <EngagementModels />
 
       <InsightsCards seed="software-house-islamabad" />
@@ -513,6 +560,12 @@ export default function SoftwareHouseIslamabadPage() {
           </div>
 
           <div className="city-faq-list">
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">How long does it take to build software in Islamabad?</h3>
+              <p className="city-faq-answer">
+                A business website usually takes 2 to 4 weeks, a mobile app or web portal 6 to 12 weeks, and an ERP or larger system is delivered in phases over several months. The written scope gives the timeline for your project before work starts.
+              </p>
+            </div>
             <div className="city-faq-item">
               <h3 className="city-faq-question">Where is DEVSYNX located in Islamabad?</h3>
               <p className="city-faq-answer">
