@@ -932,10 +932,19 @@ const baseBlogPosts: BlogPost[] = [
     ],
     h1: "Mobile App Development Cost in 2027: Real Numbers by App Type and Region",
     intro: "In 2027, a focused mobile app MVP (iOS and Android in Flutter or React Native, with backend and admin panel) typically costs $1,500 to $6,000 with a senior Pakistani engineering team—or $25,000 to $60,000 with a US/UK onshore agency. Mid-size apps with payments, chat or booking run higher, while complex real-time or hardware-paired platforms require phased budgets. This guide breaks down every cost driver, regional rate and ongoing yearly expense.",
+    updatedAt: "2026-12-30",
     sections: [
       {
         heading: "Mobile app cost at a glance by complexity",
         content: "• Simple MVP (8–15 screens, login, core workflow, admin panel): 4–8 weeks. Offshore senior team: ~$1,500–$4,500 (PKR 400k–1.2M); US/UK agency: $20,000–$45,000.\n• Standard commercial app (booking, e-commerce, payments, push notifications, roles): 8–14 weeks. Offshore senior team: ~$4,500–$12,000; US/UK agency: $45,000–$100,000.\n• Complex platform (real-time chat/voice, maps/dispatch, marketplace, AI features, ERP sync): 3–6+ months delivered in milestones. Quoted per phase after discovery.",
+      },
+      {
+        heading: "Mobile app development pricing models: fixed price, hourly or monthly team",
+        content: "• Fixed price: you agree a written scope (screens, features, integrations) and pay a set amount per milestone. Best for an MVP or a clearly defined first version, because the budget is known before work starts.\n• Hourly or time-and-materials: you pay for the hours actually worked. Useful when requirements will change week to week, but ask for weekly time reports and a monthly cap.\n• Dedicated monthly team: you rent a team of developers, a designer and QA for a monthly fee. Suits products that keep growing after launch.\nMany projects combine them: a fixed-price MVP, then a smaller monthly retainer for updates and new features once real users are on the app.",
+      },
+      {
+        heading: "How to read a mobile app pricing quote",
+        content: "Compare quotes line by line, not by the total. Check that each one includes UI/UX design, the iOS and Android apps, the backend and admin panel, testing on real devices, App Store and Google Play submission, and a support period after launch. Ask who owns the source code and the store accounts, how changes to the scope are priced, and what the monthly running costs will be. A low quote that leaves out the backend, admin panel or testing usually costs more by the end of the project.",
       },
       {
         heading: "Where the budget actually goes (phase breakdown)",
@@ -966,6 +975,10 @@ const baseBlogPosts: BlogPost[] = [
       "Start with a fixed-scope MVP and clickable Figma prototype to lock cost before coding begins.",
     ],
     faqs: [
+      {
+        question: "What pricing models do app development companies use?",
+        answer: "The three common models are a fixed price per milestone for a defined scope, hourly billing for the time actually worked, and a dedicated monthly team. A fixed-price MVP followed by a smaller monthly retainer is a common combination.",
+      },
       {
         question: "How much does it cost to build a mobile app MVP?",
         answer: "A focused iOS and Android MVP with login, one core workflow, backend API and admin console typically costs $1,500 to $4,500 with a senior offshore team in Pakistan, or $20,000 to $45,000 with a US/UK agency.",
