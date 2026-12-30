@@ -307,6 +307,7 @@ export const toolPages: ToolPage[] = [
     ],
     related: [
       { href: "/tools/app-development-cost-calculator/", label: "App Development Cost Calculator" },
+      { href: "/blog/website-price-in-pakistan/", label: "Website Price in Pakistan (Guide)" },
       { href: "/web-development-islamabad/", label: "Web Development Islamabad" },
       { href: "/web-design-company-dubai/", label: "Web Design Company Dubai" },
       { href: "/services/custom-web-development/", label: "Custom Web Development" },

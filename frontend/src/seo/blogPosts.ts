@@ -17,6 +17,90 @@ export type BlogPost = {
 
 const baseBlogPosts: BlogPost[] = [
   {
+    "slug": "website-price-in-pakistan",
+    "title": "Website Price in Pakistan 2027: Full Cost Guide",
+    "description": "Website price in Pakistan in 2027 by type of site: business websites, online stores and web apps in PKR, what changes the price, yearly running costs and how to compare quotes.",
+    "keywords": [
+      "website price in pakistan",
+      "website development cost in pakistan",
+      "website cost in pakistan",
+      "website design price in pakistan",
+      "website development charges in pakistan",
+      "ecommerce website price in pakistan"
+    ],
+    "h1": "Website Price in Pakistan in 2027: What a Website Really Costs",
+    "intro": "Ask five web developers in Pakistan for a website price and you can get five answers, from a few thousand rupees to several lakh. The gap is not random: each quote covers a different amount of work. This guide explains what a website costs in Pakistan in 2027 by type of site, what pushes the price up or down, what you pay every year after launch, and how to compare quotes so you know what you are buying. The PKR figures are the fixed prices DEVSYNX, a software house in Rawalpindi, quotes to Pakistani businesses.",
+    "sections": [
+      {
+        "heading": "Website price in Pakistan at a glance",
+        "content": "• Business website (5 to 10 pages, contact form, WhatsApp button, Google Maps): from about PKR 35,000.\n• Larger business website with a content system, blog and service or city pages: up to about PKR 120,000.\n• Online store with product catalogue, cash on delivery and courier booking: from about PKR 60,000.\n• Custom web application or portal with logins, records and reports: from about PKR 150,000.\nThese are starting points for a fixed, written scope. The final price depends on the number of pages, the features and who provides the content, as explained below."
+      },
+      {
+        "heading": "What decides the price of a website",
+        "content": "• Number of pages and templates: a five-page company site is quicker to build than a site with separate pages for every service and city.\n• Design: a ready theme adjusted to your brand costs less than a design made from scratch for your business.\n• Content: if you supply the text and photos, the price is lower than if the developer writes the copy and arranges product photos.\n• Features: booking forms, member logins, multiple languages, payment gateways and integrations with your accounting or stock software each add build and testing time.\n• Products: an online store with 20 products is a different job from one with 2,000 products and variants imported from a spreadsheet.\n• SEO setup: page titles, descriptions, fast loading, schema data and Google Search Console setup take time but decide whether the site is found on Google."
+      },
+      {
+        "heading": "Business website price in Pakistan",
+        "content": "Most clinics, schools, consultants, property dealers and service companies need a business website: a home page, about page, service pages, a contact page with a form and WhatsApp button, and a Google Map. At DEVSYNX this starts from about PKR 35,000. The price moves towards PKR 120,000 when the site needs a content system so your staff can add blog posts and pages, separate pages for several services or cities, Urdu and English versions, or a custom design rather than an adjusted theme."
+      },
+      {
+        "heading": "E-commerce website price in Pakistan",
+        "content": "An online store in Pakistan usually needs cash on delivery, courier booking and tracking, discount codes, WhatsApp order alerts and, where you want card payments, a local payment gateway. A store built on Shopify or WooCommerce starts from about PKR 60,000 with DEVSYNX. The price rises with the number of products and variants, whether we load the products or you do, the number of payment and courier services to connect, and any custom features such as wholesale prices or stock sync with a physical shop."
+      },
+      {
+        "heading": "Custom web application and portal price",
+        "content": "A web application is software that runs in the browser: a booking system, a school portal, a dealer ordering system, a stock dashboard or a customer account area. Because every business process is different, these are scoped screen by screen and start from about PKR 150,000. Larger systems are usually split into phases, so you launch the most important part first and pay for later phases only when you are ready."
+      },
+      {
+        "heading": "Yearly running costs after launch",
+        "content": "The build price is not the only cost. Plan for:\n• Domain renewal every year.\n• Hosting, which depends on traffic and the type of site; an online store or web app needs more than a small company site.\n• Shopify subscription or paid plugins and themes, if your site uses them.\n• Business email, if you want addresses on your own domain.\n• Maintenance: updates, backups, security fixes and small content changes, either as a monthly plan or charged when needed.\nAsk every developer to list these costs in writing before you start, so there are no surprises after launch."
+      },
+      {
+        "heading": "Why some website quotes are so cheap",
+        "content": "A very low quote usually means a theme with your logo, little or no content, no SEO setup and no support after launch. Sometimes the domain and hosting are registered in the developer's name, so you cannot move the site or make changes without them. A cheap site can be the right choice for a short-term need, but for a business that wants enquiries from Google, the setup work that cheap quotes leave out is what makes the website useful."
+      },
+      {
+        "heading": "How to compare website quotes in Pakistan",
+        "content": "1. Ask each developer for a written list of pages and features included in the price.\n2. Ask who writes the content and who adds products.\n3. Check whether SEO setup, speed optimisation and Google Search Console are included.\n4. Make sure the domain, hosting and all logins will be in your name.\n5. Ask what support you get after launch and what changes cost later.\n6. Ask for two live websites they built that you can open on your phone.\nA quote that answers all six in writing is safer than a cheaper one that does not."
+      },
+      {
+        "heading": "Get a fixed website price for your business",
+        "content": "Use our free website cost calculator to get an instant estimate by type of site and features, then send us your requirements on WhatsApp. We reply with a written scope and a fixed PKR price, and the site, domain and hosting stay in your name."
+      }
+    ],
+    "takeaways": [
+      "At DEVSYNX a business website in Pakistan starts from about PKR 35,000, an online store from about PKR 60,000 and a custom web app from about PKR 150,000.",
+      "Pages, design, content, features and SEO setup decide most of the price.",
+      "Budget every year for domain, hosting, paid plugins or Shopify, email and maintenance.",
+      "Compare quotes on a written list of pages and features, not on the headline price.",
+      "Keep the domain, hosting and logins in your own name."
+    ],
+    "faqs": [
+      {
+        "question": "What is the price of a website in Pakistan?",
+        "answer": "At DEVSYNX, a business website starts from about PKR 35,000 and a larger business site with a content system goes up to about PKR 120,000. Online stores start from about PKR 60,000 and custom web applications from about PKR 150,000, each with a fixed written quote."
+      },
+      {
+        "question": "How much does an e-commerce website cost in Pakistan?",
+        "answer": "A Shopify or WooCommerce store with cash on delivery and courier booking starts from about PKR 60,000 with DEVSYNX. Large catalogues, several payment gateways and custom features such as wholesale pricing add to the cost."
+      },
+      {
+        "question": "Why are some website quotes in Pakistan so cheap?",
+        "answer": "Very low quotes often cover only a theme with your logo, without content, SEO setup or support, and sometimes the domain is registered in the developer's name. Compare quotes on a written list of what is included."
+      },
+      {
+        "question": "What are the yearly costs of a website in Pakistan?",
+        "answer": "Domain renewal, hosting, any paid plugins or Shopify subscription, business email and maintenance. Ask for these in writing before the project starts."
+      },
+      {
+        "question": "How long does it take to build a website in Pakistan?",
+        "answer": "A business website usually takes 2 to 4 weeks, an online store 4 to 8 weeks and a custom web application several months, depending on the scope."
+      }
+    ],
+    "ctaText": "Get a fixed PKR quote for your website",
+    "publishedAt": "2026-12-30"
+  },
+  {
     slug: "how-to-build-an-mvp-in-30-days",
     title: "How to Build an MVP in 30 Days (2026 Founder Guide)",
     description:
