@@ -26,7 +26,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "seo-agency-dubai": "2026-12-11",
   "seo-services-islamabad": "2026-12-24",
   "seo-services-karachi": "2026-12-24",
-  "seo-services-lahore": "2026-12-24",
+  "seo-services-lahore": "2026-12-31",
   "seo-services-pakistan": "2026-12-24",
   "seo-services-rawalpindi": "2026-12-25",
   "services": "2026-12-09",
