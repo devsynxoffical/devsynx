@@ -25,7 +25,7 @@ const TODAY = "2026-11-07";
 
 export const blogEnhancements: Record<string, BlogEnhancement> = {
   "how-to-choose-a-software-development-company": {
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-31",
     takeaways: [
       "Judge a software company by work you can open and test, not by its pitch deck: ask for live URLs, app store links and two reference calls.",
       "Get IP assignment, repository access from day one, and milestone-based payments written into the contract before any code is written.",
@@ -38,7 +38,7 @@ export const blogEnhancements: Record<string, BlogEnhancement> = {
       {
         heading: "Step-by-Step: A 2-Week Vendor Selection Process",
         content:
-          "Day 1–2: Write a one-page brief: the problem, the users, must-have features, budget range and deadline.\nDay 3–5: Shortlist 4–6 companies from referrals, Clutch and GoodFirms reviews, and portfolios with live products similar to yours.\nDay 6–8: Hold 45-minute calls. Ask the 10 questions above and note who asks you sharp questions back — good vendors challenge your scope.\nDay 9–10: Request written proposals with a feature list, timeline, team composition, payment milestones and what is explicitly out of scope.\nDay 11–12: Call two references per finalist and test one of their live products yourself.\nDay 13–14: Score finalists on the 100-point matrix and start with a paid discovery sprint before signing the full build.",
+          "Day 1–2: Write a one-page brief: the problem, the users, must-have features, budget range and deadline.\nDay 3–5: Shortlist 4–6 companies from referrals, Clutch and GoodFirms reviews, and portfolios with live products similar to yours.\nDay 6–8: Hold 45-minute calls. Ask the 10 questions above and note who asks you sharp questions back — good vendors challenge your scope.\nDay 9–10: Request written proposals with a feature list, timeline, team composition, payment milestones and what is explicitly out of scope.\nDay 11–12: Call two references per finalist and test one of their live products yourself.\nDay 13–14: Score finalists on the vendor scoring sheet and start with a paid discovery sprint before signing the full build.",
       },
       {
         heading: "What a Good Proposal Contains (and What to Reject)",
