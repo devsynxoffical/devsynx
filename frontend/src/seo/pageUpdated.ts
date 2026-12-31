@@ -1,6 +1,9 @@
 // Last real content edit per top-level page, taken from git history.
 // Used for sitemap lastmod. Add or update a line whenever a page's content changes.
 export const PAGE_UPDATED: Record<string, string> = {
+  "app-development-company-calgary": "2026-12-31",
+  "app-development-company-dallas": "2026-12-31",
+  "software-development-company-chicago": "2026-12-31",
   "about": "2026-12-09",
   "ai-seo-agency": "2026-12-19",
   "app-development-company-austin": "2026-12-14",
@@ -35,7 +38,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "software-development-company-dubai": "2026-12-25",
   "software-development-company-london": "2026-12-15",
   "software-development-company-riyadh": "2026-12-28",
-  "software-development-company-sydney": "2026-12-14",
+  "software-development-company-sydney": "2026-12-31",
   "software-house-abbottabad": "2026-12-29",
   "software-house-bahawalpur": "2026-12-25",
   "software-house-faisalabad": "2026-12-28",
