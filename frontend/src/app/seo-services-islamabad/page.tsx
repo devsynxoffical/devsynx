@@ -20,6 +20,50 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+/** One list for both the visible FAQ and the FAQ schema. */
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "How much do SEO services cost in Islamabad?",
+    a: "Our plans are fixed: PKR 25,000 a month for one location on Google Maps, PKR 45,000 for full business SEO and PKR 75,000 for e-commerce or larger websites. The work done each month is listed in your proposal. Other providers range from low-cost freelancer packages to agencies charging several hundred thousand rupees a month, so compare the work as well as the fee.",
+  },
+  {
+    q: "How long does SEO take to show results in Islamabad?",
+    a: "Google Maps and very specific searches often start moving within two to three months. Competitive searches such as a main service plus Islamabad usually take four to six months or longer, depending on your website's history, your reviews and who already ranks.",
+  },
+  {
+    q: "Can you guarantee number 1 ranking on Google?",
+    a: "No. Google decides the order, and nobody can honestly promise a position. We commit to the work in your plan, show you the results in your own Search Console account and tell you when something is not working.",
+  },
+  {
+    q: "How do I choose an SEO company in Islamabad?",
+    a: "Ask to see Search Console results from real clients, a written plan for the first three months, and confirmation that your website, Google Business Profile and Analytics stay in your name. Check whether the company can change your website code itself, and avoid anyone selling thousands of cheap backlinks.",
+  },
+  {
+    q: "Should I hire an SEO expert or an SEO company?",
+    a: "An experienced SEO expert can plan and advise, and may be enough for a small site. A company makes sense when you also need website fixes, new pages and content, because the people who do that work are on the same team. With us, one SEO lead owns your account and answers you directly.",
+  },
+  {
+    q: "Is SEO or Google Ads better for a business in Islamabad?",
+    a: "Ads bring calls from the first day but stop when you stop paying. SEO takes months but keeps bringing enquiries without paying per click. If you need customers this month, start with a small Google Ads budget and build SEO alongside it.",
+  },
+  {
+    q: "Do you offer SEO services in Rawalpindi too?",
+    a: "Yes. Our office is on Old Airport Road in Chaklala Cantt, Rawalpindi, and we have a separate page for Rawalpindi SEO. If your business is registered in Rawalpindi, its Google Maps visibility is strongest around that address, so we plan Islamabad searches through your website pages.",
+  },
+  {
+    q: "Can I meet your SEO team in person?",
+    a: "Yes. Islamabad clients are welcome at our Rawalpindi office, and day-to-day updates run on WhatsApp.",
+  },
+  {
+    q: "What do you need from me to start?",
+    a: "Access to your website, Google Business Profile and Search Console, a list of your services and areas, and a few photos of your office and work. You receive a written 90-day plan after the free audit.",
+  },
+  {
+    q: "Can ChatGPT do SEO for my business?",
+    a: "Only part of it. AI tools help with ideas and first drafts, but they cannot fix your website, manage your Business Profile, earn genuine reviews and links, or check real rankings.",
+  },
+];
+
 export default function SeoServicesIslamabadPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
@@ -72,128 +116,11 @@ export default function SeoServicesIslamabadPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Can I meet your SEO team in person?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi, a short drive from Islamabad. Twin-city clients can meet the SEO specialist and developers on their account; day-to-day updates run on WhatsApp.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What happens in the first three months of SEO?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Weeks 1\u20132: audit and quick technical fixes. Month 1: Google Business Profile and keyword map. Month 2: new service and area pages and a reviews routine. Month 3: directory listings, genuine mentions and your first full report.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How much does SEO cost in Pakistan?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It ranges widely, from low-cost freelancer packages to agencies charging several hundred thousand rupees a month. Our Islamabad plans are fixed at PKR 25,000, 45,000 or 75,000 a month depending on the number of locations, keywords and pages, with the monthly work list written in the proposal.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can ChatGPT do SEO for my business?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Only part of it. AI tools help with ideas and first drafts, but they cannot fix your website, manage your Google Business Profile, earn genuine reviews and links, or check real rankings. We use AI to work faster, with people checking every page.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is SEO or Google Ads better for a business in Islamabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Ads bring calls from the first day but stop when you stop paying; SEO takes a few months but keeps bringing enquiries without paying per click. Many Islamabad businesses run a small Google Ads budget while SEO builds, then reduce ad spend as organic rankings grow.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What do you need from me to start SEO?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Access to your website, Google Business Profile and Search Console, a list of your services and areas, and a few photos of your office and work. We handle the rest and send a written 90-day plan after the free audit.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How much do SEO services cost in Islamabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Local SEO for one twin-city location starts at PKR 25,000 to PKR 35,000 per month. Comprehensive business SEO with on-page technical fixes and content ranges from PKR 45,000 to PKR 65,000 per month. National or e-commerce SEO ranges from PKR 75,000+. We quote fixed monthly fees with zero hidden charges after a complimentary audit.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does SEO take to show results in Islamabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Google Maps 3-pack and localized long-tail keywords typically begin moving within 6 to 10 weeks. Highly competitive search terms usually require 4 to 6 months of steady authority building. We provide live monthly Google Search Console reports so you can track organic impressions and calls increasing every week.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do you specialize in local SEO for Google Maps?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Google Maps 3-pack dominance is the core of our local SEO service. We optimize your Google Business Profile (GBP), manage categories, implement geo-tagged photo workflows, build localized twin-city citations, and track ranking grids across specific Islamabad sectors (F-6 to F-11, Blue Area, I-8) and Rawalpindi.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do you offer SEO services in Rawalpindi?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. We manage SEO for businesses in Saddar, Bahria Town, DHA, and Satellite Town. If your business is registered in Rawalpindi, your Google Map Pack visibility anchors around your address, and our localized strategy targets high-intent queries across Rawalpindi.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can you guarantee number 1 ranking on Google?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No ethical agency can guarantee #1 rankings because Google algorithm updates and competitors evolve continuously. However, we guarantee our engineering work: comprehensive technical fixes, written task roadmaps, white-hat backlink outreach, and transparent monthly performance reporting.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do I get a dedicated SEO expert in Islamabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Each account has an SEO lead who plans the work and reports to you, supported by our developers and writers. You can call or meet them in Rawalpindi or Islamabad.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the difference between an SEO expert and an SEO company?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A single SEO expert can plan and advise but usually cannot change your website code or write all the content. An SEO company with developers and writers can carry out the whole plan, which is why results come faster.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I choose an SEO company in Islamabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Ask to see Search Console results from real clients, a written plan for the first three months, and confirmation that your website, Google Business Profile and Analytics stay in your name. Check whether the company can change your website code itself, and avoid anyone promising guaranteed number 1 rankings or selling thousands of cheap backlinks.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which Islamabad businesses do you do SEO for?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Mostly clinics and healthcare providers, schools and training institutes, real estate and housing projects, IT and consulting firms, restaurants and local service businesses. Each gets keywords and pages built around the services it sells and the sectors it serves.",
-        },
-      }
-    ],
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 
   return (
@@ -220,7 +147,7 @@ export default function SeoServicesIslamabadPage() {
         image={heroImageFor("seo-services-islamabad")}
         badge={<>Google Maps 3-Pack · Technical SEO · Islamabad &amp; Rawalpindi</>}
         title={<>SEO Company &amp; SEO Services in <span>Islamabad</span> That Bring Calls</>}
-        subtitle={<><strong>DEVSYNX</strong> provides SEO services in Islamabad and Rawalpindi: Google Business Profile and map pack ranking, technical SEO, localized content, and high-DA backlinks. We start with a free audit, agree on target commercial keywords, and report rankings, phone calls, and qualified leads from Search Console and GA4 every month.</>}
+        subtitle={<><strong>DEVSYNX</strong> provides SEO services in Islamabad and Rawalpindi: Google Maps visibility, technical fixes by our own developers, pages for every service you sell, and links from real websites. You start with a free audit, approve the keyword list, and get a monthly report on rankings, calls and enquiries. Plans start at PKR 25,000 a month.</>}
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>
@@ -239,9 +166,9 @@ export default function SeoServicesIslamabadPage() {
         <div className="container">
           <div className="city-section__header">
             <span className="city-section__tag">What We Deliver</span>
-            <h2 className="city-section__title">Comprehensive SEO Services in Islamabad</h2>
+            <h2 className="city-section__title">What Our SEO Services in Islamabad Include</h2>
             <p className="city-section__desc">
-              Unlike traditional agencies that only write blog posts, DEVSYNX is an engineering firm. We optimize the underlying code, server response times, schema, and local citations.
+              Six parts of SEO, handled by one team. Your plan uses the ones your business needs first, and the free audit shows which those are.
             </p>
           </div>
 
@@ -250,7 +177,7 @@ export default function SeoServicesIslamabadPage() {
               <div className="city-card__icon"><Glyph value="📍" /></div>
               <h3 className="city-card__title">Google Maps &amp; GBP 3-Pack</h3>
               <p className="city-card__text">
-                Complete Google Business Profile optimization, category matching, localized twin-city citation audits, and geotagged updates to dominate map search.
+                Your Business Profile set up with the right categories, services, photos and posts, your details corrected across directories, and a simple routine for getting genuine reviews.
               </p>
             </div>
 
@@ -258,7 +185,7 @@ export default function SeoServicesIslamabadPage() {
               <div className="city-card__icon"><Glyph value="⚙️" /></div>
               <h3 className="city-card__title">Developer-Level Technical SEO</h3>
               <p className="city-card__text">
-                Fixing Core Web Vitals, server caching, schema markup (JSON-LD), crawl budgets, canonicalization, and mobile indexability directly in the codebase.
+                Slow pages, indexing errors, duplicate pages, broken links and missing schema fixed directly in your website by our developers.
               </p>
             </div>
 
@@ -266,15 +193,15 @@ export default function SeoServicesIslamabadPage() {
               <div className="city-card__icon"><Glyph value="✍️" /></div>
               <h3 className="city-card__title">Commercial Keyword Strategy</h3>
               <p className="city-card__text">
-                Targeting high-intent buyer searches in English, Roman Urdu, and Islamabad sector terms to attract actual purchasing customers, not empty clicks.
+                A list of the searches your customers make in English and Roman Urdu, each matched to one page, with the ones that bring enquiries first.
               </p>
             </div>
 
             <div className="city-card">
               <div className="city-card__icon"><Glyph value="🔗" /></div>
-              <h3 className="city-card__title">High-DA Backlink Outreach</h3>
+              <h3 className="city-card__title">Links From Real Websites</h3>
               <p className="city-card__text">
-                White-hat editorial link acquisition from authentic Pakistani and global technology and industry platforms. Zero PBNs or spam link farms.
+                Mentions on relevant Pakistani and industry websites, directories and partner sites. We do not buy link packages or use private blog networks.
               </p>
             </div>
 
@@ -282,7 +209,7 @@ export default function SeoServicesIslamabadPage() {
               <div className="city-card__icon"><Glyph value="🤖" /></div>
               <h3 className="city-card__title">AI Search Optimization (GEO/AEO)</h3>
               <p className="city-card__text">
-                Optimizing your brand for inclusion in Google AI Overviews, ChatGPT Search, and Perplexity through entity schema, direct answer blocks, and citations.
+                Clear answers, structured data and consistent business details that make it easier for Google AI Overviews and ChatGPT to name your business.
               </p>
             </div>
 
@@ -290,7 +217,7 @@ export default function SeoServicesIslamabadPage() {
               <div className="city-card__icon"><Glyph value="📊" /></div>
               <h3 className="city-card__title">Transparent Monthly Reporting</h3>
               <p className="city-card__text">
-                Direct Search Console and Google Analytics 4 reporting. Track organic ranking positions, phone call clicks, WhatsApp leads, and keyword progress.
+                Rankings, clicks, calls and WhatsApp enquiries from your own Google accounts, with the work completed and the plan for next month.
               </p>
             </div>
           </div>
@@ -489,6 +416,57 @@ export default function SeoServicesIslamabadPage() {
         </div>
       </section>
 
+      {/* Islamabad by area */}
+      <section className="city-section city-section--alt">
+        <div className="container">
+          <div className="city-section__header">
+            <span className="city-section__tag">Islamabad Area by Area</span>
+            <h2 className="city-section__title">What SEO Looks Like in Different Parts of Islamabad</h2>
+            <p className="city-section__desc">
+              Google Maps results change with the location of the person searching, so the plan depends on where you are and who you want to reach.
+            </p>
+          </div>
+          <div className="city-grid">
+            <div className="city-card">
+              <h3 className="city-card__title">Blue Area and F-6 to F-8</h3>
+              <p className="city-card__text">
+                Consultants, clinics, law and travel offices sit close together here, often several in one plaza. The profile needs the exact floor and plaza name, the right main category and recent reviews, because Google has many similar businesses to choose from.
+              </p>
+            </div>
+            <div className="city-card">
+              <h3 className="city-card__title">F-10, F-11 and E-11</h3>
+              <p className="city-card__text">
+                Salons, gyms, dentists, restaurants and academies depend on people who live nearby. Photos, opening hours, prices and a WhatsApp button usually matter more than long articles.
+              </p>
+            </div>
+            <div className="city-card">
+              <h3 className="city-card__title">G-8 to G-13</h3>
+              <p className="city-card__text">
+                Markaz shops, schools and diagnostic centres serve daily needs. We focus on one clear page per service and on searches that name the sector or the nearest markaz.
+              </p>
+            </div>
+            <div className="city-card">
+              <h3 className="city-card__title">I-8 to I-10</h3>
+              <p className="city-card__text">
+                Offices, workshops and suppliers in the I sectors often sell to other businesses. Product and capability pages bring better enquiries than map views alone.
+              </p>
+            </div>
+            <div className="city-card">
+              <h3 className="city-card__title">DHA, Bahria Town and Gulberg Greens</h3>
+              <p className="city-card__text">
+                Homeowners search for builders, interior designers, solar, pest control and home tuition. If you travel to customers, we set a service area and show completed work, without inventing a local address.
+              </p>
+            </div>
+            <div className="city-card">
+              <h3 className="city-card__title">Serving all of Islamabad</h3>
+              <p className="city-card__text">
+                If customers come from every sector, one strong Islamabad page for each service normally works better than dozens of near-identical sector pages, which Google may ignore.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Who Works on Your Islamabad SEO */}
       <section className="city-section">
         <div className="container">
@@ -496,81 +474,26 @@ export default function SeoServicesIslamabadPage() {
             <span className="city-section__tag">Your SEO Team</span>
             <h2 className="city-section__title">Who Works on Your Islamabad SEO</h2>
             <p className="city-section__desc">
-              When you hire an SEO company, you should know who is actually doing the work. At DEVSYNX, your account is handled by a small team rather than passed between freelancers.
+              You should know who is doing the work. Your account is handled by one small team in our own office.
             </p>
           </div>
-          <div className="city-faq-list">
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Can I meet your SEO team in person?</h3>
-              <p className="city-faq-answer">
-                Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi, a short drive from Islamabad. Twin-city clients can meet the SEO specialist and developers on their account; day-to-day updates run on WhatsApp.
+          <div className="city-grid">
+            <div className="city-card">
+              <h3 className="city-card__title">An SEO Lead</h3>
+              <p className="city-card__text">
+                One person plans your keywords and priorities, joins your calls and explains what changed in plain language.
               </p>
             </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">What happens in the first three months of SEO?</h3>
-              <p className="city-faq-answer">
-                Weeks 1–2: audit and quick technical fixes. Month 1: Google Business Profile and keyword map. Month 2: new service and area pages and a reviews routine. Month 3: directory listings, genuine mentions and your first full report.
+            <div className="city-card">
+              <h3 className="city-card__title">Developers</h3>
+              <p className="city-card__text">
+                Speed, indexing, redirects and schema are fixed directly in your website code, not only listed in a report.
               </p>
             </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">How much does SEO cost in Pakistan?</h3>
-              <p className="city-faq-answer">
-                It ranges widely, from low-cost freelancer packages to agencies charging several hundred thousand rupees a month. Our Islamabad plans are fixed at PKR 25,000, 45,000 or 75,000 a month depending on the number of locations, keywords and pages, with the monthly work list written in the proposal.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Can ChatGPT do SEO for my business?</h3>
-              <p className="city-faq-answer">
-                Only part of it. AI tools help with ideas and first drafts, but they cannot fix your website, manage your Google Business Profile, earn genuine reviews and links, or check real rankings. We use AI to work faster, with people checking every page.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">An SEO lead who owns your results</h3>
-              <p className="city-faq-answer">
-                One person plans your keywords, priorities and monthly roadmap, joins your calls and explains what changed in plain language.
-              </p>
-            </div>
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Developers for technical fixes</h3>
-              <p className="city-faq-answer">
-                Speed problems, indexing issues, redirects and schema are fixed directly in your website code by our own developers, not just listed in a report.
-              </p>
-            </div>
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Writers for service and area pages</h3>
-              <p className="city-faq-answer">
-                Pages are written for the way Islamabad and Rawalpindi customers search, including area pages for sectors such as Blue Area, F-7, G-11, DHA and Bahria Town where you genuinely serve customers.
-              </p>
-            </div>
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Monthly reporting you can check</h3>
-              <p className="city-faq-answer">
-                Every month you see Search Console clicks and positions, Google Business Profile calls and direction requests, and enquiries, and you can have your own access to Search Console to check the numbers yourself.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Your first month of SEO</h3>
-              <p className="city-faq-answer">
-                Week one is a full audit of your website, Google Business Profile and competitors in Islamabad. In weeks two and three we fix technical problems, rewrite titles and the main service pages, and clean up your Business Profile categories, services and photos. By the end of the month you receive a written plan for the next two months and a first report from Search Console.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Do I get a dedicated SEO expert in Islamabad?</h3>
-              <p className="city-faq-answer">
-                Yes. Each account has an SEO lead who plans the work and reports to you, supported by our developers and writers. You can call or meet them in Rawalpindi or Islamabad.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">What is the difference between an SEO expert and an SEO company?</h3>
-              <p className="city-faq-answer">
-                A single SEO expert can plan and advise but usually cannot change your website code or write all the content. An SEO company with developers and writers can carry out the whole plan, which is why results come faster.
+            <div className="city-card">
+              <h3 className="city-card__title">Writers</h3>
+              <p className="city-card__text">
+                Service and area pages are written for the way Islamabad customers search, and only for areas you really serve.
               </p>
             </div>
           </div>
@@ -584,7 +507,7 @@ export default function SeoServicesIslamabadPage() {
             <span className="city-section__tag">Monthly Retainers</span>
             <h2 className="city-section__title">SEO Plans &amp; Pricing in Islamabad</h2>
             <p className="city-section__desc">
-              Transparent monthly retainer plans with no hidden agency markups. Fixed monthly deliverables:
+              Fixed monthly fees. The work for each month is written into your proposal:
             </p>
           </div>
 
@@ -615,7 +538,7 @@ export default function SeoServicesIslamabadPage() {
                   <td><strong>E-Commerce / Enterprise</strong></td>
                   <td><span className="price-tag">PKR 75,000 / mo</span></td>
                   <td>50+ Commercial Keywords</td>
-                  <td>Collection &amp; product SEO, speed tuning, competitive gap blitz, high-DA outreach</td>
+                  <td>Collection and product pages, speed fixes, competitor comparison, link outreach</td>
                 </tr>
               </tbody>
             </table>
@@ -645,68 +568,12 @@ export default function SeoServicesIslamabadPage() {
           </div>
 
           <div className="city-faq-list">
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Is SEO or Google Ads better for a business in Islamabad?</h3>
-              <p className="city-faq-answer">
-                Ads bring calls from the first day but stop when you stop paying; SEO takes a few months but keeps bringing enquiries without paying per click. Many Islamabad businesses run a small Google Ads budget while SEO builds, then reduce ad spend as organic rankings grow.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">What do you need from me to start SEO?</h3>
-              <p className="city-faq-answer">
-                Access to your website, Google Business Profile and Search Console, a list of your services and areas, and a few photos of your office and work. We handle the rest and send a written 90-day plan after the free audit.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">How much do SEO services cost in Islamabad?</h3>
-              <p className="city-faq-answer">
-                Local SEO for one twin-city location starts at PKR 25,000 to PKR 35,000 per month. Comprehensive business SEO with on-page technical fixes and content ranges from PKR 45,000 to PKR 65,000 per month. National or e-commerce SEO ranges from PKR 75,000+. We quote fixed monthly fees with zero hidden charges after a complimentary audit.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">How long does SEO take to show results in Islamabad?</h3>
-              <p className="city-faq-answer">
-                Google Maps 3-pack and localized long-tail keywords typically begin moving within 6 to 10 weeks. Highly competitive search terms usually require 4 to 6 months of steady authority building. We provide live monthly Google Search Console reports so you can track organic impressions and calls increasing every week.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Do you specialize in local SEO for Google Maps?</h3>
-              <p className="city-faq-answer">
-                Yes. Google Maps 3-pack dominance is the core of our local SEO service. We optimize your Google Business Profile (GBP), manage categories, implement geo-tagged photo workflows, build localized twin-city citations, and track ranking grids across specific Islamabad sectors (F-6 to F-11, Blue Area, I-8) and Rawalpindi.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Do you offer SEO services in Rawalpindi?</h3>
-              <p className="city-faq-answer">
-                Yes. We manage SEO for businesses in Saddar, Bahria Town, DHA, and Satellite Town. If your business is registered in Rawalpindi, your Google Map Pack visibility anchors around your address, and our localized strategy targets high-intent queries across Rawalpindi.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">How do I choose an SEO company in Islamabad?</h3>
-              <p className="city-faq-answer">
-                Ask to see Search Console results from real clients, a written plan for the first three months, and confirmation that your website, Google Business Profile and Analytics stay in your name. Check whether the company can change your website code itself, and avoid anyone promising guaranteed number 1 rankings or selling thousands of cheap backlinks.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Which Islamabad businesses do you do SEO for?</h3>
-              <p className="city-faq-answer">
-                Mostly clinics and healthcare providers, schools and training institutes, real estate and housing projects, IT and consulting firms, restaurants and local service businesses. Each gets keywords and pages built around the services it sells and the sectors it serves.
-              </p>
-            </div>
-
-            <div className="city-faq-item">
-              <h3 className="city-faq-question">Can you guarantee number 1 ranking on Google?</h3>
-              <p className="city-faq-answer">
-                No ethical agency can guarantee #1 rankings because Google algorithm updates and competitors evolve continuously. However, we guarantee our engineering work: comprehensive technical fixes, written task roadmaps, white-hat backlink outreach, and transparent monthly performance reporting.
-              </p>
-            </div>
+            {FAQS.map((f) => (
+              <div className="city-faq-item" key={f.q}>
+                <h3 className="city-faq-question">{f.q}</h3>
+                <p className="city-faq-answer">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

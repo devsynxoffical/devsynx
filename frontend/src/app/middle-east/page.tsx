@@ -38,6 +38,7 @@ const countries: Country[] = [
       { href: "/web-design-company-dubai/", label: "Web Design Dubai" },
       { href: "/ecommerce-website-development-dubai/", label: "E-commerce Development Dubai" },
       { href: "/seo-agency-dubai/", label: "SEO Agency Dubai" },
+      { href: "/local-seo-dubai/", label: "Local SEO Dubai" },
       { href: "/seo-agency-abu-dhabi/", label: "SEO Agency Abu Dhabi" },
       { href: "/seo-company-sharjah/", label: "SEO Company Sharjah" },
       { href: "/digital-marketing-agency-dubai/", label: "Digital Marketing Dubai" },

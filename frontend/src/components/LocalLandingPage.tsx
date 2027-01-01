@@ -134,7 +134,7 @@ export function LocalLandingPage({ page }: { page: LocalPage }) {
 
       {page.slug === "ai-seo-agency" ? (
         <SeoProof set="ai" />
-      ) : ["seo-agency-dubai", "seo-agency-abu-dhabi", "seo-company-sharjah", "seo-company-qatar", "seo-company-kuwait"].includes(page.slug) ? (
+      ) : ["seo-agency-dubai", "local-seo-dubai", "seo-agency-abu-dhabi", "seo-company-sharjah", "seo-company-qatar", "seo-company-kuwait"].includes(page.slug) ? (
         <SeoProof set="gulf" />
       ) : page.slug.startsWith("seo-services-") ? (
         <SeoProof set="pakistan" />

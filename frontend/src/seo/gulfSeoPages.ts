@@ -378,6 +378,14 @@ export const gulfSeoPages: LocalPage[] = [
         "content": "A customer may search for 'flat cleaning', 'apartment cleaning' or 'villa deep cleaning' depending on where they grew up. Good pages use these terms naturally and answer the practical questions: which areas you cover, what is included, how payment works and how soon you can come. Plain English works better than marketing language when many readers use it as a second language."
       },
       {
+        "heading": "SEO in Lusail, West Bay and The Pearl",
+        "content": "Lusail is newer than most of Doha, so many addresses, buildings and businesses are recent and some map details are still wrong or missing. Getting your pin, building name and entrance right early is a real advantage there. West Bay is mostly offices and hotels, where searches are for professional services and lunchtime needs, while The Pearl has residents and visitors looking for restaurants, salons, clinics and home services. We write the service pages for the people in the area you want to reach."
+      },
+      {
+        "heading": "SEO in Al Rayyan, Al Wakrah and Al Khor",
+        "content": "These cities have their own residents who prefer a nearby clinic, nursery, garage or maintenance company to a drive into central Doha. Fewer businesses mention them on their websites, so a genuine page that explains your coverage, arrival time and local work can stand out. If you have a branch in Al Wakrah or Al Khor, it should have its own Business Profile. If you only travel there, we add it to your service area and say so clearly."
+      },
+      {
         "heading": "Add Arabic where customers choose in Arabic",
         "content": "Healthcare, education, legal services, events and home projects often deserve full Arabic pages. We recommend having a native speaker on your side approve the wording, because a page that reads like a translation loses trust. Arabic pages get their own addresses and are connected to the English versions so Google can show the right one."
       },
@@ -1046,5 +1054,280 @@ export const gulfSeoPages: LocalPage[] = [
       }
     ],
     "ctaTitle": "Get a Free SEO Review for Your Kuwait Business"
+  },
+  {
+    "slug": "local-seo-dubai",
+    "path": "/local-seo-dubai/",
+    "group": "international",
+    "areaType": "City",
+    "navLabel": "Local SEO Dubai",
+    "metaTitle": "Local SEO in Dubai | Google Maps SEO Service",
+    "metaDescription": "Local SEO in Dubai for Business Bay, Dubai Marina, JLT, Deira, Al Barsha and other areas: Google Maps, reviews and area pages. Ask for a free profile check.",
+    "keywords": [
+      "local seo dubai",
+      "local seo services dubai",
+      "google maps seo dubai",
+      "seo agency business bay",
+      "seo agency dubai marina",
+      "seo company in deira",
+      "seo company in jlt"
+    ],
+    "serviceName": "Local SEO Services",
+    "placeLabel": "Dubai",
+    "areaServed": [
+      "Business Bay",
+      "Dubai Marina",
+      "Jumeirah Lakes Towers",
+      "Deira",
+      "Al Barsha",
+      "Dubai"
+    ],
+    "breadcrumbs": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "UAE",
+        "path": "/uae/"
+      },
+      {
+        "name": "Local SEO Dubai",
+        "path": "/local-seo-dubai/"
+      }
+    ],
+    "badge": "Google Maps SEO, community by community",
+    "h1Before": "Local SEO in",
+    "h1Highlight": "Dubai",
+    "h1After": "for Business Bay, Marina, JLT, Deira and Beyond",
+    "quickAnswer": "Local SEO helps a Dubai business appear when someone nearby searches on Google or Google Maps. DEVSYNX improves your Google Business Profile, builds a review routine, corrects your details across directories and writes pages for the communities you really serve, such as Business Bay, Dubai Marina, JLT, Deira and Al Barsha. We work remotely from Rawalpindi, Pakistan, one hour ahead of Dubai, and agree the area list with you before starting.",
+    "whatsappText": "Hi DEVSYNX, please check my Google Maps listing in Dubai.",
+    "stats": [
+      {
+        "value": "Free",
+        "label": "Google Profile Check"
+      },
+      {
+        "value": "60 Days",
+        "label": "Setup and First Area Pages"
+      },
+      {
+        "value": "Monthly",
+        "label": "Calls and Directions Report"
+      },
+      {
+        "value": "1 hr",
+        "label": "Time Difference"
+      }
+    ],
+    "introTag": "Local SEO",
+    "introTitle": "In Dubai, Google Ranks You Street by Street",
+    "intro": [
+      "Search for a dentist while standing in JLT and again in Mirdif, and Google shows two different lists. The map results depend on distance, on how well a profile matches the search, and on how well known the business is. That is why a company can be first near its own tower and invisible ten minutes away.",
+      "It is also good news. A small firm does not need to beat every agency and brand in Dubai. It needs to be the best answer in the communities where its customers live and work.",
+      "This page is about that local part. For wider campaigns across Dubai and the UAE, including Arabic and technical SEO, see our SEO agency page."
+    ],
+    "highlights": {
+      "tag": "The Local Work",
+      "title": "Four Things That Move a Map Listing",
+      "cards": [
+        {
+          "icon": "🏷️",
+          "title": "Relevance",
+          "text": "The correct main category, a full service list and a website page that matches each service."
+        },
+        {
+          "icon": "📍",
+          "title": "Distance",
+          "text": "A pin in the right place and an honest service area. Nobody can change where the customer is standing."
+        },
+        {
+          "icon": "⭐",
+          "title": "Reviews",
+          "text": "A steady flow of genuine reviews, with a reply to each one."
+        },
+        {
+          "icon": "🔗",
+          "title": "Recognition",
+          "text": "The same name, phone and address on UAE directories, social profiles and partner websites."
+        }
+      ]
+    },
+    "guideTitle": "Local SEO by Dubai Community",
+    "guide": [
+      {
+        "heading": "Business Bay and Downtown",
+        "content": "Many companies here share towers, and some share floors. Google needs to tell you apart, so the profile should show the tower name, office number, your own signage and a phone number used by no one else. Consultants, clinics, real estate offices and business-setup firms compete closely, so a page for each specific service, for example 'free zone company accounting', gives you a better chance than one general page."
+      },
+      {
+        "heading": "Dubai Marina, JBR and JLT",
+        "content": "These are places where people live, work and stay as visitors. Salons, gyms, clinics, restaurants, boat trips and holiday homes get many searches from phones, often in the evening and at weekends. Current opening hours, recent photos, parking or tram directions and quick WhatsApp replies make the difference. JLT addresses need the cluster letter and tower, or customers and drivers end up in the wrong place."
+      },
+      {
+        "heading": "Deira, Bur Dubai and Karama",
+        "content": "The older trading districts are busy with wholesalers, electronics and spare-parts shops, travel agencies, tailors, clinics and restaurants. Customers may search in English, Arabic, Hindi or Urdu. We research which languages matter for your trade, list real product types on the profile and website, and add a clear photo of the shopfront, because many streets have several similar shops."
+      },
+      {
+        "heading": "Al Barsha, Al Quoz and Dubai Investments Park",
+        "content": "Garages, warehouses, showrooms, contractors and training centres work from here but sell to the whole city. For them the map brings people who visit, while service pages bring people who want someone to come to them. We treat these as two separate jobs and measure them separately."
+      },
+      {
+        "heading": "Mirdif, JVC, Arabian Ranches and other family communities",
+        "content": "Nurseries, tutors, paediatric clinics, home maintenance, pool care and pet services depend on residents who talk to each other. Reviews that mention the community and the service are especially useful. Ask for them after every job, never offer a reward, and do not write them for customers."
+      },
+      {
+        "heading": "Should you have a page for every area?",
+        "content": "Only where you have something true to say. A good area page mentions work you have done there, how fast you can arrive, building access or parking, and questions those customers ask. Copying one page and changing the community name creates near-duplicates that Google tends to ignore. We normally start with two to four areas and add more when they earn it."
+      },
+      {
+        "heading": "Free zone desks, virtual offices and home businesses",
+        "content": "Google's rules require a real place where staff meet customers, or a service area if you travel to them. A virtual office with nobody present does not qualify and can lead to a suspended profile. If you work from a flexi-desk or from home, we set up a service-area profile with the address hidden and put more effort into your website."
+      },
+      {
+        "heading": "What happens in the first 60 days",
+        "content": "First we check your profile, categories, duplicates, reviews and how you appear from different parts of the city. Then we correct the profile and directory details, improve the pages for your main services and start the review routine. After that we publish the first area pages. You see calls, direction requests and website visits from your own Business Profile each month."
+      }
+    ],
+    "servicesTitle": "Local SEO Services for Dubai Businesses",
+    "services": [
+      {
+        "icon": "📍",
+        "title": "Business Profile Setup",
+        "text": "Categories, services, photos, posts and verification help."
+      },
+      {
+        "icon": "⭐",
+        "title": "Review Routine",
+        "text": "A simple WhatsApp message your team can send after each job."
+      },
+      {
+        "icon": "🗂️",
+        "title": "Directory Clean-Up",
+        "text": "Old addresses and duplicate listings found and corrected."
+      },
+      {
+        "icon": "📄",
+        "title": "Area and Service Pages",
+        "text": "Useful pages for the communities you serve."
+      },
+      {
+        "icon": "🌐",
+        "title": "Full Dubai SEO",
+        "text": "Arabic, technical and city-wide campaigns.",
+        "href": "/seo-agency-dubai/",
+        "linkLabel": "SEO Agency Dubai"
+      },
+      {
+        "icon": "🖥️",
+        "title": "Website Design",
+        "text": "A fast website behind your map listing.",
+        "href": "/web-design-company-dubai/",
+        "linkLabel": "Web Design Dubai"
+      }
+    ],
+    "caseStudiesTitle": "Projects for UAE Businesses",
+    "caseStudyIds": [
+      "fix-it-bilal",
+      "ustaad-ae",
+      "rbo-accounting",
+      "ygi-holiday-homes",
+      "smart-links-cabling",
+      "alpha-ahead-real-estate"
+    ],
+    "pricingTitle": "How Local SEO Is Priced",
+    "pricingNote": "The profile check is free. You receive the work list and the fee in AED or USD before anything starts.",
+    "pricingColumns": [
+      "Stage",
+      "Timeline",
+      "How It's Priced",
+      "What's Included"
+    ],
+    "pricing": [
+      [
+        "Free Profile Check",
+        "1 – 3 Days",
+        "Free",
+        "Your listing, categories, reviews and nearest competitors"
+      ],
+      [
+        "Local Setup",
+        "2 – 4 Weeks",
+        "Fixed fee",
+        "Profile rebuild, directory corrections, main service pages, tracking"
+      ],
+      [
+        "Monthly Local SEO",
+        "3 months, then monthly",
+        "Fixed monthly fee per location",
+        "Posts, reviews support, area pages, fixes and a monthly report"
+      ]
+    ],
+    "areasTitle": "Dubai Communities We Cover",
+    "areasNote": "Remote local SEO for businesses anywhere in Dubai.",
+    "areas": [
+      "Business Bay",
+      "Downtown Dubai",
+      "DIFC",
+      "Dubai Marina",
+      "JBR",
+      "JLT",
+      "Al Barsha",
+      "Al Quoz",
+      "Jumeirah",
+      "Deira",
+      "Bur Dubai",
+      "Karama",
+      "Dubai Silicon Oasis",
+      "Mirdif",
+      "JVC",
+      "Dubai Investments Park",
+      "Arabian Ranches",
+      "International City"
+    ],
+    "related": [
+      {
+        "href": "/seo-agency-dubai/",
+        "label": "SEO Agency Dubai"
+      },
+      {
+        "href": "/seo-company-sharjah/",
+        "label": "SEO Company Sharjah"
+      },
+      {
+        "href": "/seo-agency-abu-dhabi/",
+        "label": "SEO Agency Abu Dhabi"
+      },
+      {
+        "href": "/web-design-company-dubai/",
+        "label": "Web Design Dubai"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How much does local SEO cost in Dubai?",
+        "answer": "The profile check is free. Setup is a fixed fee and monthly work is a fixed fee per location, quoted in AED or USD. A single shop needs less than a clinic group with several branches."
+      },
+      {
+        "question": "Can I rank in Dubai Marina if my office is in Deira?",
+        "answer": "On the map it is difficult, because distance matters. In the normal results it is possible with a useful Dubai Marina page, provided you really serve customers there."
+      },
+      {
+        "question": "How long does it take to appear in the top three map results?",
+        "answer": "It depends on your category, your reviews and how close competitors are. Profile corrections can show within weeks; busy categories take several months. We cannot promise a position."
+      },
+      {
+        "question": "My Google Business Profile is suspended. Can you help?",
+        "answer": "Yes. We check it against Google's rules, correct the problem and prepare the appeal with your licence and proof of address. Google makes the final decision."
+      },
+      {
+        "question": "Do you have an office in Dubai?",
+        "answer": "No. We are based in Rawalpindi, Pakistan, and work on Dubai time by video call and WhatsApp. Your listing is ranked on your own business, not on the location of your agency."
+      },
+      {
+        "question": "Do you write or buy reviews?",
+        "answer": "Never. Fake reviews break Google's rules and can remove your listing. We help you ask real customers at the right moment."
+      }
+    ],
+    "ctaTitle": "Get a Free Google Maps Check for Your Dubai Business"
   }
 ];

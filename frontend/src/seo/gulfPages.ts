@@ -91,7 +91,7 @@ export const gulfPages: LocalPage[] = [
     ],
     servicesTitle: "SEO Services in Dubai",
     services: [
-      { icon: "📍", title: "Local SEO & Google Maps", text: "Profile optimisation, citations and review strategy for map rankings." },
+      { icon: "📍", title: "Local SEO & Google Maps", text: "Profile optimisation, citations and review strategy for map rankings.", href: "/local-seo-dubai/", linkLabel: "Local SEO Dubai" },
       { icon: "🛠️", title: "Technical SEO", text: "Speed, indexing, schema and site architecture fixed by developers.", href: "/services/seo-services/", linkLabel: "SEO Services" },
       { icon: "✍️", title: "Content & Keyword Strategy", text: "Keyword map with real search volumes and pages written to convert." },
       { icon: "🛒", title: "E-commerce SEO", text: "Category and product optimisation for Shopify and WooCommerce stores.", href: "/services/ecommerce-solutions/", linkLabel: "E-commerce Development" },
