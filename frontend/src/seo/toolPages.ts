@@ -28,7 +28,7 @@ export const toolPages: ToolPage[] = [
     keywords: ["app development cost calculator", "app development cost", "app development charges", "price of app development", "app development cost in pakistan", "mobile app development cost calculator", "how much does it cost to build an app", "app cost calculator"],
     h1: "App Development Cost Calculator",
     quickAnswer:
-      "At DEVSYNX, most mobile apps cost between about $700 and $2,500 (PKR 200,000–700,000). A simple app with login and a few screens costs about $700–850, a medium app with payments, notifications and an admin panel about $850–1,300, and a complex marketplace or on-demand app about $1,450–2,500. US and UK agencies often quote $10,000–250,000+ for similar apps because their hourly rates are $80–160. Use the calculator below for an estimate based on your features.",
+      "At DEVSYNX, most mobile apps cost between about $700 and $2,500 (PKR 200,000–700,000). A simple app with login and a few screens costs about $700–850, a medium app with payments, notifications and an admin panel about $850–1,300, and a complex marketplace or on-demand app from about $2,500 (PKR 700,000). US and UK agencies often quote $10,000–250,000+ for similar apps because their hourly rates are $80–160. Use the calculator below for an estimate based on your features.",
     calcTitle: "Estimate your app",
     config: {
       teamSize: 3,
@@ -126,7 +126,7 @@ export const toolPages: ToolPage[] = [
       {
         heading: "How accurate is this calculator?",
         content:
-          "The calculator adds up typical effort for each platform, screen count, design level and feature, and converts it into a DEVSYNX price range in USD and PKR. It is useful for budgeting before you talk to anyone. A final price needs your actual screens, user flows and integrations; DEVSYNX provides a written fixed-price proposal after a free scoping call, and most apps stay under $2,500.",
+          "The calculator adds up typical effort for each platform, screen count, design level and feature, and converts it into a DEVSYNX price range in USD and PKR. It is useful for budgeting before you talk to anyone. Marketplace, delivery and on-demand apps with separate customer, provider and admin sides start from PKR 700,000 (about $2,500), even if the calculator shows a lower figure. A final price needs your actual screens, user flows and integrations; DEVSYNX provides a written fixed-price proposal after a free scoping call, and most apps stay under $2,500.",
       },
       {
         heading: "App development cost in the US and UK",
@@ -141,7 +141,7 @@ export const toolPages: ToolPage[] = [
       {
         heading: "App development cost in Pakistan",
         content:
-          "For a business in Pakistan, a simple app with login and a few screens costs about PKR 200,000 to 240,000, a medium app with payments, notifications and an admin panel about PKR 240,000 to 370,000, and a marketplace, delivery or on-demand app about PKR 400,000 to 700,000. On top of the build, budget for a Google Play developer account (a one-time 25 US dollars), an Apple Developer account if you want an iPhone app (99 US dollars a year), server hosting, and SMS charges if users log in with a one-time code. Payments through JazzCash, Easypaisa or a card gateway are included in the build price; the payment provider charges its own fee on each transaction.",
+          "For a business in Pakistan, a simple app with login and a few screens costs about PKR 200,000 to 240,000, a medium app with payments, notifications and an admin panel about PKR 240,000 to 370,000, and a marketplace, delivery or on-demand app from PKR 700,000. On top of the build, budget for a Google Play developer account (a one-time 25 US dollars), an Apple Developer account if you want an iPhone app (99 US dollars a year), server hosting, and SMS charges if users log in with a one-time code. Payments through JazzCash, Easypaisa or a card gateway are included in the build price; the payment provider charges its own fee on each transaction.",
       },
       {
         heading: "Why app quotes in Pakistan vary so much",
@@ -158,7 +158,7 @@ export const toolPages: ToolPage[] = [
       { question: "How much does it cost to make an app in the UK?", answer: "UK agencies and freelancers usually charge UK day rates, so a first version often costs many thousands of pounds. With DEVSYNX, most apps cost about \u00a3550 to \u00a32,000 for a fixed scope, with calls during UK working hours and the code owned by you." },
       { question: "How much does it cost to develop an app in the US?", answer: "US agency quotes for a first version commonly reach tens of thousands of dollars. Most apps we build for US clients cost about $700 to $2,500 at a fixed price, with calls in your morning and full code ownership." },
       { question: "How much does it cost to build an app?", answer: "With DEVSYNX, most apps cost about $700–2,500 (PKR 200,000–700,000 in Pakistan), depending on the number of screens and features, whether you build for one or both platforms and the design level. US and UK agencies often charge $10,000–250,000+ for similar apps because of higher hourly rates." },
-      { question: "How much does it cost to make an app in Pakistan?", answer: "At DEVSYNX, a simple app costs about PKR 200,000 to 240,000, a medium app with payments and an admin panel about PKR 240,000 to 370,000, and a marketplace or delivery app up to about PKR 700,000. Add the Google Play fee (25 US dollars once), the Apple fee (99 US dollars a year) if you want an iPhone app, and hosting." },
+      { question: "How much does it cost to make an app in Pakistan?", answer: "At DEVSYNX, a simple app costs about PKR 200,000 to 240,000, a medium app with payments and an admin panel about PKR 240,000 to 370,000, and a marketplace or delivery app from PKR 700,000. Add the Google Play fee (25 US dollars once), the Apple fee (99 US dollars a year) if you want an iPhone app, and hosting." },
       { question: "How long does it take to build an app?", answer: "A simple app usually takes 6–10 weeks, a medium app 3–5 months and a complex app 6 months or more, depending on team size and how quickly decisions are made." },
       { question: "Is it cheaper to build for iOS and Android with Flutter or React Native?", answer: "Usually yes. A cross-platform framework lets one codebase run on both platforms, typically adding 20–30% to the cost of a single-platform app instead of nearly doubling it with two native apps." },
       { question: "What are the ongoing costs of an app?", answer: "Hosting, third-party services (maps, SMS, email, AI APIs), app store developer fees, and maintenance for OS updates and bug fixes. A common planning figure is 15–20% of the build cost per year." },

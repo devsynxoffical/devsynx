@@ -28,11 +28,11 @@ const baseBlogPosts: BlogPost[] = [
       "app price in pakistan"
     ],
     "h1": "App Development Cost in Pakistan in 2027",
-    "intro": "A mobile app built by DEVSYNX for a business in Pakistan costs between PKR 200,000 and PKR 700,000. Where your app falls in that range depends mainly on three things: how many types of user it has, whether money moves through it, and how much happens live on screen. This guide shows what each price level buys, what you pay every year after launch, and how to read an app quote before you sign it. The prices are ours, from our software house in Rawalpindi; other companies charge differently.",
+    "intro": "Most mobile apps DEVSYNX builds for businesses in Pakistan cost between PKR 200,000 and PKR 700,000, and marketplace or delivery apps with several user types start from PKR 700,000. Where your app falls depends mainly on three things: how many types of user it has, whether money moves through it, and how much happens live on screen. This guide shows what each price level buys, what you pay every year after launch, and how to read an app quote before you sign it. The prices are ours, from our software house in Rawalpindi; other companies charge differently.",
     "sections": [
       {
         "heading": "App prices in Pakistan by type of app",
-        "content": "• Simple app, with login and a few screens that show or collect information: about PKR 200,000 to 240,000.\n• Business app with payments, notifications and an admin panel: about PKR 240,000 to 370,000.\n• Marketplace, delivery or on-demand app with separate customer, provider and admin sides: about PKR 400,000 to 700,000.\nEach price covers the app itself, the server side that stores the data, an admin panel where the app needs one, and submission to the app stores. You get the exact figure in writing once the screens are listed."
+        "content": "• Simple app, with login and a few screens that show or collect information: about PKR 200,000 to 240,000.\n• Business app with payments, notifications and an admin panel: about PKR 240,000 to 370,000.\n• Marketplace, delivery or on-demand app with separate customer, provider and admin sides: from PKR 700,000.\nEach price covers the app itself, the server side that stores the data, an admin panel where the app needs one, and submission to the app stores. You get the exact figure in writing once the screens are listed."
       },
       {
         "heading": "Three example apps and where they land",
@@ -68,7 +68,7 @@ const baseBlogPosts: BlogPost[] = [
       }
     ],
     "takeaways": [
-      "With DEVSYNX, apps in Pakistan cost PKR 200,000 to 700,000, fixed in writing.",
+      "With DEVSYNX, most apps in Pakistan cost PKR 200,000 to 700,000, and marketplace apps start from PKR 700,000, fixed in writing.",
       "The number of user types, payments and live features decide most of the price.",
       "Budget separately for store accounts, hosting, SMS, maps and updates.",
       "One shared codebase for Android and iPhone costs far less than two separate apps.",
@@ -77,7 +77,7 @@ const baseBlogPosts: BlogPost[] = [
     "faqs": [
       {
         "question": "How much does it cost to make an app in Pakistan?",
-        "answer": "With DEVSYNX, a simple app costs about PKR 200,000 to 240,000, a business app with payments and an admin panel about PKR 240,000 to 370,000, and a marketplace or delivery app about PKR 400,000 to 700,000."
+        "answer": "With DEVSYNX, a simple app costs about PKR 200,000 to 240,000, a business app with payments and an admin panel about PKR 240,000 to 370,000, and a marketplace or delivery app from PKR 700,000."
       },
       {
         "question": "How much does an Android app cost in Pakistan?",

@@ -20,7 +20,7 @@ const PRICE_ROWS: { project: string; hours: string; devsynx: string }[] = [
   { project: "Custom web application", hours: "500 hours and up", devsynx: "About $1,000–2,000" },
   { project: "Simple mobile app (5–10 screens)", hours: "About 300 hours", devsynx: "About $600–850" },
   { project: "Medium mobile app with payments and admin panel", hours: "About 650 hours", devsynx: "About $850–1,300" },
-  { project: "Complex marketplace or on-demand app", hours: "About 1,300 hours", devsynx: "About $1,450–2,500" },
+  { project: "Complex marketplace or on-demand app", hours: "About 1,300 hours", devsynx: "From about $2,500" },
 ];
 
 const FAQS = [
