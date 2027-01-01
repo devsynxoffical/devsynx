@@ -30,6 +30,12 @@ function getMatchingService(slug: string): {
         href: "/services/custom-web-development/",
         description: "Fixed-price discovery sprints and dedicated full-stack engineering pods with transparent pricing.",
       };
+    case "app-development-cost-in-pakistan":
+      return {
+        label: "App Development Company in Pakistan",
+        href: "/app-development-company-pakistan/",
+        description: "Flutter and React Native apps for Android and iPhone, with a backend, admin panel and store submission.",
+      };
     case "nextjs-seo-optimization-guide":
       return {
         label: "Next.js Web Development Services",

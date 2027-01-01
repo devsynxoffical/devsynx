@@ -694,6 +694,7 @@ const appDevelopmentPakistan: LocalPage = {
   areas: pakistanCities,
   related: [
     { href: "/services/mobile-app-development/", label: "Mobile App Development Services" },
+    { href: "/blog/app-development-cost-in-pakistan/", label: "App Development Cost in Pakistan" },
     { href: "/software-house-pakistan/", label: "Software House Pakistan" },
     { href: "/mvp-development-company/", label: "MVP Development" },
     { href: "/app-development-company-dubai/", label: "App Development Dubai" },

@@ -168,6 +168,7 @@ export const toolPages: ToolPage[] = [
       { href: "/tools/website-cost-calculator/", label: "Website Cost Calculator" },
       { href: "/app-development-company-pakistan/", label: "Mobile App Development" },
       { href: "/mvp-development-company/", label: "MVP Development" },
+      { href: "/blog/app-development-cost-in-pakistan/", label: "App Development Cost in Pakistan (Guide)" },
       { href: "/blog/how-much-does-software-development-cost/", label: "Software Development Cost Guide" },
     ],
   },

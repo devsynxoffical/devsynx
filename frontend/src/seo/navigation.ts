@@ -237,6 +237,7 @@ export const navMenus: NavMenu[] = [
           { label: "Blog", href: "/blog/" },
           { label: "How to Choose a Dev Company", href: "/blog/how-to-choose-a-software-development-company/" },
           { label: "Software Development Cost", href: "/blog/how-much-does-software-development-cost/" },
+          { label: "App Development Cost in Pakistan", href: "/blog/app-development-cost-in-pakistan/" },
           { label: "Build an MVP in 30 Days", href: "/blog/how-to-build-an-mvp-in-30-days/" },
         ],
       },
