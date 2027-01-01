@@ -38,6 +38,8 @@ const countries: Country[] = [
       { href: "/web-design-company-dubai/", label: "Web Design Dubai" },
       { href: "/ecommerce-website-development-dubai/", label: "E-commerce Development Dubai" },
       { href: "/seo-agency-dubai/", label: "SEO Agency Dubai" },
+      { href: "/seo-agency-abu-dhabi/", label: "SEO Agency Abu Dhabi" },
+      { href: "/seo-company-sharjah/", label: "SEO Company Sharjah" },
       { href: "/digital-marketing-agency-dubai/", label: "Digital Marketing Dubai" },
       { href: "/it-company-abu-dhabi/", label: "IT Company Abu Dhabi" },
       { href: "/web-design-company-abu-dhabi/", label: "Web Design Abu Dhabi" },
@@ -65,6 +67,7 @@ const countries: Country[] = [
       { href: "/app-development-company-doha/", label: "App Development Doha" },
       { href: "/web-design-company-doha/", label: "Web Design Doha" },
       { href: "/digital-marketing-agency-qatar/", label: "Digital Marketing Qatar" },
+      { href: "/seo-company-qatar/", label: "SEO Company Qatar" },
     ],
   },
   {
@@ -75,6 +78,7 @@ const countries: Country[] = [
       { href: "/it-company-kuwait/", label: "IT & Website Development Kuwait" },
       { href: "/app-development-company-kuwait/", label: "App Development Kuwait" },
       { href: "/digital-marketing-agency-kuwait/", label: "Digital Marketing Kuwait" },
+      { href: "/seo-company-kuwait/", label: "SEO Company Kuwait" },
     ],
   },
   {

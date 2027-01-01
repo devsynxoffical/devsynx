@@ -19,6 +19,7 @@ import { europePages } from "./europePages";
 import { ukCityPages } from "./ukCityPages";
 import { ukIrelandWebPages } from "./ukIrelandWebPages";
 import { pakistanSeoCityPages } from "./pakistanSeoCityPages";
+import { gulfSeoPages } from "./gulfSeoPages";
 import { aeoPage } from "./aeoPage";
 import { servicePageConfigs } from "./servicePages";
 
@@ -109,7 +110,7 @@ const PK_WEB_PRICING: [string, string, string, string][] = [
   ["Business Website (5–10 pages)", "2 – 3 Weeks", "PKR 35,000 – 70,000", "Custom design, Next.js or WordPress, on-page SEO, WhatsApp & contact forms"],
   ["E-commerce Store", "3 – 5 Weeks", "PKR 60,000 – 200,000", "Shopify or WooCommerce, JazzCash / Easypaisa / card payments, courier integration"],
   ["Custom Web Application", "4 – 10 Weeks", "PKR 150,000 – 500,000", "Portals, dashboards, booking and SaaS products with admin panel and API"],
-  ["Website Care Plan", "Ongoing", "From PKR 8,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
+  ["Website Care Plan", "Ongoing", "From PKR 25,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
 ];
 
 const INTL_ENGAGEMENT_COLUMNS: [string, string, string, string] = ["Engagement", "Typical Timeline", "How It's Priced", "Best For"];
@@ -1528,6 +1529,7 @@ const rawLocalPages: LocalPage[] = [
   ...ukCityPages,
   ...ukIrelandWebPages,
   ...pakistanSeoCityPages,
+  ...gulfSeoPages,
   aeoPage,
   ...globalPages,
   ...servicePageConfigs.map(globalPage),

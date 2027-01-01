@@ -1835,7 +1835,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       { heading: "Decide what the website must do", content: "For most local businesses the job is simple: show services and prices, prove you are trustworthy and make it easy to call, WhatsApp or visit. Starting from that goal keeps the website small, fast and affordable." },
       { heading: "Show your location clearly", content: "Customers want to know if you are in Saddar, Bahria Town or near their area. An embedded map, directions, opening hours and a link to your Google Business Profile help both customers and Google." },
       { heading: "Choose WordPress or custom code wisely", content: "WordPress suits businesses that want to edit pages often. A custom Next.js site is faster and more secure, ideal when speed and SEO matter most. We explain the trade-off in your quote." },
-      { heading: "Plan for after launch", content: "A website needs updates, backups and security fixes. Our care plan from PKR 8,000 a month covers these, or we train your staff to handle simple changes." },
+      { heading: "Plan for after launch", content: "A website needs updates, backups and security fixes. Our care plan from PKR 25,000 a month covers these, or we train your staff to handle simple changes." },
     ],
     faqs: [ {"question": "Can I meet your web developers in Rawalpindi?", "answer": "Yes. Our office is on Old Airport Road, Chaklala Cantt, Rawalpindi. Message us on WhatsApp first so the developer working on your website is there."},
       { question: "Where is your office in Rawalpindi?", answer: "On Old Airport Road, Chaklala Cantt, Rawalpindi. You are welcome to visit for a meeting, or we can handle everything online." },
@@ -2509,7 +2509,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       ["Restaurant or Clinic Website", "2 – 3 Weeks", "PKR 35,000 – 70,000", "Custom design, menu or services, booking, WhatsApp and Google Maps"],
       ["Fashion Store (Shopify)", "3 – 5 Weeks", "PKR 60,000 – 200,000", "Collections, size charts, JazzCash / Easypaisa / cards, courier integration"],
       ["Real Estate or School Portal", "4 – 10 Weeks", "PKR 150,000 – 500,000", "Project or student portal, admin panel, leads or admissions, payments"],
-      ["Website Care Plan", "Ongoing", "From PKR 8,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
+      ["Website Care Plan", "Ongoing", "From PKR 25,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
     ],
     highlights: {
       tag: "Lahore Websites",
@@ -2582,7 +2582,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
       ["Corporate or Professional Website", "2 – 3 Weeks", "PKR 35,000 – 70,000", "Custom design, services and team pages, contact and WhatsApp, on-page SEO"],
       ["B2B Catalogue or Retail Store", "3 – 5 Weeks", "PKR 60,000 – 200,000", "Product catalogue or Shopify / WooCommerce store, RFQ or payments, courier integration"],
       ["Logistics or Finance Portal", "4 – 10 Weeks", "PKR 150,000 – 500,000", "Customer logins, tracking or applications, document upload, admin panel and API"],
-      ["Website Care Plan", "Ongoing", "From PKR 8,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
+      ["Website Care Plan", "Ongoing", "From PKR 25,000 / mo", "Hosting management, updates, backups, uptime monitoring, content edits"],
     ],
     highlights: {
       tag: "Karachi Websites",
