@@ -6,7 +6,7 @@ import { LeadForm } from "@/components/kit/LeadForm";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Website Development Company in Islamabad",
+  title: "Web Development Company in Islamabad",
   description: "Web development in Islamabad and Rawalpindi: custom Next.js websites, web apps and Shopify stores built for speed and Google ranking. Fixed prices in PKR.",
   path: "/web-development-islamabad/",
   keywords: [
@@ -107,6 +107,30 @@ export default function WebDevelopmentIslamabadPage() {
         acceptedAnswer: {
           "@type": "Answer",
           text: "Both. Our designers create the layout and look in Figma, and our developers build it, so you deal with one team in Rawalpindi and Islamabad from design to launch.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What does a web development company in Islamabad do for you?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "It takes the whole job: agreeing which pages and features you need, designing them, writing the code, adding your content, setting up the domain, hosting and Google Search Console, and fixing problems after launch. A web designer may stop at the layout, and a freelancer may cover only one part. Before you sign with any company in Islamabad, ask which of these steps are in the price and which you have to arrange yourself.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What should I prepare before asking for a website quote?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Five things make the quote accurate and the project faster: a list of the pages you want, two or three websites you like and why, your logo and real photos, the one action visitors should take (call, WhatsApp, book or buy), and the name of the person who will approve the work. If you need forms or documents for tenders, admissions or appointments, send a sample of each. You do not need a technical document; a one-page list is enough for us to send a written price.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "My developer has disappeared. Can you take over my website?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Usually, yes. We first check what you control: the domain registration, the hosting login, the website admin password and the files. If you have these, we can repair, finish or move the site. If the domain is registered in the developer's name, that has to be resolved with the domain registrar first. After the check you get a written list of what can be kept, with a price for repairing the site and a price for rebuilding it.",
         },
       },
       {
@@ -374,6 +398,27 @@ export default function WebDevelopmentIslamabadPage() {
               <h3 className="city-faq-question">Who owns the website when it is finished?</h3>
               <p className="city-faq-answer">
                 You do. The domain is registered in your name, hosting is in your account, and you receive the full code and admin logins at handover. If you later move to another company or hire your own developer, nothing is locked to us.
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">{"What does a web development company in Islamabad do for you?"}</h3>
+              <p className="city-faq-answer">
+                {"It takes the whole job: agreeing which pages and features you need, designing them, writing the code, adding your content, setting up the domain, hosting and Google Search Console, and fixing problems after launch. A web designer may stop at the layout, and a freelancer may cover only one part. Before you sign with any company in Islamabad, ask which of these steps are in the price and which you have to arrange yourself."}
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">{"What should I prepare before asking for a website quote?"}</h3>
+              <p className="city-faq-answer">
+                {"Five things make the quote accurate and the project faster: a list of the pages you want, two or three websites you like and why, your logo and real photos, the one action visitors should take (call, WhatsApp, book or buy), and the name of the person who will approve the work. If you need forms or documents for tenders, admissions or appointments, send a sample of each. You do not need a technical document; a one-page list is enough for us to send a written price."}
+              </p>
+            </div>
+
+            <div className="city-faq-item">
+              <h3 className="city-faq-question">{"My developer has disappeared. Can you take over my website?"}</h3>
+              <p className="city-faq-answer">
+                {"Usually, yes. We first check what you control: the domain registration, the hosting login, the website admin password and the files. If you have these, we can repair, finish or move the site. If the domain is registered in the developer's name, that has to be resolved with the domain registrar first. After the check you get a written list of what can be kept, with a price for repairing the site and a price for rebuilding it."}
               </p>
             </div>
 
