@@ -46,6 +46,7 @@ $service = field('service', 80);
 $budget  = field('budget', 80);
 $message = field('message', 5000);
 $page    = field('page', 300);
+$source  = field('source', 400);
 
 if ($name === '' || $message === '' || ($email === '' && $phone === '')) {
     http_response_code(400);
@@ -63,7 +64,7 @@ $when = gmdate('Y-m-d H:i:s') . ' UTC';
 
 // Backup copy outside public_html (one level above this script's folder).
 $csv = dirname(__DIR__) . '/devsynx-leads.csv';
-$row = [$when, $name, $email, $phone, $company, $service, $budget, $page, $ip, preg_replace('/\s+/', ' ', $message)];
+$row = [$when, $name, $email, $phone, $company, $service, $budget, $page, $ip, preg_replace('/\s+/', ' ', $message), $source];
 $saved = false;
 if ($fh = @fopen($csv, 'a')) {
     if (@flock($fh, LOCK_EX)) {
@@ -82,6 +83,7 @@ $body = "New enquiry from devsynx.com\n\n"
     . "Service: $service\n"
     . "Budget:  $budget\n"
     . "Page:    $page\n"
+    . "Source:  $source\n"
     . "Time:    $when\n\n"
     . "Message:\n$message\n";
 

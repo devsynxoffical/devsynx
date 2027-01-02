@@ -1,5 +1,6 @@
 "use client";
 
+import { leadSource, track } from "@/lib/track";
 import "@/styles/contact.css";
 import React, { useState } from "react";
 import Link from "next/link";
@@ -65,13 +66,13 @@ export default function ContactPage() {
     const body = new FormData(e.currentTarget);
     body.set("started", String(startedAt));
     body.set("page", typeof document !== "undefined" ? document.referrer || window.location.href : "");
+    body.set("source", leadSource());
     try {
       const res = await fetch("/contact-submit.php", { method: "POST", body });
       const data = await res.json().catch(() => ({ ok: false }));
       if (!res.ok || !data.ok) throw new Error("send failed");
       setStatus("sent");
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-      w.gtag?.("event", "generate_lead", { method: "contact_form", service: formData.service, budget: formData.budget });
+      track("generate_lead", { method: "contact_form", service: formData.service, budget: formData.budget });
     } catch {
       setStatus("error");
     }

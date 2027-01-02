@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { leadSource, track } from "@/lib/track";
 
 const SERVICES = [
   "Website",
@@ -25,15 +26,14 @@ export function LeadForm({ context, variant = "default", place }: { context: str
     const body = new FormData(e.currentTarget);
     body.set("started", String(startedAt));
     body.set("page", typeof window !== "undefined" ? window.location.href : context);
+    body.set("source", leadSource());
     try {
       const res = await fetch("/contact-submit.php", { method: "POST", body });
       const data = await res.json().catch(() => ({ ok: false }));
       if (!res.ok || !data.ok) throw new Error("send failed");
       setStatus("sent");
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-      w.gtag?.("event", "generate_lead", {
+      track("generate_lead", {
         method: seo ? "seo_audit_form" : "lead_form",
-        page: window.location.pathname,
         service: String(body.get("service") ?? ""),
       });
     } catch {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { rememberSource, track } from "@/lib/track";
 
 /**
  * Sends GA4 events for contact intent anywhere on the site:
@@ -14,6 +15,7 @@ import { useEffect } from "react";
  */
 export function ContactClickTracker() {
   useEffect(() => {
+    rememberSource();
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.classList.contains("wa-float")) return;
@@ -22,17 +24,15 @@ export function ContactClickTracker() {
       if (href.startsWith("https://wa.me/") || href.startsWith("https://api.whatsapp.com/")) method = "whatsapp";
       else if (href.startsWith("tel:")) method = "phone";
       else if (href.startsWith("mailto:")) method = "email";
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
       const label = (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
-      const page = window.location.pathname;
       if (!method) {
         if (/^\/contact\/?(\?|#|$)/.test(href) || href.startsWith("https://devsynx.com/contact")) {
-          w.gtag?.("event", "cta_click", { page, link_text: label });
+          track("cta_click", { link_text: label });
         }
         return;
       }
-      w.gtag?.("event", `${method}_click`, { page, link_text: label });
-      w.gtag?.("event", "contact_click", { method, page, link_text: label });
+      track(`${method}_click`, { link_text: label });
+      track("contact_click", { method, link_text: label });
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
