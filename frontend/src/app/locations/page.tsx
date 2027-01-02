@@ -15,7 +15,7 @@ type Group = { title: string; intro: string; match: (path: string) => boolean; e
 const groups: Group[] = [
   {
     title: "Pakistan",
-    intro: "Headquartered in Islamabad, with in-person meetings in the twin cities and remote delivery everywhere else.",
+    intro: "Headquartered in Rawalpindi, next to Islamabad, with in-person meetings in the twin cities and remote delivery everywhere else.",
     match: (p) => /software-house-|seo-services-|digital-marketing-agency-|web-development-(lahore|karachi)|app-development-company-pakistan/.test(p),
     extra: [
       { href: "/software-house-islamabad/", label: "Software House Islamabad" },

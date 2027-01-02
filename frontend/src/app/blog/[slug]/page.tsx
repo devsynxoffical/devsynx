@@ -128,15 +128,15 @@ function getMatchingService(slug: string): {
       };
     case "how-to-build-an-mvp-in-30-days":
       return {
-        label: "MVP & SaaS Engineering Services",
-        href: "/services/saas-product-development/",
-        description: "Rapid 30-day proof-of-concept sprints designed for venture-backed founders and scaling startups.",
+        label: "MVP Development Company",
+        href: "/mvp-development-company/",
+        description: "A first version of your product with a fixed scope, a fixed price and code you own.",
       };
     case "why-outsource-software-development-to-pakistan":
       return {
-        label: "Software House in Islamabad (Devsynx HQ)",
-        href: "/software-house-islamabad/",
-        description: "Headquartered in Islamabad with senior full-stack teams, US timezone overlap, English fluency, and fixed-price quotes.",
+        label: "Software House in Pakistan",
+        href: "/software-house-pakistan/",
+        description: "Websites, apps, ERP and AI automation from our office in Rawalpindi, with fixed-price quotes and code you own.",
       };
     default:
       return {

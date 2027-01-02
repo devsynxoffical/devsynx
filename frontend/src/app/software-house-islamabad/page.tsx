@@ -155,7 +155,7 @@ export default function SoftwareHouseIslamabadPage() {
       {/* Hero Section */}
       <ImageHero
         image={heroImageFor("software-house-islamabad")}
-        badge={<>Islamabad Headquarters · Serving Twin Cities &amp; Global Export</>}
+        badge={<>Office in Chaklala Cantt · Serving Islamabad &amp; Global Export</>}
         title={<>Software House in <span>Islamabad</span> for Websites, Apps, ERP &amp; AI</>}
         subtitle={<><strong>DEVSYNX</strong> is a full-service software house in Islamabad. We engineer custom web applications, cross-platform mobile apps, ERP and HR systems, and AI automation for businesses across Islamabad and Rawalpindi. Founded by senior engineers, we deliver 100% in-house with guaranteed source code ownership. Visit our office on Old Airport Road, Chaklala Cantt., Rawalpindi (minutes from Islamabad) or WhatsApp us directly at +92 302 946 2542.</>}
         actions={

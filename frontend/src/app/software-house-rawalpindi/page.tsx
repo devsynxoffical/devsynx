@@ -162,7 +162,7 @@ export default function SoftwareHouseRawalpindiPage() {
         image={heroImageFor("software-house-rawalpindi")}
         badge={<>Serving Saddar, Bahria Town, DHA &amp; Rawalpindi Districts</>}
         title={<>Software House in <span>Rawalpindi</span>: Your Twin-City Development Team</>}
-        subtitle={<><strong>DEVSYNX</strong> is a software house serving Rawalpindi from our Islamabad headquarters, just 20 minutes from Saddar. We build custom websites, iOS &amp; Android apps, ERP, POS, and HR software for Rawalpindi businesses. We meet you at your office or ours, and manage your project day-to-day on WhatsApp with 100% source code ownership.</>}
+        subtitle={<><strong>DEVSYNX</strong> is a software house in Rawalpindi, with its office on Old Airport Road, Chaklala Cantt. We build custom websites, iOS &amp; Android apps, ERP, POS, and HR software for Rawalpindi businesses. We meet you at your office or ours, and manage your project day-to-day on WhatsApp with 100% source code ownership.</>}
         actions={
           <>
             <Link href="/contact/" className="kit-btn kit-btn--primary">Get a Fixed-Price Quote →</Link>

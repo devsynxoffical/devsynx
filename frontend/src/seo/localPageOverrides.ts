@@ -777,7 +777,7 @@ export const localPageOverrides: Record<string, LocalPageOverride> = {
     },
     faqs: [
       { question: "Can a school or college take admission forms and fees online?", answer: "Yes. Students apply online, upload documents and pay fees through bank or mobile wallet payments, and your office reviews applications and issues fee vouchers from one dashboard." },
-      { question: "Do you visit Abbottabad for meetings?", answer: "Yes. Abbottabad is about two hours from our Islamabad team, so we can hold the kickoff and key reviews in person. Weekly progress calls happen online." }, {"question": "How much does a website cost for an Abbottabad business?", "answer": "With DEVSYNX, a business website with five to ten pages and a WhatsApp button starts from about PKR 35,000, an online store from about PKR 60,000, and custom systems such as school or booking software from about PKR 150,000, with a fixed written quote."}],
+      { question: "Do you visit Abbottabad for meetings?", answer: "Yes. Abbottabad is about two hours from our office, so we can hold the kickoff and key reviews in person. Weekly progress calls happen online." }, {"question": "How much does a website cost for an Abbottabad business?", "answer": "With DEVSYNX, a business website with five to ten pages and a WhatsApp button starts from about PKR 35,000, an online store from about PKR 60,000, and custom systems such as school or booking software from about PKR 150,000, with a fixed written quote."}],
   },
 
   "software-house-hyderabad": {
