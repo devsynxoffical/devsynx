@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           <div className="footer__brand">
             <Link href="/" className="footer__logo" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textDecoration: 'none', marginBottom: '16px' }}>
               <Image 
-                src="/logo.png" 
+                src="/logo-small.webp" 
                 alt="Devsynx Logo" 
                 width={42}
                 height={42}

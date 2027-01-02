@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
         <div className="header__inner">
           <Link href="/" className="header__logo" onClick={() => setIsMenuOpen(false)}>
             <Image
-              src="/logo.png"
+              src="/logo-small.webp"
               alt="Devsynx Logo"
               width={40}
               height={40}
