@@ -18,7 +18,14 @@ export type OpenRole = {
   datePosted: string;
 };
 
-export const OPEN_ROLES: OpenRole[] = [
+/**
+ * Hiring switch. false = no open roles: openings, job schema and the application
+ * form are hidden everywhere and the role pages say the position is closed.
+ * Set to true (and refresh datePosted) to reopen the roles below.
+ */
+export const HIRING: boolean = false;
+
+export const ALL_ROLES: OpenRole[] = [
   {
     slug: "social-media-intern",
     title: "Social Media Intern",
@@ -98,6 +105,8 @@ export const OPEN_ROLES: OpenRole[] = [
     datePosted: "2026-12-15",
   },
 ];
+
+export const OPEN_ROLES: OpenRole[] = HIRING ? ALL_ROLES : [];
 
 /** Roles offered in the application form. */
 export const CAREER_ROLES = OPEN_ROLES.map((r) => r.title);

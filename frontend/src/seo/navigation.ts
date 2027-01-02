@@ -1,3 +1,4 @@
+import { HIRING } from "./careers";
 /**
  * Site navigation (header menus). Kept separate from the page-content data
  * files so the header's client bundle stays small. When you add a location or
@@ -258,7 +259,7 @@ export const navMenus: NavMenu[] = [
         links: [
           { label: "About DEVSYNX", href: "/about/" },
           { label: "Our Team", href: "/team/" },
-          { label: "Careers", href: "/careers/", desc: "Jobs & internships" },
+          ...(HIRING ? [{ label: "Careers", href: "/careers/", desc: "Jobs & internships" }] : []),
           { label: "Contact", href: "/contact/" },
         ],
       },

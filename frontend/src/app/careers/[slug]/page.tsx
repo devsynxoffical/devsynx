@@ -5,22 +5,32 @@ import "@/styles/contact.css";
 import "@/styles/careers.css";
 import { PageHero } from "@/components/PageHero";
 import { CareerForm } from "@/components/CareerForm";
-import { OPEN_ROLES, OFFICE_ADDRESS } from "@/seo/careers";
+import { ALL_ROLES, HIRING, OFFICE_ADDRESS } from "@/seo/careers";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/seo/metadata";
 import { pathToAbsoluteUrl } from "@/seo/priorityPages";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return OPEN_ROLES.map((r) => ({ slug: r.slug }));
+  return ALL_ROLES.map((r) => ({ slug: r.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const role = OPEN_ROLES.find((r) => r.slug === slug);
+  const role = ALL_ROLES.find((r) => r.slug === slug);
   if (!role) return {};
+  if (!HIRING) {
+    return {
+      ...buildPageMetadata({
+        title: `${role.title}: Position Closed`,
+        description: `The ${role.title} position at DEVSYNX is closed. We are not hiring at the moment.`,
+        path: `/careers/${role.slug}/`,
+      }),
+      robots: { index: false, follow: true },
+    };
+  }
   return buildPageMetadata({
     title: role.metaTitle,
     description: `${role.title} at DEVSYNX, Rawalpindi. ${role.summary}`.slice(0, 158),
@@ -33,7 +43,7 @@ const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join(
 
 export default async function RolePage({ params }: Props) {
   const { slug } = await params;
-  const role = OPEN_ROLES.find((r) => r.slug === slug);
+  const role = ALL_ROLES.find((r) => r.slug === slug);
   if (!role) notFound();
   const path = `/careers/${role.slug}/`;
 
@@ -42,6 +52,19 @@ export default async function RolePage({ params }: Props) {
     { name: "Careers", path: "/careers/" },
     { name: role.title, path },
   ]);
+  if (!HIRING) {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        <PageHero label="Position closed" title={<>{role.title}</>} subtitle="This position is closed. We are not hiring at the moment and are not accepting applications." />
+        <section className="section">
+          <div className="container" style={{ textAlign: "center" }}>
+            <Link href="/careers/" className="btn btn--primary">Back to careers</Link>
+          </div>
+        </section>
+      </>
+    );
+  }
   const jobSchema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",

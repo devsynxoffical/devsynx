@@ -227,6 +227,7 @@ export default function TeamPage() {
       </section>
 
       {/* Join Our Team Banner matching reference Image 2 */}
+      {OPEN_ROLES.length > 0 && (
       <section className="section" style={{ background: "var(--color-bg-alt)", textAlign: "center", borderTop: "1px solid var(--color-border)" }}>
         <div className="container">
           <AnimatedSection animation="fade-up">
@@ -253,6 +254,7 @@ export default function TeamPage() {
           </AnimatedSection>
         </div>
       </section>
+      )}
     </>
   );
 }

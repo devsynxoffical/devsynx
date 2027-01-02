@@ -314,7 +314,7 @@ export const blogEnhancements: Record<string, BlogEnhancement> = {
   },
 
   "cloud-migration-checklist": {
-    updatedAt: "2026-11-29",
+    updatedAt: "2027-01-02",
     takeaways: [
       "Start with an inventory of every application, database and dependency before choosing a migration approach.",
       "Pick a strategy per application: rehost, replatform, refactor, repurchase, retire or retain.",
