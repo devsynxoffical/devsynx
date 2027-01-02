@@ -19,3 +19,6 @@ google-indexing*.json
 *Report*.pdf
 *report*.pdf
 seo-research/reports/
+
+# Raw Search Console exports and crawl output (repo is public)
+seo-ops/data/
