@@ -43,8 +43,8 @@ export default function CareersPage() {
             We are not hiring at the moment and are not accepting applications. When a position opens, it will be listed on this page.
           </p>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/team/" className="btn btn--primary">Meet the team</Link>
-            <Link href="/clients/" className="btn btn--outline">See our work</Link>
+            <Link href="/team/" className="btn btn--primary btn--lg">Meet the team</Link>
+            <Link href="/clients/" className="btn btn--outline btn--lg">See our work</Link>
           </div>
         </div>
       </section>

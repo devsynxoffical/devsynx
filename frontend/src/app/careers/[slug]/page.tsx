@@ -59,7 +59,7 @@ export default async function RolePage({ params }: Props) {
         <PageHero label="Position closed" title={<>{role.title}</>} subtitle="This position is closed. We are not hiring at the moment and are not accepting applications." />
         <section className="section">
           <div className="container" style={{ textAlign: "center" }}>
-            <Link href="/careers/" className="btn btn--primary">Back to careers</Link>
+            <Link href="/careers/" className="btn btn--primary btn--lg">Back to careers</Link>
           </div>
         </section>
       </>
