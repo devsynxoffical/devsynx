@@ -29,6 +29,5 @@ jobs:
 
       - name: Run automated search indexing
         working-directory: frontend
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_INDEXING_CREDENTIALS }}
+        # IndexNow only (Bing and others). No Google Indexing API: owner rule of 2 January 2027.
         run: npm run index
